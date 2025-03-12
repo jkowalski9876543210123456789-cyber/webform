@@ -212,7 +212,7 @@ class WebformSubmissionConditionsValidator implements WebformSubmissionCondition
 
     // Loop through visible elements with composite elements with #states.
     foreach ($visible_elements as &$element) {
-      if (empty($element['#webform_composite'])) {
+      if (empty($element['#webform_composite']) || empty($element['#webform_composite_elements'])) {
         continue;
       }
       foreach (array_keys($element['#webform_composite_elements']) as $composite_element_key) {
