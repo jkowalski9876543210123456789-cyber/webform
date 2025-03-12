@@ -30,6 +30,7 @@ class WebformElementViewTest extends WebformElementBrowserTestBase {
     $assert_session = $this->assertSession();
 
     // Check that embedded view is render.
+    $this->drupalLogin($this->createUser(['administer webform submission']));
     $this->drupalGet('/webform/test_element_view');
     $assert_session->responseContains('No submissions available.');
 
