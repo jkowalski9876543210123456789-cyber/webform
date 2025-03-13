@@ -954,7 +954,7 @@ class WebformMultiple extends FormElement {
       $items = static::convertValuesToItems($element, $items);
 
       // Validate required items.
-      if (!empty($element['#required']) && empty($items)) {
+      if (!empty($element['#required']) && (empty($items) || (!empty($element['#min_items']) && intval($element['#min_items']) > count($items)))) {
         WebformElementHelper::setRequiredError($element, $form_state);
       }
     }
