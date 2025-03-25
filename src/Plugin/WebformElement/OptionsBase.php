@@ -164,16 +164,16 @@ abstract class OptionsBase extends WebformElementBase {
       $has_description = (!empty($element['#description'])) ? TRUE : FALSE;
       if ($is_description_display && $has_description) {
         $description = WebformElementHelper::convertToString($element['#description']);
-        if ($element['#description_display'] === 'tooltip') {       
-            $element += ['#field_suffix' => ''];
-            $element['#field_suffix'] .= '<div class="description visually-hidden">' . $description . '</div>';
-            // @see \Drupal\Core\Render\Element\CompositeFormElementTrait
-            // @see \Drupal\webform\Plugin\WebformElementBase::prepare
-            $element['#attributes']['class'][] = 'js-webform-tooltip-element';
-            $element['#attributes']['class'][] = 'webform-tooltip-element';
-            $element['#attached']['library'][] = 'webform/webform.tooltip';
-            unset($element['#description']);
-            unset($element['#description_display']);
+        if ($element['#description_display'] === 'tooltip') {
+          $element += ['#field_suffix' => ''];
+          $element['#field_suffix'] .= '<div class="description visually-hidden">' . $description . '</div>';
+          // @see \Drupal\Core\Render\Element\CompositeFormElementTrait
+          // @see \Drupal\webform\Plugin\WebformElementBase::prepare
+          $element['#attributes']['class'][] = 'js-webform-tooltip-element';
+          $element['#attributes']['class'][] = 'webform-tooltip-element';
+          $element['#attached']['library'][] = 'webform/webform.tooltip';
+          unset($element['#description']);
+          unset($element['#description_display']);
         }
       }
     }
