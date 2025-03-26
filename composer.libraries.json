@@ -343,14 +343,14 @@
             "type": "package",
             "package": {
                 "name": "svg-pan-zoom/svg-pan-zoom",
-                "version": "3.6.1",
+                "version": "3.6.2",
                 "type": "drupal-library",
                 "extra": {
                     "installer-name": "svg-pan-zoom"
                 },
                 "dist": {
-                    "url": "https://github.com/ariutta/svg-pan-zoom/archive/refs/tags/3.6.1.zip",
-                    "type": "zip"
+                    "url": "https://registry.npmjs.org/svg-pan-zoom/-/svg-pan-zoom-3.6.2.tgz",
+                    "type": "tar"
                 },
                 "license": "BSD-2-Clause"
             }
