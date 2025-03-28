@@ -5,6 +5,8 @@
  * Archived Webform update hooks.
  */
 
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\webform\Hook\WebformInstallUpdateHooks;
 use Drupal\Component\Uuid\Php as Uuid;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Database\Database;
@@ -30,18 +32,9 @@ use Drupal\webform\WebformInterface;
 /**
  * Implements hook_update_dependencies().
  */
+#[LegacyHook]
 function webform_update_dependencies() {
-  // Ensure that system_update_8501() runs before the webform update, so that
-  // the new revision_default field is installed in the correct table.
-  // @see https://www.drupal.org/project/webform/issues/2958102
-  $dependencies['webform'][8099]['system'] = 8501;
-
-  // Ensure that system_update_8805() runs before the webform update, so that
-  // the 'path_alias' module is enabled and configured correctly.
-  // @see https://www.drupal.org/project/webform/issues/3166248
-  $dependencies['webform']['8158']['system'] = 8805;
-
-  return $dependencies;
+  return \Drupal::service(WebformInstallUpdateHooks::class)->updateDependencies();
 }
 
 /* ************************************************************************** */
@@ -4309,4 +4302,34 @@ function webform_update_8636() {
  */
 function webform_update_8637() {
   _webform_update_admin_settings();
+}
+
+/**
+ * Issue #3485556: Webform text format appears in the formats list.
+ */
+function webform_update_8638() {
+  // Ensure that authenticated role has access to the webform_default format.
+  // In Drupal 11.1, this permission became visible and needs to suppressed.
+  /** @var \Drupal\filter\FilterFormatInterface $filter_format */
+  $filter_format = \Drupal::entityTypeManager()
+    ->getStorage('filter_format')
+    ->load('webform_default');
+  /** @var \Drupal\user\RoleInterface $role */
+  $role = \Drupal::entityTypeManager()
+    ->getStorage('user_role')
+    ->load('authenticated');
+  if ($filter_format && !$role->hasPermission('use text format webform_default')) {
+    $role->grantPermission('use text format webform_default');
+    var_export($role->toArray());
+    $role->save();
+  }
+}
+
+/**
+ * Deprecate Webform Bootstrap 3.x support.
+ */
+function webform_update_8639() {
+  \Drupal::configFactory()->getEditable('webform.settings')
+    ->clear('requirements.bootstrap')
+    ->save();
 }

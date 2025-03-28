@@ -18,7 +18,7 @@
    * @type {Drupal~behavior}
    */
   Drupal.behaviors.webformTelephoneInternational = {
-    attach: function (context) {
+    attach(context) {
       if (!window.intlTelInput) {
         return;
       }
