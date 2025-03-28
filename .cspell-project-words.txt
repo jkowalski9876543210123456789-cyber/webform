@@ -175,12 +175,14 @@ Tfor
 Timepicker
 togglelink
 Traducción
+TRANSLIT
 Unarchives
 unflag
 unflagged
 unscheduling
 Unstar
 unsupport
+varchar
 vwebform
 webformsettings
 websubmission
