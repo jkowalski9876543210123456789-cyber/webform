@@ -9,6 +9,7 @@ use Drupal\Component\Utility\Xss;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element\FormElementBase;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\Template\Attribute;
 use Drupal\webform\Utility\WebformAccessibilityHelper;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\Utility\WebformHtmlHelper;
@@ -370,11 +371,7 @@ class WebformLikert extends FormElementBase {
   public static function buildSafeMarkup(string $content, array $allowed_tags = ['strong', 'i', 'span'], string $wrapper_tag = 'span', array $wrapper_attributes = ['class' => 'webform-likert-label visually-hidden']): MarkupInterface {
     $safe_content = Xss::filter($content, $allowed_tags);
 
-    // Build attributes string.
-    $attributes = '';
-    foreach ($wrapper_attributes as $key => $value) {
-      $attributes .= ' ' . $key . '="' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '"';
-    }
+    $attributes = new Attribute($wrapper_attributes);
 
     $markup = "<{$wrapper_tag}{$attributes}>{$safe_content}</{$wrapper_tag}>";
 
