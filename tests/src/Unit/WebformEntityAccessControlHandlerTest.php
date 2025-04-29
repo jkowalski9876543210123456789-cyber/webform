@@ -185,12 +185,12 @@ class WebformEntityAccessControlHandlerTest extends UnitTestCase {
     $access_rules_manager = $this->createMock(WebformAccessRulesManagerInterface::class);
     $access_rules_manager->method('checkWebformAccess')
       ->willReturnCallback(
-          function ($operation, AccountInterface $account, WebformInterface $webform) use ($options) {
-            $condition = in_array($operation, $options['access_rules']) || in_array($operation . '_any', $options['access_rules']);
-            return AccessResult::allowedIf($condition)
-              ->addCacheContexts(['access_rules_cache_context'])
-              ->addCacheTags(['access_rules_cache_tag']);
-          }
+        function ($operation, AccountInterface $account, WebformInterface $webform) use ($options) {
+          $condition = in_array($operation, $options['access_rules']) || in_array($operation . '_any', $options['access_rules']);
+          return AccessResult::allowedIf($condition)
+            ->addCacheContexts(['access_rules_cache_context'])
+            ->addCacheTags(['access_rules_cache_tag']);
+        }
       );
 
     // Build container.
