@@ -121,16 +121,16 @@ class WebformBreadcrumbBuilder implements BreadcrumbBuilderInterface {
     elseif ($route_name === 'webform.reports_plugins.elements.test') {
       $this->type = 'webform_plugins_elements';
     }
-    elseif (strpos($route_name, 'webform.help.') === 0) {
+    elseif (str_starts_with($route_name, 'webform.help.')) {
       $this->type = 'webform_help';
     }
-    elseif (strpos($route_name, 'entity.webform_ui.element') === 0) {
+    elseif (str_starts_with($route_name, 'entity.webform_ui.element')) {
       $this->type = 'webform_element';
     }
-    elseif (strpos($route_name, 'entity.webform.handler.') === 0) {
+    elseif (str_starts_with($route_name, 'entity.webform.handler.')) {
       $this->type = 'webform_handler';
     }
-    elseif (strpos($route_name, 'entity.webform.variant.') === 0) {
+    elseif (str_starts_with($route_name, 'entity.webform.variant.')) {
       $this->type = 'webform_variant';
     }
     elseif ($webform_submission && str_contains($route_name, '.webform.user.submission')) {
@@ -215,7 +215,7 @@ class WebformBreadcrumbBuilder implements BreadcrumbBuilderInterface {
       switch ($this->type) {
         case 'webform_config':
           $breadcrumb->addLink(Link::createFromRoute($this->t('Configuration'), 'webform.config'));
-          if (strpos($route_name, 'config_translation.item.') === 0 && $route_name !== 'config_translation.item.overview.webform.config') {
+          if (str_starts_with($route_name, 'config_translation.item.') && $route_name !== 'config_translation.item.overview.webform.config') {
             $breadcrumb->addLink(Link::createFromRoute($this->t('Translate'), 'config_translation.item.overview.webform.config'));
           }
           break;
@@ -224,13 +224,13 @@ class WebformBreadcrumbBuilder implements BreadcrumbBuilderInterface {
           if ($route_name !== 'entity.webform_options.collection') {
             $breadcrumb->addLink(Link::createFromRoute($this->t('Options'), 'entity.webform_options.collection'));
           }
-          if (strpos($route_name, 'entity.webform_image_select_images') === 0) {
+          if (str_starts_with($route_name, 'entity.webform_image_select_images')) {
             // @see webform_image_select.module.
             if ($route_name !== 'entity.webform_image_select_images.collection') {
               $breadcrumb->addLink(Link::createFromRoute($this->t('Images'), 'entity.webform_image_select_images.collection'));
             }
           }
-          elseif (strpos($route_name, 'entity.webform_options_custom') === 0) {
+          elseif (str_starts_with($route_name, 'entity.webform_options_custom')) {
             // @see webform_custom_options.module.
             if ($route_name !== 'entity.webform_options_custom.collection') {
               $breadcrumb->addLink(Link::createFromRoute($this->t('Custom'), 'entity.webform_options_custom.collection'));

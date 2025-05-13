@@ -1512,7 +1512,7 @@ function webform_update_8075() {
 
     // Loop through state values looking for results.export variable.
     foreach ($values as $key => &$value) {
-      if (strpos($key, 'results.export') === 0) {
+      if (str_starts_with($key, 'results.export')) {
         switch ($value['entity_reference_format']) {
           case 'id':
             $value['entity_reference_items'] = ['id'];
@@ -1559,7 +1559,7 @@ function webform_update_8076() {
 
     // Loop through state values looking for results.export variable.
     foreach ($values as $key => &$value) {
-      if (strpos($key, 'results.export') === 0) {
+      if (str_starts_with($key, 'results.export')) {
         $value['options_single_format'] = $value['options_format'];
         $value['options_multiple_format'] = $value['options_format'];
         unset($value['options_format']);
@@ -1824,7 +1824,7 @@ function webform_update_8096() {
     $config = $config_factory->getEditable($config_name);
     $data = $config->getRawData();
 
-    $likert = (strpos($data['id'], 'likert_') === 0) ? TRUE : FALSE;
+    $likert = str_starts_with($data['id'], 'likert_');
     WebformArrayHelper::insertAfter($data, 'category', 'likert', $likert);
     $config->setData($data);
     $config->save(TRUE);
@@ -2797,7 +2797,7 @@ function webform_update_8151() {
     foreach ($flattened_elements as &$element) {
       // Convert #value property to #template property.
       // @see \Drupal\webform\Entity\Webform::initElementsRecursive
-      if (isset($element['#type']) && strpos($element['#type'], 'webform_computed_') === 0) {
+      if (isset($element['#type']) && str_starts_with($element['#type'], 'webform_computed_')) {
         $has_computed_element = TRUE;
         if (isset($element['#value']) && !isset($element['#template'])) {
           $element['#template'] = $element['#value'];
@@ -4127,7 +4127,7 @@ function webform_update_8614() {
   foreach ($config_factory->listAll('webform.webform.') as $webform_config_name) {
     $webform_config = $config_factory->getEditable($webform_config_name);
     $confirmation_url = $webform_config->get('settings.confirmation_url');
-    if (strpos($confirmation_url, '/') === 0) {
+    if (str_starts_with($confirmation_url, '/')) {
       $confirmation_url = substr($confirmation_url, 1);
       $webform_config->set('settings.confirmation_url', $confirmation_url);
       $webform_config->save();
@@ -4164,7 +4164,7 @@ function webform_update_8617() {
     foreach ($data['handlers'] as &$handler) {
       if ($handler['id'] === 'settings') {
         $confirmation_url = $handler['settings']['confirmation_url'];
-        if (strpos($confirmation_url, '/') === 0) {
+        if (str_starts_with($confirmation_url, '/')) {
           $handler['settings']['confirmation_url'] = substr($confirmation_url, 1);
           $has_settings_handler = TRUE;
         }

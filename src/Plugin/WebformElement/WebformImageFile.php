@@ -102,7 +102,7 @@ class WebformImageFile extends WebformManagedFileBase {
     else {
       [$style_name, $format] = explode(':', $format);
       $theme = str_replace('webform_', 'webform_element_', $this->getPluginId());
-      if (strpos($theme, 'webform_') !== 0) {
+      if (!str_starts_with($theme, 'webform_')) {
         $theme = 'webform_element_' . $theme;
       }
       return [

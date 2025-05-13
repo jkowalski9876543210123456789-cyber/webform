@@ -614,7 +614,7 @@ abstract class WebformUiElementFormBase extends FormBase implements WebformUiEle
 
     $increment = NULL;
     foreach ($elements as $element_key => $element) {
-      if (strpos($element_key, $base_key) === 0) {
+      if (str_starts_with($element_key, $base_key)) {
         if (preg_match('/^' . $base_key . '_(\d+)$/', $element_key, $match)) {
           $element_increment = intval($match[1]);
           if ($element_increment > $increment) {

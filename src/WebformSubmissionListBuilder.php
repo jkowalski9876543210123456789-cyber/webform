@@ -1020,7 +1020,7 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
         return ($is_raw) ? $entity->getWebform()->id() : $entity->getWebform()->toLink();
 
       default:
-        if (strpos($name, 'element__') === 0) {
+        if (str_starts_with($name, 'element__')) {
           $element = $column['element'];
           $options = $column;
 
@@ -1327,7 +1327,7 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
     // If query is order(ed) by 'element__*' we need to build a custom table
     // sort using hook_query_TAG_alter().
     // @see webform_query_webform_submission_list_builder_alter()
-    if (!empty($order['sql']) && strpos($order['sql'], 'element__') === 0) {
+    if (!empty($order['sql']) && str_starts_with($order['sql'], 'element__')) {
       $name = $order['sql'];
       $column = $this->columns[$name];
       $query->addTag('webform_submission_list_builder')

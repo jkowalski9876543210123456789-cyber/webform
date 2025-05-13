@@ -86,7 +86,7 @@ abstract class OptionsBase extends WebformElementBase {
    */
   public function isMultiline(array $element) {
     $items_format = $this->getItemsFormat($element);
-    if (strpos($items_format, 'checklist:') === 0) {
+    if (str_starts_with($items_format, 'checklist:')) {
       return TRUE;
     }
     else {
@@ -443,7 +443,7 @@ abstract class OptionsBase extends WebformElementBase {
    */
   protected function formatHtmlItems(array &$element, WebformSubmissionInterface $webform_submission, array $options = []) {
     $format = $this->getItemsFormat($element);
-    if (strpos($format, 'checklist:') === 0) {
+    if (str_starts_with($format, 'checklist:')) {
       // Get checked/unchecked icons.
       [, $checked_type] = explode(':', $format);
       switch ($checked_type) {
@@ -497,7 +497,7 @@ abstract class OptionsBase extends WebformElementBase {
    */
   protected function formatTextItems(array &$element, WebformSubmissionInterface $webform_submission, array $options = []) {
     $format = $this->getItemsFormat($element);
-    if (strpos($format, 'checklist:') === 0) {
+    if (str_starts_with($format, 'checklist:')) {
       // Get checked/unchecked icons.
       [, $checked_type] = explode(':', $format);
       switch ($checked_type) {

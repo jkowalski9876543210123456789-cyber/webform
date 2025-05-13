@@ -117,7 +117,7 @@ class WebformImageSelect extends Select {
         $src = $element['#images'][$value]['src'];
 
         // Always use absolute URLs for the src so that it will load via email.
-        if (strpos($src, '/') === 0) {
+        if (str_starts_with($src, '/')) {
           $src = $this->request->getSchemeAndHttpHost() . $src;
         }
 

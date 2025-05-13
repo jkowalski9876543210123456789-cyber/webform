@@ -2555,7 +2555,7 @@ class WebformSubmissionForm extends ContentEntityForm {
   protected function getConfirmationUrl() {
     $confirmation_url = trim($this->getWebformSetting('confirmation_url', ''));
 
-    if (strpos($confirmation_url, '/') === 0) {
+    if (str_starts_with($confirmation_url, '/')) {
       // Get redirect URL using an absolute URL for the absolute  path.
       $redirect_url = Url::fromUri($this->getRequest()->getSchemeAndHttpHost() . $confirmation_url);
     }
@@ -2564,7 +2564,7 @@ class WebformSubmissionForm extends ContentEntityForm {
       // and Drupal custom URIs (i.e internal:).
       $redirect_url = Url::fromUri($confirmation_url);
     }
-    elseif (strpos($confirmation_url, '<') === 0) {
+    elseif (str_starts_with($confirmation_url, '<')) {
       // Get redirect URL from special paths: '<front>' and '<none>'.
       $redirect_url = $this->pathValidator->getUrlIfValid($confirmation_url);
     }
@@ -2679,7 +2679,7 @@ class WebformSubmissionForm extends ContentEntityForm {
   protected function addStatesPrefix(array $array) {
     $prefixed_array = [];
     foreach ($array as $key => $value) {
-      if (strpos($key, ':input') === 0) {
+      if (str_starts_with($key, ':input')) {
         $key = $this->statesPrefix . ' ' . $key;
         $prefixed_array[$key] = $value;
       }
@@ -3190,7 +3190,7 @@ class WebformSubmissionForm extends ContentEntityForm {
    */
   protected function isSharePage() {
     $route_name = $this->getRouteMatch()->getRouteName();
-    return ($route_name && strpos($route_name, 'entity.webform.share_page') === 0);
+    return ($route_name && str_starts_with($route_name, 'entity.webform.share_page'));
   }
 
   /* ************************************************************************ */
