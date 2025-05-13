@@ -72,7 +72,7 @@ class WebformAttachmentUrl extends WebformAttachmentBase {
     }
 
     // Skip validating [webform_submission] tokens which can't be replaced.
-    if (strpos($value, '[webform_submission:') !== FALSE) {
+    if (str_contains($value, '[webform_submission:')) {
       return;
     }
 

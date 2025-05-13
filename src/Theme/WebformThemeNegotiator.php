@@ -80,7 +80,7 @@ class WebformThemeNegotiator implements ThemeNegotiatorInterface {
       return '';
     }
 
-    if (strpos($route_name, 'webform') === FALSE) {
+    if (!str_contains($route_name, 'webform')) {
       return '';
     }
 

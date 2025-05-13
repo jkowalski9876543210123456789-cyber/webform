@@ -762,7 +762,7 @@ abstract class OptionsBase extends WebformElementBase {
       return [$title => $selectors];
     }
     else {
-      $multiple = ($this->hasMultipleValues($element) && strpos($plugin_id, 'select') !== FALSE) ? '[]' : '';
+      $multiple = ($this->hasMultipleValues($element) && str_contains($plugin_id, 'select')) ? '[]' : '';
       return [":input[name=\"$name$multiple\"]" => $title];
     }
   }
@@ -784,7 +784,7 @@ abstract class OptionsBase extends WebformElementBase {
       return [":input[name=\"{$name}[$other_type]$multiple\"]" => $options];
     }
     else {
-      $multiple = ($this->hasMultipleValues($element) && strpos($plugin_id, 'select') !== FALSE) ? '[]' : '';
+      $multiple = ($this->hasMultipleValues($element) && str_contains($plugin_id, 'select')) ? '[]' : '';
       return [":input[name=\"$name$multiple\"]" => $options];
     }
   }

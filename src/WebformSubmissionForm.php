@@ -479,7 +479,7 @@ class WebformSubmissionForm extends ContentEntityForm {
       unset($data[$excluded_element_key]);
 
       // Unset excluded composite sub-element.
-      if (strpos($excluded_element_key, '__') !== FALSE) {
+      if (str_contains($excluded_element_key, '__')) {
         [$excluded_parent_key, $excluded_composite_key] = explode('__', $excluded_element_key);
         if (isset($data[$excluded_parent_key]) && is_array($data[$excluded_parent_key])) {
           if (WebformArrayHelper::isSequential($data[$excluded_parent_key])) {
@@ -1320,7 +1320,7 @@ class WebformSubmissionForm extends ContentEntityForm {
   public function afterBuild(array $form, FormStateInterface $form_state) {
     // If webform has a custom #action remove Form API fields.
     // @see \Drupal\Core\Form\FormBuilder::prepareForm
-    if (strpos($form['#action'], 'form_action_') === FALSE) {
+    if (!str_contains($form['#action'], 'form_action_')) {
       // Remove 'op' #name from all action buttons.
       foreach (Element::children($form['actions']) as $child_key) {
         unset($form['actions'][$child_key]['#name']);

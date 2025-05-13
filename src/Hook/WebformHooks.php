@@ -35,7 +35,7 @@ class WebformHooks {
     }
     // Get path from route match.
     $path = preg_replace('/^' . preg_quote(base_path(), '/') . '/', '/', Url::fromRouteMatch($route_match)->setAbsolute(FALSE)->toString());
-    if (!in_array($route_name, ['system.modules_list', 'update.status']) && strpos($route_name, 'webform') === FALSE && strpos($path, '/webform') === FALSE) {
+    if (!in_array($route_name, ['system.modules_list', 'update.status']) && !str_contains($route_name, 'webform') && !str_contains($path, '/webform')) {
       return NULL;
     }
     /** @var \Drupal\webform\WebformHelpManagerInterface $help_manager */
@@ -355,7 +355,7 @@ class WebformHooks {
     if (!empty($params['from_mail'])) {
       // 'From name' is only used when the 'From mail' contains a single
       // email address.
-      $from = !empty($params['from_name']) && strpos($params['from_mail'], ',') === FALSE ? WebformMailHelper::formatAddress($params['from_mail'], $params['from_name']) : $params['from_mail'];
+      $from = !empty($params['from_name']) && !str_contains($params['from_mail'], ',') ? WebformMailHelper::formatAddress($params['from_mail'], $params['from_name']) : $params['from_mail'];
       $message['from'] = $message['headers']['From'] = $from;
     }
     // Set header 'Cc'.

@@ -665,7 +665,7 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
         $source_entity_options = $this->storage->getSourceEntitiesAsOptions($this->webform);
         $source_entity_default_value = $this->sourceEntityTypeId;
       }
-      elseif ($this->sourceEntityTypeId && strpos($this->sourceEntityTypeId, ':') !== FALSE) {
+      elseif ($this->sourceEntityTypeId && str_contains($this->sourceEntityTypeId, ':')) {
         $source_entity_options = $this->webform;
         try {
           [$source_entity_type, $source_entity_id] = explode(':', $this->sourceEntityTypeId);
@@ -1173,7 +1173,7 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
    *   or 'webform_submission.canonical.
    */
   protected function getSubmissionRouteName() {
-    return (strpos($this->routeMatch->getRouteName(), 'webform.user.submissions') !== FALSE) ? 'webform.user.submission' : 'webform_submission.' . $this->linkType;
+    return str_contains($this->routeMatch->getRouteName(), 'webform.user.submissions') ? 'webform.user.submission' : 'webform_submission.' . $this->linkType;
   }
 
   /**
@@ -1463,7 +1463,7 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
     }
 
     // Filter by source entity.
-    if ($source_entity && strpos($source_entity, ':') !== FALSE) {
+    if ($source_entity && str_contains($source_entity, ':')) {
       [$entity_type, $entity_id] = explode(':', $source_entity);
       $query->condition('entity_type', $entity_type);
       $query->condition('entity_id', $entity_id);

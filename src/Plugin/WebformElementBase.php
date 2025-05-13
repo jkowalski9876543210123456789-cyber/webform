@@ -3334,7 +3334,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
     }
 
     // Add warning to all password elements that are stored in the database.
-    if (strpos($this->pluginId, 'password') !== FALSE && !$webform->getSetting('results_disabled')) {
+    if (str_contains($this->pluginId, 'password') && !$webform->getSetting('results_disabled')) {
       $form['element']['password_message'] = [
         '#type' => 'webform_message',
         '#message_type' => 'warning',

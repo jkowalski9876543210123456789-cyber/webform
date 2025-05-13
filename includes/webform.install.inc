@@ -398,7 +398,7 @@ function _webform_update_string_replace($search, $replace) {
   // Update 'webform.settings' configuration.
   $settings_config = \Drupal::configFactory()->getEditable('webform.settings');
   $yaml = Yaml::encode($settings_config->getRawData());
-  if (strpos($yaml, $search) !== FALSE) {
+  if (str_contains($yaml, $search)) {
     $yaml = str_replace($search, $replace, $yaml);
     $settings_config->setData(Yaml::decode($yaml));
     $settings_config->save();
@@ -408,7 +408,7 @@ function _webform_update_string_replace($search, $replace) {
   foreach ($config_factory->listAll('webform.webform.') as $webform_config_name) {
     $webform_config = $config_factory->getEditable($webform_config_name);
     $yaml = Yaml::encode($webform_config->getRawData());
-    if (strpos($yaml, $search) !== FALSE) {
+    if (str_contains($yaml, $search)) {
       $yaml = str_replace($search, $replace, $yaml);
       $webform_config->setData(Yaml::decode($yaml));
       $webform_config->save();

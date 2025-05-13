@@ -141,7 +141,7 @@ class WebformDefaultExceptionHtmlSubscriber extends DefaultExceptionHtmlSubscrib
 
     // Make private webform file upload is not a temporary file.
     // @see \Drupal\webform\Plugin\WebformElement\WebformManagedFileBase::postSave
-    if (strpos($path, '/_sid_/') !== FALSE) {
+    if (str_contains($path, '/_sid_/')) {
       return;
     }
 

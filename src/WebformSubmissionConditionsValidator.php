@@ -711,7 +711,7 @@ class WebformSubmissionConditionsValidator implements WebformSubmissionCondition
     // If no element is found try checking file uploads which use
     // :input[name="files[ELEMENT_KEY].
     // @see \Drupal\webform\Plugin\WebformElement\WebformManagedFileBase::getElementSelectorOptions
-    if (!$element && strpos($selector, ':input[name="files[') !== FALSE) {
+    if (!$element && str_contains($selector, ':input[name="files[')) {
       $element_key = static::getInputNameAsArray($input_name, 1);
       $element = $webform_submission->getWebform()->getElement($element_key);
     }
@@ -854,7 +854,7 @@ class WebformSubmissionConditionsValidator implements WebformSubmissionCondition
 
         $greater = NULL;
         $less = NULL;
-        if (strpos($trigger_value, ':') === FALSE) {
+        if (!str_contains($trigger_value, ':')) {
           $greater = $trigger_value;
         }
         else {

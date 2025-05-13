@@ -257,7 +257,7 @@ abstract class WebformCompositeBase extends FormElementBase implements WebformCo
       }
 
       // Apply #select2, #choices, and #chosen to select elements.
-      if (isset($composite_element['#type']) && strpos($composite_element['#type'], 'select') !== FALSE) {
+      if (isset($composite_element['#type']) && str_contains($composite_element['#type'], 'select')) {
         $select_properties = [
           '#select2' => '#select2',
           '#choices' => '#choices',

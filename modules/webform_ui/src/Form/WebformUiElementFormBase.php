@@ -434,7 +434,7 @@ abstract class WebformUiElementFormBase extends FormBase implements WebformUiEle
     if ($this->requestStack->getCurrentRequest()->query->get('destination')) {
       $redirect_destination = $this->getRedirectDestination();
       $destination = $redirect_destination->get();
-      $destination .= (strpos($destination, '?') !== FALSE ? '&' : '?') . 'update=' . $key;
+      $destination .= (str_contains($destination, '?') ? '&' : '?') . 'update=' . $key;
       $destination .= ($save_and_add_element) ? '&add_element=' . $add_element : '';
       $redirect_destination->set($destination);
     }
@@ -563,7 +563,7 @@ abstract class WebformUiElementFormBase extends FormBase implements WebformUiEle
 
     while ($parent_key) {
       $parent_element = $this->getWebform()->getElement($parent_key);
-      if (strpos($parent_key, '01') !== FALSE
+      if (str_contains($parent_key, '01')
         && $parent_element['#type'] === 'webform_table_row') {
         return $parent_element['#webform_key'];
       }

@@ -40,7 +40,7 @@ class WebformFormAlterHooks {
         ]);
         break;
     }
-    if (strpos($form_id, 'webform_') === FALSE || strpos($form_id, 'node_') === 0) {
+    if (!str_contains($form_id, 'webform_') || strpos($form_id, 'node_') === 0) {
       return;
     }
     // Get form object.

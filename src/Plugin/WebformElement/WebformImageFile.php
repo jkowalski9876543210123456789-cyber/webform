@@ -96,7 +96,7 @@ class WebformImageFile extends WebformManagedFileBase {
     $value = $this->getValue($element, $webform_submission, $options);
     $file = $this->getFile($element, $value, $options);
     $format = $this->getItemFormat($element);
-    if (strpos($format, ':') === FALSE) {
+    if (!str_contains($format, ':')) {
       return parent::formatHtmlItem($element, $webform_submission, $options);
     }
     else {

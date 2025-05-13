@@ -47,7 +47,7 @@ class WebformRouteSubscriber extends RouteSubscriberBase {
     foreach ($collection->all() as $route) {
       if (!$route->hasOption('_admin_route') && (
           strpos($route->getPath(), '/admin/structure/webform/') === 0
-          || strpos($route->getPath(), '/webform/results/') !== FALSE
+          || str_contains($route->getPath(), '/webform/results/')
         )) {
         $route->setOption('_admin_route', TRUE);
       }
