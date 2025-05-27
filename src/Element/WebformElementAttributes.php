@@ -2,6 +2,7 @@
 
 namespace Drupal\webform\Element;
 
+use Drupal\Component\Serialization\Exception\InvalidDataTypeException;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element\FormElementBase;
@@ -177,7 +178,14 @@ class WebformElementAttributes extends FormElementBase {
     }
 
     if (!empty($values['attributes'])) {
-      $attributes += Yaml::decode($values['attributes']);
+      // The YAML string might be invalid, but it is enough to suppress the
+      // exception thrown by the unserializer because the "webform_codemirror"
+      // form element will perform the validation if it is configured so.
+      try {
+        $attributes += Yaml::decode($values['attributes']);
+      }
+      catch (InvalidDataTypeException) {
+      }
     }
 
     $form_state->setValueForElement($element['class'], NULL);
