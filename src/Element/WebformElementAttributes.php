@@ -178,8 +178,8 @@ class WebformElementAttributes extends FormElementBase {
     }
 
     if (!empty($values['attributes'])) {
-      // The YAML string might be invalid, but it is enough to suppress the
-      // exception thrown by the unserializer because the "webform_codemirror"
+      // The YAML string might be invalid, but here it is enough to suppress the
+      // exception thrown by the YAML decoder because the "webform_codemirror"
       // form element will perform the validation if it is configured so.
       try {
         $attributes += Yaml::decode($values['attributes']);
