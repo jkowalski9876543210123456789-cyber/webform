@@ -91,7 +91,7 @@ webform_element_attributes_no_classes:
     // validation error message.
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->elementTextContains('css', '[role="alert"]', 'Error message');
-    /** @see \Drupal\webform\Element\WebformElementAttributes::processWebformElementAttributes() */
+    /* @see \Drupal\webform\Element\WebformElementAttributes::processWebformElementAttributes() */
     $this->assertSession()->pageTextContains("$element_title custom attributes (YAML) is not valid.");
   }
 
