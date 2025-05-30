@@ -54,7 +54,7 @@ class WebformVariantOverrideTest extends WebformBrowserTestBase {
     $this->postSubmission($webform, [], NULL, ['query' => ['_webform_variant[variant]' => 'No-Results']]);
     $assert_session->responseNotContains('New submission added to Test: Variant override.');
     // $assert_session->responseContains('No results were saved to the database.');
-
+    //
     // Check overriding form properties such as method and action.
     $this->drupalGet('/webform/test_variant_override', ['query' => ['_webform_variant[variant]' => 'Custom-Form-Properties']]);
     $assert_session->responseContains('action="https://drupal.org" method="get"');
