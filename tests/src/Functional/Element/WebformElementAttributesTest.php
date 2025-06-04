@@ -62,14 +62,17 @@ webform_element_attributes_no_classes:
    *
    * @param string $main_property
    *   Name of the main property which has a YAML attributes input.
-   * @param string $element_title
-   *   Human label of the main property.
+   * @param string $yaml_string
+   *   The YAML string to test with.
+   * @param string $expected_error
+   *   The expected error.
    *
    * @dataProvider providerTestInvalidYaml
    */
   public function testInvalidElementAttributesValidation(
     string $main_property,
-    string $element_title,
+    string $yaml_string,
+    string $expected_error,
   ): void {
     $moduleInstaller = \Drupal::service('module_installer');
     $moduleInstaller->install(['webform_ui']);
@@ -78,11 +81,9 @@ webform_element_attributes_no_classes:
     $this->drupalGet('admin/structure/webform/manage/contact/element/message/edit');
     $this->assertSession()->statusCodeEquals(200);
 
-    $this->assertSession()->pageTextContains("$element_title custom attributes (YAML)");
-
     $this->submitForm(
       [
-        "properties[$main_property][attributes]" => 'invalid: YAML: string',
+        "properties[$main_property][attributes]" => $yaml_string,
       ],
       'Save',
     );
@@ -92,7 +93,7 @@ webform_element_attributes_no_classes:
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->elementTextContains('css', '[role="alert"]', 'Error message');
     /* @see \Drupal\webform\Element\WebformElementAttributes::processWebformElementAttributes() */
-    $this->assertSession()->pageTextContains("$element_title custom attributes (YAML) is not valid.");
+    $this->assertSession()->elementTextContains('css', '[role="alert"]', $expected_error);
   }
 
   /**
@@ -103,8 +104,21 @@ webform_element_attributes_no_classes:
    */
   public static function providerTestInvalidYaml(): array {
     return [
-      'attributes' => ['attributes', 'Element'],
-      'wrapper_attributes' => ['wrapper_attributes', 'Wrapper'],
+      'attributes, invalid YAML' => [
+        'attributes',
+        'invalid: YAML: string',
+        'Element custom attributes (YAML) is not valid.',
+      ],
+      'attributes, non-array YAML' => [
+        'attributes',
+        'valid YAML but not an array',
+        'YAML must contain an associative array of elements.',
+      ],
+      'wrapper_attributes, invalid YAML' => [
+        'wrapper_attributes',
+        'invalid: YAML: string',
+        'Wrapper custom attributes (YAML) is not valid.',
+      ],
     ];
   }
 

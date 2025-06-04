@@ -178,13 +178,19 @@ class WebformElementAttributes extends FormElementBase {
     }
 
     if (!empty($values['attributes'])) {
-      // The YAML string might be invalid, but here it is enough to suppress the
-      // exception thrown by the YAML decoder because the "webform_codemirror"
-      // form element will perform the validation if it is configured so.
+      $decoded = [];
+      // The YAML string might be invalid, or the decoded value can be just a
+      // string. But here, it is enough to suppress the exception thrown by the
+      // YAML decoder, because the "webform_codemirror" form element will
+      // perform the validation if it is configured so.
       try {
-        $attributes += Yaml::decode($values['attributes']);
+        $decoded = Yaml::decode($values['attributes']);
       }
       catch (InvalidDataTypeException) {
+      }
+
+      if (is_array($decoded)) {
+        $attributes += $decoded;
       }
     }
 
