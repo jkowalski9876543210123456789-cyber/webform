@@ -584,6 +584,25 @@ trait WebformEntityReferenceTrait {
         ],
       ];
     }
+  
+    // We shouldn't trigger ajax on sort and direction fields, because it will
+    // have a conflict with states API.
+    if (isset($form['entity_reference']['selection_settings']['sort']['field'])) {
+      $form['entity_reference']['selection_settings']['sort']['field']['#ajax'] = FALSE;
+      // In some cases names could be "settings[selection_settings][target_bundles]".
+      $form['entity_reference']['selection_settings']['sort']['field']['#states'] = [
+        'visible' => [
+          ':input[name^="properties[selection_settings][target_bundles]"]' => ['checked' => TRUE],
+        ],
+      ];
+    }
+    if (isset($form['entity_reference']['selection_settings']['sort']['settings']['direction'])) {
+      $form['entity_reference']['selection_settings']['sort']['settings']['direction']['#ajax'] = FALSE;
+      $form['entity_reference']['selection_settings']['sort']['settings']['direction']['#states']['visible'] = [
+        ':input[name^="properties[selection_settings][sort][field]"]' => ['!value' => '_none',],
+        ':input[name^="properties[selection_settings][target_bundles]"]' => ['checked' => TRUE,],
+      ];
+    }
 
     // Apply ajax handling.
     $ajax_id = 'webform-entity-reference';
