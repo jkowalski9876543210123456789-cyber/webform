@@ -2293,23 +2293,21 @@ class WebformSubmissionForm extends ContentEntityForm {
    */
   protected function getCurrentPage(array &$form, FormStateInterface $form_state) {
     if ($form_state->get('current_page') === NULL) {
-      return NULL;
-    }
-    
-    $pages = $this->getWebform()->getPages($this->operation, $this->entity);
-    if (empty($pages)) {
-      $form_state->set('current_page', '');
-    }
-    else {
-      $current_page = $this->entity->getCurrentPage();
-      if ($current_page && isset($pages[$current_page]) && !$this->entity->isCompleted()) {
-        $form_state->set('current_page', $current_page);
+      $pages = $this->getWebform()->getPages($this->operation, $this->entity);
+      if (empty($pages)) {
+        $form_state->set('current_page', '');
       }
       else {
-        $form_state->set('current_page', WebformArrayHelper::getFirstKey($pages));
+        $current_page = $this->entity->getCurrentPage();
+        if ($current_page && isset($pages[$current_page]) && !$this->entity->isCompleted()) {
+          $form_state->set('current_page', $current_page);
+        }
+        else {
+          $form_state->set('current_page', WebformArrayHelper::getFirstKey($pages));
+        }
       }
     }
-    return (string) $form_state->get('current_page');
+    return $form_state->get('current_page') !== NULL ? (string) $form_state->get('current_page') : NULL;
   }
 
   /**
