@@ -111,7 +111,7 @@ class WebformArrayHelper {
    */
   public static function getFirstKey(array $array) {
     $keys = array_keys($array);
-    return reset($keys);
+    return !empty($keys) ? (string) reset($keys) : NULL;
   }
 
   /**
@@ -125,7 +125,7 @@ class WebformArrayHelper {
    */
   public static function getLastKey(array $array) {
     $keys = array_keys($array);
-    return end($keys);
+    return !empty($keys) ? (string) end($keys) : NULL;
   }
 
   /**
@@ -178,7 +178,7 @@ class WebformArrayHelper {
     $array_key = reset($array_keys);
     do {
       if ($array_key == $key) {
-        return $direction($array_keys);
+        return (string) $direction($array_keys);
       }
     } while ($array_key = next($array_keys));
     return NULL;
