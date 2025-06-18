@@ -25,15 +25,17 @@
         var $dialog = $element.find('.webform-confirmation-modal--content');
 
         var options = {
-          dialogClass: 'webform-confirmation-modal',
+          classes: {
+            "ui-dialog": "webform-confirmation-modal",
+          },
           minWidth: 600,
           resizable: false,
-          title: $element.find('.webform-confirmation-modal--title').text(),
+          title: $element.find(".webform-confirmation-modal--title").text(),
           close: function (event) {
             Drupal.dialog(event.target).close();
-            Drupal.detachBehaviors(event.target, null, 'unload');
+            Drupal.detachBehaviors(event.target, null, "unload");
             $(event.target).remove();
-          }
+          },
         };
 
         options = $.extend(options, Drupal.webform.confirmationModal.options);
