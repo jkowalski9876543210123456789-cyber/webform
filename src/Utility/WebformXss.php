@@ -22,6 +22,8 @@ class WebformXss {
     $allowed_tags[] = 'fieldset';
     $allowed_tags[] = 'legend';
     $allowed_tags[] = 'font';
+    $allowed_tags[] = 'svg';
+    $allowed_tags[] = 'path';
     return $allowed_tags;
   }
 
