@@ -399,7 +399,7 @@ class WebformSubmissionExportImportImporter implements WebformSubmissionExportIm
     $index = 0;
     while ($index < $offset && !feof($handle)) {
       $line = fgetcsv($handle);
-      if (!empty($line) && $line !== ['']) {
+      if (!empty($line) && !is_null(array_pop($line))) {
         $index++;
       }
     }
