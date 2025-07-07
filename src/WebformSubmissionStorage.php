@@ -148,6 +148,10 @@ class WebformSubmissionStorage extends SqlContentEntityStorage implements Webfor
     if (!$webform->access('submission_update_any')) {
       unset($definitions['token']);
     }
+
+    // Allow other modules to alter field definition access.
+    $this->moduleHandler()->alter('webform_submission_field_definition_access', $definitions, $webform);
+
     return $definitions;
   }
 

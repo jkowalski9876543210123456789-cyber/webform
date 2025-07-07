@@ -72,6 +72,8 @@ interface WebformSubmissionStorageInterface extends ContentEntityStorageInterfac
    *
    * @return array
    *   Field definitions with access checked.
+   *
+   * @see hook_webform_submission_field_definition_access_alter()
    */
   public function checkFieldDefinitionAccess(WebformInterface $webform, array $definitions);
 
