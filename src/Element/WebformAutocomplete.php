@@ -61,7 +61,7 @@ class WebformAutocomplete extends Textfield {
         $options = WebformOptions::getElementOptions($element);
       }
       if (in_array($value, $options)) {
-        $form_state->setValueForElement($element, $options[array_search($value, $options)]);
+        $form_state->setValueForElement($element, $value);
       }
       else {
         $form_state->setError($element, t('Please select a valid option for @label.', ['@label' => $element['#title']]));
