@@ -126,6 +126,8 @@ use Drupal\webform\WebformSubmissionStorageInterface;
  *   lookup_keys = {
  *     "status",
  *     "template",
+ *     "css",
+ *     "javascript",
  *   },
  * )
  */

@@ -19,8 +19,17 @@ class WebformLibrariesHooks {
   public function libraryInfoBuild() {
     $base_path = base_path();
     $default_query_string = \Drupal::service('asset.query_string')->get();
+
+    // Only load webforms that specify CSS or JavaScript.
+    $query = \Drupal::entityQuery('webform');
+    $condition_group = $query->orConditionGroup()
+      ->condition('css', '', '<>')
+      ->condition('javascript', '', '<>');
+    $query->condition($condition_group);
+    $result = $query->execute();
+
     /** @var \Drupal\webform\WebformInterface[] $webforms */
-    $webforms = Webform::loadMultiple();
+    $webforms = Webform::loadMultiple($result);
     $libraries = [];
     foreach ($webforms as $webform_id => $webform) {
       $assets = array_filter($webform->getAssets());
