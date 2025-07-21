@@ -30,4 +30,4 @@ include:
 
 composer:
   variables:
-    DRUPAL_CORE: 10.3.12
+    DRUPAL_CORE: 10.4.8
