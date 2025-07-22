@@ -9,6 +9,8 @@ use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Mail\MailFormatHelper;
 use Drupal\address\FieldHelper;
 use Drupal\address\LabelHelper;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
@@ -17,21 +19,18 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides a 'address' element.
  *
- * @WebformElement(
- *   id = "address",
- *   label = @Translation("Advanced address"),
- *   description = @Translation("Provides advanced element for storing, validating and displaying international postal addresses."),
- *   category = @Translation("Composite elements"),
- *   composite = TRUE,
- *   multiline = TRUE,
- *   states_wrapper = TRUE,
- *   dependencies = {
- *     "address",
- *   }
- * )
- *
  * @see \Drupal\address\Element\Address
  */
+#[WebformElement(
+  id: 'address',
+  label: new TranslatableMarkup('Advanced address'),
+  dependencies: ['address'],
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides advanced element for storing, validating and displaying international postal addresses.'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class Address extends WebformCompositeBase {
 
   /**

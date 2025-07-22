@@ -2,18 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'container' element.
- *
- * @WebformElement(
- *   id = "container",
- *   default_key = "container",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Container.php/class/Container",
- *   label = @Translation("Container"),
- *   description = @Translation("Provides an element that wraps child elements in a container."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'container',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Container.php/class/Container',
+  label: new TranslatableMarkup('Container'),
+  default_key: 'container',
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides an element that wraps child elements in a container.')
+)]
 class Container extends ContainerBase {
 
   /**

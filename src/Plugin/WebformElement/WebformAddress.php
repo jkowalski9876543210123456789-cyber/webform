@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides an 'address' element.
- *
- * @WebformElement(
- *   id = "webform_address",
- *   label = @Translation("Address"),
- *   description = @Translation("Provides a form element to collect address information (street, city, state, zip)."),
- *   category = @Translation("Composite elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_address',
+  label: new TranslatableMarkup('Address'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides a form element to collect address information (street, city, state, zip).'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformAddress extends WebformCompositeBase {
 
   /**

@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformRating as WebformRatingElement;
 use Drupal\webform\WebformInterface;
@@ -9,14 +11,12 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'rating' element.
- *
- * @WebformElement(
- *   id = "webform_rating",
- *   label = @Translation("Rating"),
- *   description = @Translation("Provides a form element to rate something using an attractive voting widget. Rating widget is provided by the <a href=""https://github.com/gjunge/rateit.js"">RateIt</a> library."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_rating',
+  label: new TranslatableMarkup('Rating'),
+  description: new TranslatableMarkup('Provides a form element to rate something using an attractive voting widget. Rating widget is provided by the <a href="https://github.com/gjunge/rateit.js">RateIt</a> library.')
+)]
 class WebformRating extends Range {
 
   /**

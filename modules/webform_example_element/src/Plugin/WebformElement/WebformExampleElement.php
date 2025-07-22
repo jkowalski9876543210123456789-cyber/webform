@@ -3,24 +3,25 @@
 namespace Drupal\webform_example_element\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_example_element' element.
  *
- * @WebformElement(
- *   id = "webform_example_element",
- *   label = @Translation("Webform example element"),
- *   description = @Translation("Provides a webform element example."),
- *   category = @Translation("Example elements"),
- * )
- *
  * @see \Drupal\webform_example_element\Element\WebformExampleElement
  * @see \Drupal\webform\Plugin\WebformElementBase
  * @see \Drupal\webform\Plugin\WebformElementInterface
  * @see \Drupal\webform\Annotation\WebformElement
  */
+#[WebformElement(
+  id: 'webform_example_element',
+  label: new TranslatableMarkup('Webform example element'),
+  category: new TranslatableMarkup('Example elements'),
+  description: new TranslatableMarkup('Provides a webform element example.')
+)]
 class WebformExampleElement extends WebformElementBase {
 
   /**

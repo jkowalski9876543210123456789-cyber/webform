@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformMessage as WebformMessageElement;
 use Drupal\webform\Plugin\WebformElementBase;
@@ -9,15 +11,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a hidden 'vertical_tabs' element.
- *
- * @WebformElement(
- *   id = "vertical_tabs",
- *   label = @Translation("Vertical tabs"),
- *   description = @Translation("Provides a vertical tabs element."),
- *   category = @Translation("Markup elements"),
- *   hidden = TRUE
- * )
  */
+#[WebformElement(
+  id: 'vertical_tabs',
+  label: new TranslatableMarkup('Vertical tabs'),
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides a vertical tabs element.'),
+  hidden: TRUE
+)]
 class VerticalTabs extends WebformElementBase {
 
   /**

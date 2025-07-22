@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'select' element.
- *
- * @WebformElement(
- *   id = "select",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Select.php/class/Select",
- *   label = @Translation("Select"),
- *   description = @Translation("Provides a form element for a drop-down menu or scrolling selection box."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'select',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Select.php/class/Select',
+  label: new TranslatableMarkup('Select'),
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for a drop-down menu or scrolling selection box.')
+)]
 class Select extends OptionsBase {
 
   /**

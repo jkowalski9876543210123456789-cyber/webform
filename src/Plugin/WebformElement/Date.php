@@ -3,19 +3,20 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Datetime\Entity\DateFormat;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'date' element.
- *
- * @WebformElement(
- *   id = "date",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Date.php/class/Date",
- *   label = @Translation("Date"),
- *   description = @Translation("Provides a form element for date selection."),
- *   category = @Translation("Date/time elements"),
- * )
  */
+#[WebformElement(
+  id: 'date',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Date.php/class/Date',
+  label: new TranslatableMarkup('Date'),
+  category: new TranslatableMarkup('Date/time elements'),
+  description: new TranslatableMarkup('Provides a form element for date selection.')
+)]
 class Date extends DateBase {
 
   /**

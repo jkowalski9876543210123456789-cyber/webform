@@ -4,25 +4,27 @@ namespace Drupal\webform\Plugin\WebformHandler;
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform submission action handler.
- *
- * @WebformHandler(
- *   id = "action",
- *   label = @Translation("Action"),
- *   category = @Translation("Action"),
- *   description = @Translation("Trigger an action on a submission."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- *   tokens = TRUE,
- * )
  */
+#[WebformHandler(
+  id: 'action',
+  label: new TranslatableMarkup('Action'),
+  category: new TranslatableMarkup('Action'),
+  description: new TranslatableMarkup('Trigger an action on a submission.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_PROCESSED,
+  tokens: TRUE,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class ActionWebformHandler extends WebformHandlerBase {
 
   /**

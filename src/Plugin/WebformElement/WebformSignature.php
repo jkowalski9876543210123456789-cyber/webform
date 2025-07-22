@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Component\Utility\Crypt;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -19,14 +21,12 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
 
 /**
  * Provides a 'signature' element.
- *
- * @WebformElement(
- *   id = "webform_signature",
- *   label = @Translation("Signature"),
- *   description = @Translation("Provides a form element to collect electronic signatures from users. Signature support is provided by the <a href=""https://github.com/szimek/signature_pad"">Signature Pad</a> library."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_signature',
+  label: new TranslatableMarkup('Signature'),
+  description: new TranslatableMarkup('Provides a form element to collect electronic signatures from users. Signature support is provided by the <a href="https://github.com/szimek/signature_pad">Signature Pad</a> library.')
+)]
 class WebformSignature extends WebformElementBase implements WebformElementFileDownloadAccessInterface {
 
   /**

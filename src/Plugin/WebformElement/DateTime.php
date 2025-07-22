@@ -6,20 +6,21 @@ use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\Core\Datetime\Entity\DateFormat;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Security\TrustedCallbackInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionConditionsValidator;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'datetime' element.
- *
- * @WebformElement(
- *   id = "datetime",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Datetime!Element!Datetime.php/class/Datetime",
- *   label = @Translation("Date/time"),
- *   description = @Translation("Provides a form element for date & time selection."),
- *   category = @Translation("Date/time elements"),
- * )
  */
+#[WebformElement(
+  id: 'datetime',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Datetime!Element!Datetime.php/class/Datetime',
+  label: new TranslatableMarkup('Date/time'),
+  category: new TranslatableMarkup('Date/time elements'),
+  description: new TranslatableMarkup('Provides a form element for date & time selection.')
+)]
 class DateTime extends DateBase implements TrustedCallbackInterface {
 
   /**

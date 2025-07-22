@@ -2,22 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Element\WebformTermCheckboxes as TermCheckboxesElement;
 use Drupal\webform\Plugin\WebformElementEntityReferenceInterface;
 
 /**
  * Provides a 'webform_term_checkboxes' element.
- *
- * @WebformElement(
- *   id = "webform_term_checkboxes",
- *   label = @Translation("Term checkboxes"),
- *   description = @Translation("Provides a form element to select a single or multiple terms displayed as hierarchical tree or as breadcrumbs using checkboxes."),
- *   category = @Translation("Entity reference elements"),
- *   dependencies = {
- *     "taxonomy",
- *   },
- * )
  */
+#[WebformElement(
+  id: 'webform_term_checkboxes',
+  label: new TranslatableMarkup('Term checkboxes'),
+  dependencies: ['taxonomy'],
+  category: new TranslatableMarkup('Entity reference elements'),
+  description: new TranslatableMarkup('Provides a form element to select a single or multiple terms displayed as hierarchical tree or as breadcrumbs using checkboxes.')
+)]
 class WebformTermCheckboxes extends Checkboxes implements WebformElementEntityReferenceInterface {
 
   use WebformTermReferenceTrait;

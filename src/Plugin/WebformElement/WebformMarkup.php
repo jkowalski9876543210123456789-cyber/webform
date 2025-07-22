@@ -2,22 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Mail\MailFormatHelper;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_markup' element.
- *
- * @WebformElement(
- *   id = "webform_markup",
- *   default_key = "markup",
- *   label = @Translation("Basic HTML"),
- *   description = @Translation("Provides an element to render basic HTML markup."),
- *   category = @Translation("Markup elements"),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_markup',
+  label: new TranslatableMarkup('Basic HTML'),
+  default_key: 'markup',
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides an element to render basic HTML markup.'),
+  states_wrapper: TRUE
+)]
 class WebformMarkup extends WebformMarkupBase {
 
   /**

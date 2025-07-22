@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'url' element.
- *
- * @WebformElement(
- *   id = "url",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Url.php/class/Url",
- *   label = @Translation("URL"),
- *   description = @Translation("Provides a form element for input of a URL."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'url',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Url.php/class/Url',
+  label: new TranslatableMarkup('URL'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for input of a URL.')
+)]
 class Url extends TextBase {
 
   /**

@@ -3,18 +3,19 @@
 namespace Drupal\webform_test_exporter\Plugin\WebformExporter;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\Plugin\WebformExporter\TableWebformExporter;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a test exporter.
- *
- * @WebformExporter(
- *   id = "test",
- *   label = @Translation("Test"),
- *   description = @Translation("Test exporter results as an HTML table in reverse column order."),
- * )
  */
+#[WebformExporter(
+  id: 'test',
+  label: new TranslatableMarkup('Test'),
+  description: new TranslatableMarkup('Test exporter results as an HTML table in reverse column order.')
+)]
 class TestWebformExporter extends TableWebformExporter {
 
   /**

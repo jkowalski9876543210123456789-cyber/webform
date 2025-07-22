@@ -8,6 +8,8 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\OptGroup;
 use Drupal\Core\Render\Element;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Element\WebformAjaxElementTrait;
 use Drupal\webform\Element\WebformEntityTrait;
 use Drupal\webform\Element\WebformMessage;
@@ -16,6 +18,7 @@ use Drupal\webform\Plugin\WebformElement\OptionsBase;
 use Drupal\webform\Plugin\WebformElement\TableSelect;
 use Drupal\webform\Plugin\WebformElementEntityOptionsInterface;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\Utility\WebformOptionsHelper;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform_options_limit\Plugin\WebformOptionsLimitHandlerInterface;
@@ -23,17 +26,16 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform options and boolean (boolean) limit handler.
- *
- * @WebformHandler(
- *   id = "options_limit",
- *   label = @Translation("Options/Checkbox limit"),
- *   category = @Translation("Options"),
- *   description = @Translation("Define options or checkbox submission limits."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_IGNORED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_REQUIRED,
- * )
  */
+#[WebformHandler(
+  id: 'options_limit',
+  label: new TranslatableMarkup('Options/Checkbox limit'),
+  category: new TranslatableMarkup('Options'),
+  description: new TranslatableMarkup('Define options or checkbox submission limits.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_IGNORED,
+  submission: WebformHandlerInterface::SUBMISSION_REQUIRED
+)]
 class OptionsLimitWebformHandler extends WebformHandlerBase implements WebformOptionsLimitHandlerInterface {
 
   use WebformAjaxElementTrait;

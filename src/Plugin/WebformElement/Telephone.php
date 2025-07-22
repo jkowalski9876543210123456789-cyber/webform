@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use libphonenumber\PhoneNumberFormat;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Form\FormStateInterface;
@@ -11,17 +13,16 @@ use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 // phpcs:disable Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
-
 /**
  * Provides a 'tel' element.
- *
- * @WebformElement(
- *   id = "tel",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Tel.php/class/Tel",
- *   label = @Translation("Telephone"), description = @Translation("Provides a form element for entering a telephone number."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'tel',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Tel.php/class/Tel',
+  label: new TranslatableMarkup('Telephone'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for entering a telephone number.')
+)]
 class Telephone extends TextBase {
 
   /**

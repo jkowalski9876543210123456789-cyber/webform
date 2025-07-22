@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformMessage as WebformMessageElement;
 use Drupal\webform\Plugin\WebformElementBase;
@@ -12,15 +14,14 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Provides a 'webform_table_row' element.
- *
- * @WebformElement(
- *   id = "webform_table_row",
- *   label = @Translation("Table row"),
- *   description = @Translation("Provides an element to render a table row."),
- *   category = @Translation("Containers"),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_table_row',
+  label: new TranslatableMarkup('Table row'),
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides an element to render a table row.'),
+  hidden: TRUE
+)]
 class WebformTableRow extends WebformElementBase {
 
   /**

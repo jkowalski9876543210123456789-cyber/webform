@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'details' element.
- *
- * @WebformElement(
- *   id = "details",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Details.php/class/Details",
- *   label = @Translation("Details"),
- *   description = @Translation("Provides an interactive element that a user can open and close."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'details',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Details.php/class/Details',
+  label: new TranslatableMarkup('Details'),
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides an interactive element that a user can open and close.')
+)]
 class Details extends ContainerBase {
 
   /**

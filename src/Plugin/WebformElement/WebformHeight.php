@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformHeight as WebformHeightElement;
 use Drupal\webform\Plugin\WebformElementBase;
@@ -11,14 +13,13 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'height' element.
- *
- * @WebformElement(
- *   id = "webform_height",
- *   label = @Translation("Height (feet/inches)"),
- *   description = @Translation("Provides a form element to collect height in feet and inches."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_height',
+  label: new TranslatableMarkup('Height (feet/inches)'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element to collect height in feet and inches.')
+)]
 class WebformHeight extends WebformElementBase {
 
   /**

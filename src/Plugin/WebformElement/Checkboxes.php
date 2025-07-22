@@ -3,6 +3,8 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\webform\Utility\WebformOptionsHelper;
 use Drupal\webform\WebformSubmissionConditionsValidator;
@@ -10,15 +12,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'checkboxes' element.
- *
- * @WebformElement(
- *   id = "checkboxes",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Checkboxes.php/class/Checkboxes",
- *   label = @Translation("Checkboxes"),
- *   description = @Translation("Provides a form element for a set of checkboxes."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'checkboxes',
+  label: new TranslatableMarkup('Checkboxes'),
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Checkboxes.php/class/Checkboxes',
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for a set of checkboxes.')
+)]
 class Checkboxes extends OptionsBase {
 
   /**

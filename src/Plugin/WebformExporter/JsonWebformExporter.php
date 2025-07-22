@@ -3,19 +3,20 @@
 namespace Drupal\webform\Plugin\WebformExporter;
 
 use Drupal\Component\Serialization\Json;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a JSON document exporter.
- *
- * @WebformExporter(
- *   id = "json",
- *   label = @Translation("JSON documents"),
- *   description = @Translation("Exports results as JSON documents."),
- *   archive = TRUE,
- *   options = FALSE,
- * )
  */
+#[WebformExporter(
+  id: 'json',
+  label: new TranslatableMarkup('JSON documents'),
+  description: new TranslatableMarkup('Exports results as JSON documents.'),
+  archive: TRUE,
+  options: FALSE
+)]
 class JsonWebformExporter extends DocumentBaseWebformExporter {
 
   /**

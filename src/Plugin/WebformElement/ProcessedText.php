@@ -2,6 +2,7 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Mail\MailFormatHelper;
 use Drupal\webform\WebformSubmissionInterface;
@@ -9,16 +10,15 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'processed_text' element.
- *
- * @WebformElement(
- *   id = "processed_text",
- *   default_key = "processed_text",
- *   label = @Translation("Advanced HTML/Text"),
- *   category = @Translation("Markup elements"),
- *   description = @Translation("Provides an element to render advanced HTML markup and processed text."),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'processed_text',
+  label: new \Drupal\Core\StringTranslation\TranslatableMarkup('Advanced HTML/Text'),
+  default_key: 'processed_text',
+  category: new \Drupal\Core\StringTranslation\TranslatableMarkup('Markup elements'),
+  description: new \Drupal\Core\StringTranslation\TranslatableMarkup('Provides an element to render advanced HTML markup and processed text.'),
+  states_wrapper: TRUE
+)]
 class ProcessedText extends WebformMarkupBase {
 
   /**

@@ -2,17 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'search' element.
- *
- * @WebformElement(
- *   id = "search",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Search.php/class/Search",
- *   label = @Translation("Search"),
- *   description = @Translation("Provides form element for entering a search phrase."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'search',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Search.php/class/Search',
+  label: new TranslatableMarkup('Search'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides form element for entering a search phrase.')
+)]
 class Search extends TextBase {
 
   /**

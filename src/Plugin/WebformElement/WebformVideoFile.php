@@ -2,20 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'webform_video_file' element.
- *
- * @WebformElement(
- *   id = "webform_video_file",
- *   label = @Translation("Video file"),
- *   description = @Translation("Provides a form element for uploading and saving a video file."),
- *   category = @Translation("File upload elements"),
- *   states_wrapper = TRUE,
- *   dependencies = {
- *     "file",
- *   }
- * )
  */
+#[WebformElement(
+  id: 'webform_video_file',
+  label: new TranslatableMarkup('Video file'),
+  dependencies: ['file'],
+  category: new TranslatableMarkup('File upload elements'),
+  description: new TranslatableMarkup('Provides a form element for uploading and saving a video file.'),
+  states_wrapper: TRUE
+)]
 class WebformVideoFile extends WebformManagedFileBase {
 
   /**

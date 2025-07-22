@@ -4,18 +4,19 @@ namespace Drupal\webform_test_element\Plugin\WebformElement;
 
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Element\WebformAjaxElementTrait;
 use Drupal\webform\Plugin\WebformElementBase;
 
 /**
  * Provides a 'webform_test_element_properties' element.
- *
- * @WebformElement(
- *   id = "webform_test_element_properties",
- *   label = @Translation("Test element properties (Ajax)"),
- *   description = @Translation("Provides a form element for testing Ajax support.")
- * )
  */
+#[WebformElement(
+  id: 'webform_test_element_properties',
+  label: new TranslatableMarkup('Test element properties (Ajax)'),
+  description: new TranslatableMarkup('Provides a form element for testing Ajax support.')
+)]
 class WebformTestElementProperties extends WebformElementBase {
 
   use WebformAjaxElementTrait;

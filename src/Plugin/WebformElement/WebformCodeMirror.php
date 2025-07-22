@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformInterface;
@@ -9,15 +11,12 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_codemirror' element.
- *
- * @WebformElement(
- *   id = "webform_codemirror",
- *   label = @Translation("CodeMirror"),
- *   description = @Translation("Provides a form element for editing code in a number of programming languages and markup. Code editing support is provided by the <a href=""https://codemirror.net"">CodeMirror</a> library."),
- *   category = @Translation("Advanced elements"),
- *   multiline = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_codemirror',
+  label: new TranslatableMarkup('CodeMirror'),
+  description: new TranslatableMarkup('Provides a form element for editing code in a number of programming languages and markup. Code editing support is provided by the <a href="https://codemirror.net">CodeMirror</a> library.'),
+)]
 class WebformCodeMirror extends WebformElementBase {
 
   /**

@@ -2,21 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformHandler;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 
 /**
  * Defines a fallback plugin for missing webform handler plugins.
- *
- * @WebformHandler(
- *   id = "broken",
- *   label = @Translation("Broken/Missing"),
- *   category = @Translation("Broken"),
- *   description = @Translation("Broken/missing webform handler plugin."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_IGNORED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- * )
  */
+#[WebformHandler(
+  id: 'broken',
+  label: new TranslatableMarkup('Broken/Missing'),
+  category: new TranslatableMarkup('Broken'),
+  description: new TranslatableMarkup('Broken/missing webform handler plugin.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_IGNORED,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class BrokenWebformHandler extends WebformHandlerBase {
 
   /**

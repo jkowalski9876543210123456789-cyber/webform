@@ -3,19 +3,20 @@
 namespace Drupal\webform_example_variant\Plugin\WebformVariant;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformVariant;
 use Drupal\webform\Plugin\WebformVariantBase;
 use Drupal\webform\WebformInterface;
 
 /**
  * Webform example variant.
- *
- * @WebformVariant(
- *   id = "example",
- *   label = @Translation("Example"),
- *   category = @Translation("Example"),
- *   description = @Translation("Example of a webform variant."),
- * )
  */
+#[WebformVariant(
+  id: 'example',
+  label: new TranslatableMarkup('Example'),
+  category: new TranslatableMarkup('Example'),
+  description: new TranslatableMarkup('Example of a webform variant.')
+)]
 class ExampleWebformVariant extends WebformVariantBase {
 
   /**

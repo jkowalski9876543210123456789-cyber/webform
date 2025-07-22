@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Template\Attribute;
@@ -9,15 +11,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'range' element.
- *
- * @WebformElement(
- *   id = "range",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Range.php/class/Range",
- *   label = @Translation("Range"),
- *   description = @Translation("Provides a form element for input of a number within a specific range using a slider."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'range',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Range.php/class/Range',
+  label: new TranslatableMarkup('Range'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for input of a number within a specific range using a slider.')
+)]
 class Range extends NumericBase {
 
   /**

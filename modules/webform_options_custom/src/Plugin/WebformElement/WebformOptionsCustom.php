@@ -3,6 +3,8 @@
 namespace Drupal\webform_options_custom\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Element\WebformMessage;
 use Drupal\webform\Entity\WebformOptions;
@@ -11,19 +13,19 @@ use Drupal\webform\Plugin\WebformElementAssetInterface;
 use Drupal\webform\Utility\WebformOptionsHelper;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
+use Drupal\webform_options_custom\Plugin\Derivative\WebformOptionsCustomDeriver;
 use Drupal\webform_options_custom\Plugin\WebformOptionsCustomInterface;
 
 /**
  * Provides a custom options element.
- *
- * @WebformElement(
- *   id = "webform_options_custom",
- *   label = @Translation("Custom element"),
- *   description = @Translation("Provides a form element for creating custom options using HTML and SVG markup."),
- *   category = @Translation("Custom elements"),
- *   deriver = "Drupal\webform_options_custom\Plugin\Derivative\WebformOptionsCustomDeriver"
- * )
  */
+#[WebformElement(
+  id: 'webform_options_custom',
+  label: new TranslatableMarkup('Custom element'),
+  category: new TranslatableMarkup('Custom elements'),
+  description: new TranslatableMarkup('Provides a form element for creating custom options using HTML and SVG markup.'),
+  deriver: WebformOptionsCustomDeriver::class
+)]
 class WebformOptionsCustom extends Select implements WebformOptionsCustomInterface, WebformElementAssetInterface {
 
   /**

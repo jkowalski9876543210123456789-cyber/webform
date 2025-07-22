@@ -3,20 +3,21 @@
 namespace Drupal\webform_cards\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElement\ContainerBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'card' element.
- *
- * @WebformElement(
- *   id = "webform_card",
- *   label = @Translation("Card"),
- *   description = @Translation("Provides an element for a fast clientside pagination."),
- *   category = @Translation("Cards"),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_card',
+  label: new TranslatableMarkup('Card'),
+  category: new TranslatableMarkup('Cards'),
+  description: new TranslatableMarkup('Provides an element for a fast clientside pagination.'),
+  hidden: TRUE
+)]
 class WebformCard extends ContainerBase {
 
   /**

@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformInterface;
 
 /**
  * Provides a 'value' element.
- *
- * @WebformElement(
- *   id = "value",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Value.php/class/Value",
- *   label = @Translation("Value"),
- *   description = @Translation("Provides a form element for storage of internal information."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'value',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Value.php/class/Value',
+  label: new TranslatableMarkup('Value'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for storage of internal information.')
+)]
 class Value extends WebformElementBase {
 
   /**

@@ -3,17 +3,18 @@
 namespace Drupal\webform_attachment\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 
 /**
  * Provides a 'webform_attachment_token' element.
- *
- * @WebformElement(
- *   id = "webform_attachment_token",
- *   label = @Translation("Attachment token"),
- *   description = @Translation("Generates an attachment using tokens."),
- *   category = @Translation("File attachment elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_attachment_token',
+  label: new TranslatableMarkup('Attachment token'),
+  category: new TranslatableMarkup('File attachment elements'),
+  description: new TranslatableMarkup('Generates an attachment using tokens.')
+)]
 class WebformAttachmentToken extends WebformAttachmentBase {
 
   /**

@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'machine_name' element.
- *
- * @WebformElement(
- *   id = "machine_name",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!MachineName.php/class/MachineName",
- *   description = @Translation("Provides a form element to enter a machine name, which is validated to ensure that the name is unique and does not contain disallowed characters."),
- *   label = @Translation("Machine name"),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'machine_name',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!MachineName.php/class/MachineName',
+  label: new TranslatableMarkup('Machine name'),
+  description: new TranslatableMarkup('Provides a form element to enter a machine name, which is validated to ensure that the name is unique and does not contain disallowed characters.'),
+  hidden: TRUE
+)]
 class MachineName extends WebformElementBase {
 
   /**

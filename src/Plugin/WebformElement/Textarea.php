@@ -2,22 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Component\Render\HtmlEscapedText;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'textarea' element.
- *
- * @WebformElement(
- *   id = "textarea",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textarea.php/class/Textarea",
- *   label = @Translation("Textarea"),
- *   description = @Translation("Provides a form element for input of multiple-line text."),
- *   category = @Translation("Basic elements"),
- *   multiline = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'textarea',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textarea.php/class/Textarea',
+  label: new TranslatableMarkup('Textarea'),
+  category: new TranslatableMarkup('Basic elements'),
+  description: new TranslatableMarkup('Provides a form element for input of multiple-line text.'), multiline: true)]
 class Textarea extends TextBase {
 
   /**

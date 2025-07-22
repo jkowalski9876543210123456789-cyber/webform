@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'password_confirm' element.
- *
- * @WebformElement(
- *   id = "password_confirm",
- *   label = @Translation("Password confirm"),
- *   category = @Translation("Advanced elements"),
- *   description = @Translation("Provides a form element for double-input of passwords."),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'password_confirm',
+  label: new TranslatableMarkup('Password confirm'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for double-input of passwords.'),
+  states_wrapper: TRUE,
+)]
 class PasswordConfirm extends Password {
 
   /**

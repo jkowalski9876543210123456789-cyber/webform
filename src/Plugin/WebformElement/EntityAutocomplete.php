@@ -3,21 +3,22 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\Plugin\WebformElementEntityReferenceInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'entity_autocomplete' element.
- *
- * @WebformElement(
- *   id = "entity_autocomplete",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Entity!Element!EntityAutocomplete.php/class/EntityAutocomplete",
- *   label = @Translation("Entity autocomplete"),
- *   description = @Translation("Provides a form element to select an entity reference using an autocompletion."),
- *   category = @Translation("Entity reference elements"),
- * )
  */
+#[WebformElement(
+  id: 'entity_autocomplete',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Entity!Element!EntityAutocomplete.php/class/EntityAutocomplete',
+  label: new TranslatableMarkup('Entity autocomplete'),
+  category: new TranslatableMarkup('Entity reference elements'),
+  description: new TranslatableMarkup('Provides a form element to select an entity reference using an autocompletion.')
+)]
 class EntityAutocomplete extends WebformElementBase implements WebformElementEntityReferenceInterface {
 
   use WebformEntityReferenceTrait;

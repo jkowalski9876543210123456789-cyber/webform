@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'textfield' element.
- *
- * @WebformElement(
- *   id = "textfield",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textfield.php/class/Textfield",
- *   label = @Translation("Text field"),
- *   description = @Translation("Provides a form element for input of a single-line text."),
- *   category = @Translation("Basic elements"),
- * )
  */
+#[WebformElement(
+  id: 'textfield',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textfield.php/class/Textfield',
+  label: new TranslatableMarkup('Text field'),
+  category: new TranslatableMarkup('Basic elements'),
+  description: new TranslatableMarkup('Provides a form element for input of a single-line text.')
+)]
 class TextField extends TextBase {
 
   /**

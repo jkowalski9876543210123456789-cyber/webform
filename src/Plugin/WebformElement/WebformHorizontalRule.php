@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\Plugin\WebformElementDisplayOnInterface;
@@ -9,16 +11,15 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_horizontal_rule' element.
- *
- * @WebformElement(
- *   id = "webform_horizontal_rule",
- *   default_key = "horizontal_rule",
- *   label = @Translation("Horizontal rule"),
- *   description = @Translation("Provides a horizontal rule element."),
- *   category = @Translation("Markup elements"),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_horizontal_rule',
+  label: new TranslatableMarkup('Horizontal rule'),
+  default_key: 'horizontal_rule',
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides a horizontal rule element.'),
+  states_wrapper: TRUE
+)]
 class WebformHorizontalRule extends WebformElementBase implements WebformElementDisplayOnInterface {
 
   use WebformDisplayOnTrait;

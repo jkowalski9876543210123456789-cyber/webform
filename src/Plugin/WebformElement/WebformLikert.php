@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformLikert as WebformLikertElement;
 use Drupal\webform\Entity\WebformOptions;
@@ -14,16 +16,12 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'likert' element.
- *
- * @WebformElement(
- *   id = "webform_likert",
- *   label = @Translation("Likert"),
- *   description = @Translation("Provides a form element where users can respond to multiple questions using a <a href=""https://en.wikipedia.org/wiki/Likert_scale"">Likert</a> scale."),
- *   category = @Translation("Options elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_likert',
+  label: new TranslatableMarkup('Likert'),
+  description: new TranslatableMarkup('Provides a form element where users can respond to multiple questions using a <a href="https://en.wikipedia.org/wiki/Likert_scale">Likert</a> scale.')
+)]
 class WebformLikert extends WebformElementBase {
 
   /**

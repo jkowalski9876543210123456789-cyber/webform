@@ -2,22 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'contact' element.
- *
- * @WebformElement(
- *   id = "webform_contact",
- *   label = @Translation("Contact"),
- *   description = @Translation("Provides a form element to collect contact information (name, address, phone, email)."),
- *   category = @Translation("Composite elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_contact',
+  label: new TranslatableMarkup('Contact'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides a form element to collect contact information (name, address, phone, email).'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformContact extends WebformCompositeBase {
 
   /**

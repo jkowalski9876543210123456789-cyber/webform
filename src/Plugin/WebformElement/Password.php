@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'password' element.
- *
- * @WebformElement(
- *   id = "password",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Password.php/class/Password",
- *   label = @Translation("Password"),
- *   description = @Translation("Provides a form element for entering a password, with hidden text."),
- *   category = @Translation("Basic elements"),
- * )
  */
+#[WebformElement(
+  id: 'password',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Password.php/class/Password',
+  label: new TranslatableMarkup('Password'),
+  category: new TranslatableMarkup('Basic elements'),
+  description: new TranslatableMarkup('Provides a form element for entering a password, with hidden text.')
+)]
 class Password extends WebformElementBase {
 
   /**

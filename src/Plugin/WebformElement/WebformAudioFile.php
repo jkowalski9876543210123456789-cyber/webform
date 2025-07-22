@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'webform_audio_file' element.
- *
- * @WebformElement(
- *   id = "webform_audio_file",
- *   label = @Translation("Audio file"),
- *   description = @Translation("Provides a form element for uploading and saving an audio file."),
- *   category = @Translation("File upload elements"),
- *   states_wrapper = TRUE,
- *   dependencies = {
- *     "file",
- *   }
- * )
  */
+#[WebformElement(
+  id: 'webform_audio_file',
+  api: '',
+  dependencies: ['file'],
+  label: new TranslatableMarkup('Audio file'),
+  category: new TranslatableMarkup('File upload elements'),
+  description: new TranslatableMarkup('Provides a form element for uploading and saving an audio file.'),
+  states_wrapper: TRUE
+)]
 class WebformAudioFile extends WebformManagedFileBase {
 
   /**

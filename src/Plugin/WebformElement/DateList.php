@@ -9,20 +9,20 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionConditionsValidator;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'datelist' element.
- *
- * @WebformElement(
- *   id = "datelist",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Datetime!Element!Datelist.php/class/Datelist",
- *   label = @Translation("Date list"),
- *   description = @Translation("Provides a form element for date & time selection using select menus and text fields."),
- *   category = @Translation("Date/time elements"),
- * )
  */
+#[WebformElement(
+  id: 'datelist',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Datetime!Element!Datelist.php/class/Datelist',
+  label: new TranslatableMarkup('Date list'),
+  category: new TranslatableMarkup('Date/time elements'),
+  description: new TranslatableMarkup('Provides a form element for date & time selection using select menus and text fields.')
+)]
 class DateList extends DateBase implements TrustedCallbackInterface {
 
   /**

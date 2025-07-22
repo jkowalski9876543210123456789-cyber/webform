@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Entity\View as ViewEntity;
 use Drupal\webform\Element\WebformMessage as WebformMessageElement;
@@ -9,15 +11,14 @@ use Drupal\webform\Plugin\WebformElementDisplayOnInterface;
 
 /**
  * Provides a hidden 'view' element.
- *
- * @WebformElement(
- *   id = "view",
- *   label = @Translation("View"),
- *   description = @Translation("Provides a view embed element. Only users who can 'Administer views' or 'Edit webform source code' can create and update this element."),
- *   category = @Translation("Markup elements"),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'view',
+  label: new TranslatableMarkup('View'),
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides a view embed element. Only users who can \'Administer views\' or \'Edit webform source code\' can create and update this element.'),
+  states_wrapper: TRUE
+)]
 class View extends WebformMarkupBase {
 
   /**

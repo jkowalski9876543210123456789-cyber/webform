@@ -3,17 +3,18 @@
 namespace Drupal\webform\Plugin\WebformExporter;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a delimited text exporter.
- *
- * @WebformExporter(
- *   id = "delimited",
- *   label = @Translation("Delimited text"),
- *   description = @Translation("Exports results as delimited text file."),
- * )
  */
+#[WebformExporter(
+  id: 'delimited',
+  label: new TranslatableMarkup('Delimited text'),
+  description: new TranslatableMarkup('Exports results as delimited text file.')
+)]
 class DelimitedWebformExporter extends TabularBaseWebformExporter {
 
   /**

@@ -3,6 +3,8 @@
 namespace Drupal\webform_submission_export_import\Plugin\WebformExporter;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\Plugin\WebformExporter\FileHandleTraitWebformExporter;
 use Drupal\webform\Plugin\WebformExporterBase;
 use Drupal\webform\WebformSubmissionInterface;
@@ -10,16 +12,15 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Defines a machine readable CSV export that can be imported back into the current webform.
- *
- * @WebformExporter(
- *   id = "webform_submission_export_import",
- *   label = @Translation("CSV download"),
- *   description = @Translation("Exports results in CSV that can be imported back into the current webform."),
- *   archive = FALSE,
- *   files = FALSE,
- *   options = FALSE,
- * )
  */
+#[WebformExporter(
+  id: 'webform_submission_export_import',
+  label: new TranslatableMarkup('CSV download'),
+  description: new TranslatableMarkup('Exports results in CSV that can be imported back into the current webform.'),
+  archive: FALSE,
+  files: FALSE,
+  options: FALSE
+)]
 class WebformSubmissionExportImportWebformExporter extends WebformExporterBase {
 
   use FileHandleTraitWebformExporter;

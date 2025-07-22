@@ -3,18 +3,19 @@
 namespace Drupal\webform_test_element\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_test_element' element.
- *
- * @WebformElement(
- *   id = "webform_test_element",
- *   label = @Translation("Test element"),
- *   description = @Translation("Provides a form element for testing.")
- * )
  */
+#[WebformElement(
+  id: 'webform_test_element',
+  label: new TranslatableMarkup('Test element'),
+  description: new TranslatableMarkup('Provides a form element for testing.')
+)]
 class WebformTestElement extends WebformElementBase {
 
   /**

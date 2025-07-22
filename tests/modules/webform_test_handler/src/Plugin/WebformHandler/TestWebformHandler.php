@@ -5,23 +5,25 @@ namespace Drupal\webform_test_handler\Plugin\WebformHandler;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Webform submission test handler.
- *
- * @WebformHandler(
- *   id = "test",
- *   label = @Translation("Test"),
- *   category = @Translation("Testing"),
- *   description = @Translation("Tests webform submission handler behaviors."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_SINGLE,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_IGNORED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_REQUIRED,
- * )
  */
+#[WebformHandler(
+  id: 'test',
+  label: new TranslatableMarkup('Test'),
+  category: new TranslatableMarkup('Testing'),
+  description: new TranslatableMarkup('Tests webform submission handler behaviors.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_SINGLE,
+  results: WebformHandlerInterface::RESULTS_IGNORED,
+  submission: WebformHandlerInterface::SUBMISSION_REQUIRED
+)]
 class TestWebformHandler extends WebformHandlerBase {
 
   /**

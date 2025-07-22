@@ -11,8 +11,10 @@ use Drupal\Core\EventSubscriber\MainContentViewSubscriber;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\file\Entity\File;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Element\WebformMessage;
 use Drupal\webform\Plugin\WebformElement\BooleanBase;
 use Drupal\webform\Plugin\WebformElement\NumericBase;
@@ -20,6 +22,7 @@ use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
 use Drupal\webform\Plugin\WebformElement\WebformManagedFileBase;
 use Drupal\webform\Plugin\WebformElementInterface;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformMessageManagerInterface;
 use Drupal\webform\WebformSubmissionInterface;
@@ -29,18 +32,17 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform submission remote post handler.
- *
- * @WebformHandler(
- *   id = "remote_post",
- *   label = @Translation("Remote post"),
- *   category = @Translation("External"),
- *   description = @Translation("Posts webform submissions to a URL."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- *   tokens = TRUE,
- * )
  */
+#[WebformHandler(
+  id: 'remote_post',
+  label: new TranslatableMarkup('Remote post'),
+  category: new TranslatableMarkup('External'),
+  description: new TranslatableMarkup('Posts webform submissions to a URL.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_PROCESSED,
+  tokens: TRUE,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class RemotePostWebformHandler extends WebformHandlerBase {
 
   /**
