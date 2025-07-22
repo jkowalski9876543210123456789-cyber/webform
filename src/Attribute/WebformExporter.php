@@ -51,7 +51,7 @@ class WebformExporter extends Plugin {
     public readonly bool $archive = FALSE,
     public readonly bool $files = TRUE,
     public readonly bool $options = TRUE,
-    public readonly ?string $deriver = NULL
+    public readonly ?string $deriver = NULL,
   ) {}
 
 }

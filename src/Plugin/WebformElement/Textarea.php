@@ -13,10 +13,12 @@ use Drupal\webform\WebformSubmissionInterface;
  */
 #[WebformElement(
   id: 'textarea',
-  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textarea.php/class/Textarea',
   label: new TranslatableMarkup('Textarea'),
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Textarea.php/class/Textarea',
   category: new TranslatableMarkup('Basic elements'),
-  description: new TranslatableMarkup('Provides a form element for input of multiple-line text.'), multiline: true)]
+  description: new TranslatableMarkup('Provides a form element for input of multiple-line text.'),
+  multiline: TRUE
+)]
 class Textarea extends TextBase {
 
   /**

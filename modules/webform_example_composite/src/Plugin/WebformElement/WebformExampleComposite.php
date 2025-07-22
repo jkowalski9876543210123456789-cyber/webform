@@ -10,7 +10,6 @@ use Drupal\webform\WebformSubmissionInterface;
 /**
  * Provides a 'webform_example_composite' element.
  *
- *
  * @see \Drupal\webform_example_composite\Element\WebformExampleComposite
  * @see \Drupal\webform\Plugin\WebformElement\WebformCompositeBase
  * @see \Drupal\webform\Plugin\WebformElementBase

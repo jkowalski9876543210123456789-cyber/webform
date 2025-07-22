@@ -10,7 +10,6 @@ use Drupal\webform\Attribute\WebformElement;
  */
 #[WebformElement(
   id: 'webform_computed_token',
-  ,
   label: new TranslatableMarkup('Computed token'),
   category: new TranslatableMarkup('Computed Elements'),
   description: new TranslatableMarkup('Provides an item to display computed webform submission values using tokens.')

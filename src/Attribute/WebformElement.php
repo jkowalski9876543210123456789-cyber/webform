@@ -31,7 +31,7 @@ class WebformElement extends Plugin {
    * @param \Drupal\Core\StringTranslation\TranslatableMarkup $label
    *   The human-readable name of the webform element.
    * @param string $api
-   *    URL to the element's API documentation.
+   *   URL to the element's API documentation.
    * @param array $dependencies
    *   The element's module dependencies.
    * @param string $default_key

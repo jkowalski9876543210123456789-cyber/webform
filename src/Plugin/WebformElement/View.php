@@ -16,7 +16,7 @@ use Drupal\webform\Plugin\WebformElementDisplayOnInterface;
   id: 'view',
   label: new TranslatableMarkup('View'),
   category: new TranslatableMarkup('Markup elements'),
-  description: new TranslatableMarkup('Provides a view embed element. Only users who can \'Administer views\' or \'Edit webform source code\' can create and update this element.'),
+  description: new TranslatableMarkup("Provides a view embed element. Only users who can 'Administer views' or 'Edit webform source code' can create and update this element."),
   states_wrapper: TRUE
 )]
 class View extends WebformMarkupBase {

@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
   id: 'override',
   label: new TranslatableMarkup('Override'),
   category: new TranslatableMarkup('Override'),
-  description: new TranslatableMarkup('Override a webform\'s settings, elements, and handlers.')
+  description: new TranslatableMarkup("Override a webform's settings, elements, and handlers.")
 )]
 class OverrideWebformVariant extends WebformVariantBase {
 
