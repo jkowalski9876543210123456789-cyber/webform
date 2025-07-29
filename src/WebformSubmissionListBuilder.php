@@ -567,6 +567,9 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
     $build += parent::render();
     $build['table']['#sticky'] = TRUE;
     $build['table']['#attributes']['class'][] = 'webform-results-table';
+    if (!empty($this->webform) && !empty($this->webform->id())) {
+      $build['table']['#attributes']['class'][] = $this->webform->id();
+    }
 
     // Bulk operations only visible on webform submissions pages.
     $webform_submission_bulk_form = $this->configFactory->get('webform.settings')->get('settings.webform_submission_bulk_form');
