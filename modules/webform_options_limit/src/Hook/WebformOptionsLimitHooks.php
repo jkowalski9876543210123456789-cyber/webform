@@ -2,6 +2,7 @@
 
 namespace Drupal\webform_options_limit\Hook;
 
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
 
@@ -10,6 +11,10 @@ use Drupal\Core\Hook\Attribute\Hook;
  */
 class WebformOptionsLimitHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly ModuleHandlerInterface $moduleHandler,
+  ) {}
 
   /**
    * @file
@@ -58,7 +63,7 @@ class WebformOptionsLimitHooks {
   public function localTasksAlter(&$local_tasks) {
     // Remove webform node results import if the webform_node.module
     // is not installed.
-    if (!\Drupal::moduleHandler()->moduleExists('webform_node')) {
+    if (!$this->moduleHandler->moduleExists('webform_node')) {
       unset($local_tasks['entity.node.webform_options_limit.summary']);
     }
   }
