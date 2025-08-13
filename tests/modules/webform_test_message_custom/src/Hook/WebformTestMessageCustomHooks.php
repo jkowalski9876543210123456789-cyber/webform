@@ -3,11 +3,16 @@
 namespace Drupal\webform_test_message_custom\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\State\StateInterface;
 
 /**
  * Hook implementations for webform_test_message_custom.
  */
 class WebformTestMessageCustomHooks {
+
+  public function __construct(
+    protected readonly StateInterface $state,
+  ) {}
 
   /**
    * Implements hook_webform_message_custom().
@@ -19,14 +24,14 @@ class WebformTestMessageCustomHooks {
     if ($id === 'webform_test_message_custom') {
       switch ($operation) {
         case 'closed':
-          return \Drupal::state()->get($id, FALSE);
+          return $this->state->get($id, FALSE);
 
         case 'close':
-          \Drupal::state()->set($id, TRUE);
+          $this->state->set($id, TRUE);
           return NULL;
 
         case 'reset':
-          \Drupal::state()->delete($id);
+          $this->state->delete($id);
           return NULL;
       }
     }
