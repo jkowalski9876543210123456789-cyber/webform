@@ -2066,7 +2066,10 @@ class WebformSubmissionForm extends ContentEntityForm {
 
     // Check limits rebuild.
     if ($this->checkTotalLimit() || $this->checkUserLimit()) {
-      $form_state->setRebuild();
+      // Commenting out the following line because it prevents showing the
+      // confirmation message for the last submission when the total
+      // submission limit is reached.
+      // $form_state->setRebuild();
     }
     return $status;
   }
