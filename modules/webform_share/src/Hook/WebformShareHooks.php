@@ -4,17 +4,24 @@ namespace Drupal\webform_share\Hook;
 
 use Drupal\Core\Cache\RefinableCacheableDependencyInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform_share\WebformShareHelper;
 use Drupal\webform_share\WebformSharePreRender;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for webform_share.
  */
 class WebformShareHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly ModuleHandlerInterface $moduleHandler,
+    protected readonly RequestStack $requestStack,
+  ) {}
 
   /**
    * Implements hook_webform_help_info().
@@ -65,7 +72,7 @@ class WebformShareHooks {
   public function localTasksAlter(&$local_tasks) {
     // Remove webform share if the webform_node.module
     // is not installed.
-    if (!\Drupal::moduleHandler()->moduleExists('webform_node')) {
+    if (!$this->moduleHandler->moduleExists('webform_node')) {
       unset($local_tasks['entity.node.webform.share'], $local_tasks['entity.node.webform.share_embed'], $local_tasks['entity.node.webform.share_preview'], $local_tasks['entity.node.webform.share_test']);
     }
   }
@@ -83,7 +90,7 @@ class WebformShareHooks {
       'entity.webform.share_test',
     ];
     if (in_array($route_name, $route_names)) {
-      if ($query = \Drupal::request()->query->all()) {
+      if ($query = $this->requestStack->getCurrentRequest()->query->all()) {
         foreach ($route_names as $route_name) {
           if (isset($data['tabs'][1][$route_name])) {
             $url =& $data['tabs'][1][$route_name]['#link']['url'];
