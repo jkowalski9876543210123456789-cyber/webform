@@ -5,6 +5,7 @@ services:
   plugin.manager.webform.element:
     class: Drupal\webform\Plugin\WebformElementManager
     arguments: ['@container.namespaces', '@cache.discovery', '@module_handler', '@theme_handler', '@config.factory', '@plugin.manager.element_info']
+  Drupal\webform\Plugin\WebformElementManagerInterface: '@plugin.manager.webform.element'
 
   plugin.manager.webform.handler:
     class: Drupal\webform\Plugin\WebformHandlerManager
@@ -54,6 +55,7 @@ services:
   webform.entity_reference_manager:
     class: Drupal\webform\WebformEntityReferenceManager
     arguments: ['@current_route_match', '@current_user', '@user.data', '@module_handler', '@entity_type.manager']
+  Drupal\webform\WebformEntityReferenceManagerInterface: '@webform.entity_reference_manager'
 
   webform.help_manager:
     class: Drupal\webform\WebformHelpManager
@@ -82,6 +84,7 @@ services:
   webform.request:
     class: Drupal\webform\WebformRequest
     arguments: ['@router.route_provider', '@request_stack', '@router.admin_context', '@current_route_match', '@entity_type.manager', '@entity_type.repository', '@webform.entity_reference_manager', '@plugin.manager.webform.source_entity']
+  Drupal\webform\WebformRequestInterface: '@webform.request'
 
   webform_submission.generate:
     class: Drupal\webform\WebformSubmissionGenerate
@@ -94,6 +97,7 @@ services:
   webform.third_party_settings_manager:
     class: Drupal\webform\WebformThirdPartySettingsManager
     arguments: ['@config.factory', '@module_handler', '@path.validator', '@webform.addons_manager']
+  Drupal\webform\WebformThirdPartySettingsManagerInterface: '@webform.third_party_settings_manager'
 
   webform.token_manager:
     class: Drupal\webform\WebformTokenManager
