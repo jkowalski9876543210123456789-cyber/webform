@@ -3,12 +3,19 @@
 namespace Drupal\webform_test\Hook;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Messenger\MessengerInterface;
 
 /**
  * Hook implementations for webform_test.
  */
 class WebformTestHooks {
+
+  public function __construct(
+    protected readonly MessengerInterface $messenger,
+    protected readonly ConfigFactoryInterface $configFactory,
+  ) {}
 
   /**
    * Implements hook_webform_load().
@@ -30,9 +37,9 @@ class WebformTestHooks {
         // Issue: Unable to execute Webform::save().
         // $entity->save();
         // Workaround: Write the elements directory to webform config.
-        \Drupal::configFactory()->getEditable('webform.webform.' . $id)->set('elements', Yaml::encode($elements))->save();
+        $this->configFactory->getEditable('webform.webform.' . $id)->set('elements', Yaml::encode($elements))->save();
         // Display message.
-        \Drupal::messenger()->addStatus(t('Generated elements for %title webform', ['%title' => $entity->label()]));
+        $this->messenger->addStatus(t('Generated elements for %title webform', ['%title' => $entity->label()]));
       }
     }
   }
