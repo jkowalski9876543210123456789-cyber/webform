@@ -102,6 +102,102 @@ class WebformNodeAccess {
   }
 
   /**
+   * Check whether the user can access a node's webform test form.
+   *
+   * @param string $operation
+   *   Operation being performed.
+   * @param string $entity_access
+   *   Entity access rule that needs to be checked.
+   * @param \Drupal\node\NodeInterface $node
+   *   A node.
+   * @param \Drupal\Core\Session\AccountInterface $account
+   *   Run access checks for this account.
+   *
+   * @return \Drupal\Core\Access\AccessResultInterface
+   *   The access result.
+   */
+  public static function checkWebformTestAccess($operation, $entity_access, NodeInterface $node, AccountInterface $account) {
+    $access_result = static::checkAccess($operation, $entity_access, $node, NULL, $account);
+    if ($access_result->isAllowed()) {
+      /** @var \Drupal\webform\WebformEntityReferenceManagerInterface $entity_reference_manager */
+      $entity_reference_manager = \Drupal::service('webform.entity_reference_manager');
+      $webform = $entity_reference_manager->getWebform($node);
+      $access_rules = $webform->getAccessRules();
+
+      // Allow access if user passes any one of the webform test access settings.
+      // Forbid access by default.
+      $access = FALSE;
+
+      if (!empty($access_rules['test']['roles'])) {
+        if (!empty(array_intersect($access_rules['test']['roles'], $account->getRoles()))) {
+          $access = TRUE;
+        }
+      }
+
+      if (!$access && !empty($access_rules['test']['users'])) {
+        if (in_array($account->id(), $access_rules['test']['users'])) {
+          $access = TRUE;
+        }
+      }
+
+      if (!$access && !empty($access_rules['test']['permissions'])) {
+        foreach ($access_rules['test']['permissions'] as $permission) {
+          if ($account->hasPermission($permission)) {
+            $access = TRUE;
+          }
+        }
+      }
+
+      if (!$access && !empty($access_rules['test']['group_roles'])) {
+        // Get all groups node belongs to.
+        // If user does not have expected group role
+        // in at least one group, deny access.
+        $node_group_contents = \Drupal::entityTypeManager()->getStorage('group_content')->loadByEntity($node);
+        $group_role_found = FALSE;
+        foreach ($node_group_contents as $node_group_content) {
+          $group = $node_group_content->getGroup();
+          $group_membership = $group->getMember($account);
+          $group_roles = $group_membership->getRoles();
+          foreach ($access_rules['test']['group_roles'] as $expected_group_role) {
+            foreach ($group_roles as $group_role) {
+              $group_role_id = $group_role->id();
+              if ($group_role_id === $expected_group_role) {
+                $group_role_found = TRUE;
+                break 3;
+              }
+              else {
+                // Group role id is in format "group_type-group_role",
+                // but webform access settings may be "group_type-group_role" or "group_role".
+                // We need to compare "group_role" as well.
+                $group_role_id = explode('-', $group_role_id, 2);
+                $group_role_id = $group_role_id[1];
+                if ($group_role_id === $expected_group_role) {
+                  $group_role_found = TRUE;
+                  break 3;
+                }
+              }
+            }
+          }
+        }
+
+        if ($group_role_found) {
+          $access = TRUE;
+        }
+      }
+
+      if ($access) {
+        return AccessResult::allowed();
+      }
+      else {
+        return AccessResult::forbidden();
+      }
+    }
+    else {
+      return $access_result;
+    }
+  }
+
+  /**
    * Check whether the user can access a node's webform.
    *
    * @param string $operation
