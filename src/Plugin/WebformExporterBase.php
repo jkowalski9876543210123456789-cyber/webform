@@ -391,6 +391,10 @@ abstract class WebformExporterBase extends PluginBase implements WebformExporter
       $flags = !file_exists($this->getArchiveFilePath()) ? \ZipArchive::CREATE : 0;
       $this->archive->open($this->getArchiveFilePath(), $flags);
     }
+    else{
+      $flags = file_exists($this->getArchiveFilePath());
+      $this->archive->open($this->getArchiveFilePath(), $flags);
+    }
 
     if (@file_exists($path)) {
       if (is_dir($path)) {
