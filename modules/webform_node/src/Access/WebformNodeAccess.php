@@ -3,7 +3,6 @@
 namespace Drupal\webform_node\Access;
 
 use Drupal\Core\Access\AccessResult;
-use Drupal\Core\Access\AccessResultAllowed;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 use Drupal\webform\Access\WebformEntityAccess;
@@ -127,7 +126,6 @@ class WebformNodeAccess {
 
       // Allow access if user passes any one of the webform test access settings.
       // Forbid access by default.
-
       if (!empty($access_rules['test']['roles'])) {
         if (!empty(array_intersect($access_rules['test']['roles'], $account->getRoles()))) {
           return AccessResult::allowed();
