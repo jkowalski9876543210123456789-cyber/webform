@@ -3,6 +3,7 @@
 namespace Drupal\webform_node\Access;
 
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultAllowed;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 use Drupal\webform\Access\WebformEntityAccess;
@@ -126,29 +127,28 @@ class WebformNodeAccess {
 
       // Allow access if user passes any one of the webform test access settings.
       // Forbid access by default.
-      $access = FALSE;
 
       if (!empty($access_rules['test']['roles'])) {
         if (!empty(array_intersect($access_rules['test']['roles'], $account->getRoles()))) {
-          $access = TRUE;
+          return AccessResult::allowed();
         }
       }
 
-      if (!$access && !empty($access_rules['test']['users'])) {
+      if (!empty($access_rules['test']['users'])) {
         if (in_array($account->id(), $access_rules['test']['users'])) {
-          $access = TRUE;
+          return AccessResult::allowed();
         }
       }
 
-      if (!$access && !empty($access_rules['test']['permissions'])) {
+      if (!empty($access_rules['test']['permissions'])) {
         foreach ($access_rules['test']['permissions'] as $permission) {
           if ($account->hasPermission($permission)) {
-            $access = TRUE;
+            return AccessResult::allowed();
           }
         }
       }
 
-      if (!$access && !empty($access_rules['test']['group_roles'])) {
+      if (!empty($access_rules['test']['group_roles'])) {
         // Get all groups node belongs to.
         // If user does not have expected group role
         // in at least one group, deny access.
@@ -181,16 +181,11 @@ class WebformNodeAccess {
         }
 
         if ($group_role_found) {
-          $access = TRUE;
+          return AccessResult::allowed();
         }
       }
 
-      if ($access) {
-        return AccessResult::allowed();
-      }
-      else {
-        return AccessResult::forbidden();
-      }
+      return AccessResult::forbidden();
     }
     else {
       return $access_result;
