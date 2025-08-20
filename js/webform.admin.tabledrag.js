@@ -24,8 +24,11 @@
     attach(context, settings) {
       Object.keys(settings.tableDrag || {}).forEach( function(base) {
         $(once('webform-tabledrag', '#' + base, context))
-          .on('click', function (event) {
-            if (event.target.tagName.toLowerCase() !== 'input') {
+          .on('change', function (event) {
+            if (event.target.tagName.toLowerCase() !== 'input' &&
+              event.target.tagName.toLowerCase() !== 'select' &&
+              event.target.tagName.toLowerCase() !== 'textarea'
+            ) {
               return;
             }
 
