@@ -1158,7 +1158,6 @@ class WebformSubmissionForm extends ContentEntityForm {
     // Display link to previous submissions message when user is adding a new
     // submission.
     if ($this->isGet()
-      && !str_ends_with($this->getRouteMatch()->getRouteName(), '.preview')
       && $this->operation === 'add'
       && $this->getWebformSetting('form_previous_submissions', FALSE)
       && ($webform->access('submission_view_own') || $this->currentUser()->hasPermission('view own webform submission'))
