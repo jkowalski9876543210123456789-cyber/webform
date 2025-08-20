@@ -20,7 +20,7 @@
    *
    * @type {Drupal~behavior}
    */
-  Drupal.behaviors.webformTableDrag = {
+  Drupal.behaviors.webformAdminTableDrag = {
     attach(context, settings) {
       Object.keys(settings.tableDrag || {}).forEach( function(base) {
         $(once('webform-tabledrag', '#' + base, context))
