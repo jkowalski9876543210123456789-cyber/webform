@@ -97,7 +97,6 @@ class WebformEntityAddForm extends BundleEntityFormBase {
         'exists' => '\Drupal\webform\Entity\Webform::load',
         'source' => ['title'],
         'label' => '<br/>' . $this->t('Machine name'),
-
       ],
       '#maxlength' => 32,
       '#field_suffix' => ' (' . $this->t('Maximum @max characters', ['@max' => 32]) . ')',
@@ -157,6 +156,10 @@ class WebformEntityAddForm extends BundleEntityFormBase {
     }
 
     $form = $this->protectBundleIdElement($form);
+
+    if ($this->operation === 'duplicate') {
+      $form['#attached']['library'][] = 'webform/webform.admin.machine-name';
+    }
 
     return parent::form($form, $form_state);
   }
