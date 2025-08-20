@@ -412,4 +412,24 @@ class WebformArrayHelper {
     }
   }
 
+  /**
+   * Determine if indexed arrays are equal.
+   *
+   * @param array|mixed $a
+   * @param array|mixed $b
+   *
+   * @return bool
+   *   TRUE if indexed arrays are equal.
+   *
+   * @see https://www.php.net/manual/en/language.operators.comparison.php#70762
+   */
+  public static function equal($a, $b) {
+    return (
+         is_array($a)
+         && is_array($b)
+         && count($a) == count($b)
+         && array_diff($a, $b) === array_diff($b, $a)
+    );
+  }
+
 }
