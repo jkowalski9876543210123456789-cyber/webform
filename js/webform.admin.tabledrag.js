@@ -3,7 +3,7 @@
  * Dropbutton feature.
  */
 
-(function ($, Drupal) {
+(function ($, Drupal, once) {
 
   'use strict';
 
@@ -12,8 +12,41 @@
     return;
   }
 
+  /**
+   * Webform's drag and drop table rows with field manipulation enhancements.
+   *
+   * Trigger changed warning when an input (required is checked) is changed
+   * within a drag and drop table.
+   *
+   * @type {Drupal~behavior}
+   */
+  Drupal.behaviors.webformTableDrag = {
+    attach(context, settings) {
+      Object.keys(settings.tableDrag || {}).forEach( function(base) {
+        $(once('webform-tabledrag', '#' + base, context))
+          .on('click', function (event) {
+            if (event.target.tagName.toLowerCase() !== 'input') {
+              return;
+            }
+
+            var table = event.target.closest('table.draggable-table');
+            var row = event.target.closest('tr.draggable');
+            if (!table || !row) {
+              return;
+            }
+
+            var tableDrag = Drupal.tableDrag[table.id];
+            var rowObject = new tableDrag.row(row, 'mouse', tableDrag.indentEnabled, tableDrag.maxDepth, true);
+
+            rowObject.markChanged();
+            rowObject.addChangedWarning();
+          });
+      });
+    }
+  };
+
   $(function () {
     $('head').append('<style type="text/css">.webform-tabledrag-hide {display: table-cell;}</style>');
   });
 
-})(jQuery, Drupal);
+})(jQuery, Drupal, once);
