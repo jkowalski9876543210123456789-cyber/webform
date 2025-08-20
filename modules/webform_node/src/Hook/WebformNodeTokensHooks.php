@@ -6,12 +6,17 @@ use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\node\NodeInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Utility\Token;
 
 /**
  * Hook implementations for webform_node.
  */
 class WebformNodeTokensHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly Token $token,
+  ) {}
 
   /**
    * Implements hook_token_info().
@@ -36,7 +41,6 @@ class WebformNodeTokensHooks {
    */
   #[Hook('tokens')]
   public function tokens($type, $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata) {
-    $token_service = \Drupal::token();
     $replacements = [];
     if ($type === 'webform_submission' && !empty($data['webform_submission'])) {
       /** @var \Drupal\webform\WebformSubmissionInterface $webform_submission */
@@ -52,8 +56,8 @@ class WebformNodeTokensHooks {
             break;
         }
       }
-      if ($entity_tokens = $token_service->findWithPrefix($tokens, 'node')) {
-        $replacements += $token_service->generate('node', $entity_tokens, ['node' => $source_entity], $options, $bubbleable_metadata);
+      if ($entity_tokens = $this->token->findWithPrefix($tokens, 'node')) {
+        $replacements += $this->token->generate('node', $entity_tokens, ['node' => $source_entity], $options, $bubbleable_metadata);
       }
     }
     return $replacements;

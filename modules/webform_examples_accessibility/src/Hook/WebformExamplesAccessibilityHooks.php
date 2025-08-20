@@ -2,11 +2,13 @@
 
 namespace Drupal\webform_examples_accessibility\Hook;
 
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for webform_examples_accessibility.
@@ -14,13 +16,19 @@ use Drupal\Core\Hook\Attribute\Hook;
 class WebformExamplesAccessibilityHooks {
   use StringTranslationTrait;
 
+  public function __construct(
+    protected readonly RequestStack $requestStack,
+    protected readonly ModuleHandlerInterface $moduleHandler,
+  ) {
+  }
+
   /**
    * Implements hook_page_attachments().
    */
   #[Hook('page_attachments')]
   public function pageAttachments(array &$attachments) {
     // Attach accessibility library which shows all fieldsets and labels.
-    if (\Drupal::request()->query->get('accessibility') === '1') {
+    if ($this->requestStack->getCurrentRequest()->query->get('accessibility') === '1') {
       $attachments['#attached']['library'][] = 'webform_examples_accessibility/webform_examples_accessibility';
     }
   }
@@ -43,9 +51,9 @@ class WebformExamplesAccessibilityHooks {
     // Accessibility.
     /* ************************************************************************ */
     // Get query without ajax parameters.
-    $query = \Drupal::request()->query->all();
+    $query = $this->requestStack->getCurrentRequest()->query->all();
     unset($query['ajax_form'], $query['_wrapper_format']);
-    $accessibility = \Drupal::request()->query->get('accessibility') === '1' ? TRUE : FALSE;
+    $accessibility = $this->requestStack->getCurrentRequest()->query->get('accessibility') === '1' ? TRUE : FALSE;
     $form['accessibility']['accessibility'] = [
       '#type' => 'link',
       '#title' => $accessibility ? $this->t('Hide accessibility') : $this->t('Show accessibility'),
@@ -59,10 +67,10 @@ class WebformExamplesAccessibilityHooks {
     // Required.
     /* ************************************************************************ */
     $form['accessibility'][] = ['#markup' => ' | '];
-    if (\Drupal::request()->query->get('required') === '1') {
+    if ($this->requestStack->getCurrentRequest()->query->get('required') === '1') {
       $required = TRUE;
     }
-    elseif (\Drupal::request()->query->get('required') === '0') {
+    elseif ($this->requestStack->getCurrentRequest()->query->get('required') === '0') {
       $required = FALSE;
     }
     else {
@@ -89,7 +97,7 @@ class WebformExamplesAccessibilityHooks {
     // No validate.
     /* ************************************************************************ */
     $form['accessibility'][] = ['#markup' => ' | '];
-    if (\Drupal::request()->query->get('novalidate') === '1') {
+    if ($this->requestStack->getCurrentRequest()->query->get('novalidate') === '1') {
       $form['#attributes']['novalidate'] = TRUE;
       $novalidate = TRUE;
     }
@@ -109,9 +117,9 @@ class WebformExamplesAccessibilityHooks {
     /* ************************************************************************ */
     // Inline form error.
     /* ************************************************************************ */
-    if (\Drupal::moduleHandler()->moduleExists('inline_form_errors')) {
+    if ($this->moduleHandler->moduleExists('inline_form_errors')) {
       $form['accessibility'][] = ['#markup' => ' | '];
-      if (\Drupal::request()->query->get('disable_inline_form_errors') === '1') {
+      if ($this->requestStack->getCurrentRequest()->query->get('disable_inline_form_errors') === '1') {
         $form['#disable_inline_form_errors'] = TRUE;
         $disable_inline_form_errors = TRUE;
       }

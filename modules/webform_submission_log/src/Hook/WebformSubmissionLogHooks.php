@@ -2,6 +2,8 @@
 
 namespace Drupal\webform_submission_log\Hook;
 
+use Drupal\Core\Database\Connection;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -12,6 +14,11 @@ use Drupal\Core\Hook\Attribute\Hook;
  */
 class WebformSubmissionLogHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly ModuleHandlerInterface $moduleHandler,
+    protected readonly Connection $database,
+  ) {}
 
   /**
    * Implements hook_webform_help_info().
@@ -67,7 +74,7 @@ class WebformSubmissionLogHooks {
   #[Hook('local_tasks_alter')]
   public function localTasksAlter(&$local_tasks) {
     // Remove webform node log if the webform_node.module is not installed.
-    if (!\Drupal::moduleHandler()->moduleExists('webform_node')) {
+    if (!$this->moduleHandler->moduleExists('webform_node')) {
       unset($local_tasks['entity.node.webform.results_log'], $local_tasks['entity.node.webform_submission.log']);
     }
   }
@@ -77,7 +84,7 @@ class WebformSubmissionLogHooks {
    */
   #[Hook('webform_delete')]
   public function webformDelete(WebformInterface $webform) {
-    \Drupal::database()->delete('webform_submission_log')->condition('webform_id', $webform->id())->execute();
+    $this->database->delete('webform_submission_log')->condition('webform_id', $webform->id())->execute();
   }
 
   /**
@@ -85,7 +92,7 @@ class WebformSubmissionLogHooks {
    */
   #[Hook('webform_submission_delete')]
   public function webformSubmissionDelete(WebformSubmissionInterface $webform_submission) {
-    \Drupal::database()->delete('webform_submission_log')->condition('sid', $webform_submission->id())->execute();
+    $this->database->delete('webform_submission_log')->condition('sid', $webform_submission->id())->execute();
   }
 
 }

@@ -2,17 +2,30 @@
 
 namespace Drupal\webform_access\Hook;
 
+use Drupal\Core\Database\Connection;
 use Drupal\Core\Database\Query\AlterableInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\webform\WebformRequestInterface;
 
 /**
  * Hook implementations for webform_access.
  */
 class WebformAccessHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly Connection $database,
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly AccountInterface $currentUser,
+    protected readonly WebformRequestInterface $webformRequestHandler,
+    protected readonly RouteMatchInterface $routeMatch,
+  ) {}
 
   /**
    * Implements hook_webform_help_info().
@@ -54,7 +67,7 @@ class WebformAccessHooks {
    */
   #[Hook('user_delete')]
   public function userDelete(EntityInterface $entity) {
-    \Drupal::database()->delete('webform_access_group_user')->condition('uid', $entity->id())->execute();
+    $this->database->delete('webform_access_group_user')->condition('uid', $entity->id())->execute();
   }
 
   /**
@@ -62,7 +75,7 @@ class WebformAccessHooks {
    */
   #[Hook('node_delete')]
   public function nodeDelete(EntityInterface $entity) {
-    \Drupal::database()->delete('webform_access_group_entity')->condition('entity_type', 'node')->condition('entity_id', $entity->id())->execute();
+    $this->database->delete('webform_access_group_entity')->condition('entity_type', 'node')->condition('entity_id', $entity->id())->execute();
   }
 
   /**
@@ -72,9 +85,9 @@ class WebformAccessHooks {
   public function fieldConfigDelete(EntityInterface $entity) {
     /** @var \Drupal\field\Entity\FieldConfig $definition */
     if ($entity->getType() === 'webform' && $entity->getEntityTypeId() === 'node') {
-      $entity_ids = \Drupal::entityQuery('webform_access_group')->condition('type', $entity->getTargetBundle())->execute();
+      $entity_ids = $this->entityTypeManager->getStorage('webform_access_group')->getQuery()->condition('type', $entity->getTargetBundle())->execute();
       if ($entity_ids) {
-        \Drupal::database()->delete('webform_access_group_entity')->condition('entity_type', 'node')->condition('entity_id', $entity_ids, 'IN')->condition('field_name', $entity->getName())->execute();
+        $this->database->delete('webform_access_group_entity')->condition('entity_type', 'node')->condition('entity_id', $entity_ids, 'IN')->condition('field_name', $entity->getName())->execute();
       }
     }
   }
@@ -86,7 +99,7 @@ class WebformAccessHooks {
   public function fieldStorageConfigDelete(EntityInterface $entity) {
     /** @var \Drupal\field\Entity\FieldStorageConfig $entity */
     if ($entity->getType() === 'webform') {
-      \Drupal::database()->delete('webform_access_group_entity')->condition('entity_type', $entity->getEntityTypeId())->condition('field_name', $entity->getName())->execute();
+      $this->database->delete('webform_access_group_entity')->condition('entity_type', $entity->getEntityTypeId())->condition('field_name', $entity->getName())->execute();
     }
   }
 
@@ -110,21 +123,18 @@ class WebformAccessHooks {
         $data['tabs'][0]["config_translation.local_tasks:entity.{$webform_entity}.config_translation_overview"]['#link']['title'] = $this->t('Translate');
       }
     }
-    $route_name = \Drupal::routeMatch()->getRouteName();
+    $route_name = $this->routeMatch->getRouteName();
     if ($route_name !== 'entity.node.canonical' && strpos($route_name, 'entity.node.webform.') !== 0) {
       return;
     }
-    /** @var \Drupal\webform\WebformRequestInterface $request_handler */
-    $request_handler = \Drupal::service('webform.request');
-    $account = \Drupal::currentUser();
-    $webform = $request_handler->getCurrentWebform();
-    $source_entity = $request_handler->getCurrentSourceEntity();
+    $webform = $this->webformRequestHandler->getCurrentWebform();
+    $source_entity = $this->webformRequestHandler->getCurrentSourceEntity();
     if (!$webform || $source_entity) {
       return;
     }
     /** @var \Drupal\webform_access\WebformAccessGroupStorageInterface $webform_access_group */
-    $webform_access_group_storage = \Drupal::entityTypeManager()->getStorage('webform_access_group');
-    $webform_access_groups = $webform_access_group_storage->loadByEntities($webform, $source_entity, $account);
+    $webform_access_group_storage = $this->entityTypeManager->getStorage('webform_access_group');
+    $webform_access_groups = $webform_access_group_storage->loadByEntities($webform, $source_entity, $this->currentUser);
     if (empty($webform_access_groups)) {
       return;
     }
@@ -140,10 +150,10 @@ class WebformAccessHooks {
    */
   #[Hook('webform_submission_query_access_alter')]
   public function webformSubmissionQueryAccessAlter(AlterableInterface $query, array $webform_submission_tables) {
-    $account = $query->getMetaData('account') ?: \Drupal::currentUser();
+    $account = $query->getMetaData('account') ?: $this->currentUser;
     // Collect access group ids with 'view_any' or 'administer' permissions.
     /** @var \Drupal\webform_access\WebformAccessGroupStorageInterface $access_group_storage */
-    $access_group_storage = \Drupal::entityTypeManager()->getStorage('webform_access_group');
+    $access_group_storage = $this->entityTypeManager->getStorage('webform_access_group');
     /** @var \Drupal\webform_access\WebformAccessGroupInterface $access_group */
     $access_groups = $access_group_storage->loadByEntities(NULL, NULL, $account);
     $access_any_group_ids = [];
@@ -160,7 +170,7 @@ class WebformAccessHooks {
     }
     if ($access_any_group_ids) {
       // Add access group entity type, entity id, and webform id to the query.
-      $result = \Drupal::database()->select('webform_access_group_entity', 'ge')->fields('ge', ['entity_type', 'entity_id', 'webform_id'])->condition('group_id', $access_any_group_ids, 'IN')->execute();
+      $result = $this->database->select('webform_access_group_entity', 'ge')->fields('ge', ['entity_type', 'entity_id', 'webform_id'])->condition('group_id', $access_any_group_ids, 'IN')->execute();
       while ($record = $result->fetchAssoc()) {
         foreach ($webform_submission_tables as $table) {
           /** @var \Drupal\Core\Database\Query\SelectInterface $query */
@@ -174,7 +184,7 @@ class WebformAccessHooks {
     }
     if ($access_own_group_ids) {
       // Add access group entity type, entity id, and webform id to the query.
-      $result = \Drupal::database()->select('webform_access_group_entity', 'ge')->fields('ge', ['entity_type', 'entity_id', 'webform_id'])->condition('group_id', $access_own_group_ids, 'IN')->execute();
+      $result = $this->database->select('webform_access_group_entity', 'ge')->fields('ge', ['entity_type', 'entity_id', 'webform_id'])->condition('group_id', $access_own_group_ids, 'IN')->execute();
       while ($record = $result->fetchAssoc()) {
         foreach ($webform_submission_tables as $table) {
           /** @var \Drupal\Core\Database\Query\SelectInterface $query */
@@ -210,7 +220,7 @@ class WebformAccessHooks {
     if ($entity->getEntityTypeId() !== 'node') {
       return;
     }
-    $default_value = $entity->id() ? \Drupal::database()->select('webform_access_group_entity', 'ge')->fields('ge', ['group_id'])->condition('entity_type', $entity->getEntityTypeId())->condition('entity_id', $entity->id())->condition('webform_id', $element['target_id']['#default_value'])->condition('field_name', $field_definition->getName())->execute()->fetchCol() : ($items->webform_access_group ?: []);
+    $default_value = $entity->id() ? $this->database->select('webform_access_group_entity', 'ge')->fields('ge', ['group_id'])->condition('entity_type', $entity->getEntityTypeId())->condition('entity_id', $entity->id())->condition('webform_id', $element['target_id']['#default_value'])->condition('field_name', $field_definition->getName())->execute()->fetchCol() : ($items->webform_access_group ?: []);
     $element['settings']['webform_access_group'] = _webform_access_group_build_element($default_value, [], $form_state);
   }
 

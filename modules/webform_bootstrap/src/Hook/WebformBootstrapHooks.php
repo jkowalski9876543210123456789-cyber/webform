@@ -3,12 +3,20 @@
 namespace Drupal\webform_bootstrap\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Render\ElementInfoManagerInterface;
+use Drupal\Core\Render\RendererInterface;
 
 /**
  * Hook implementations for webform_bootstrap.
  */
 class WebformBootstrapHooks {
-    // phpcs:disable Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
+  // phpcs:disable Drupal.Classes.FullyQualifiedNamespace.UseStatementMissing
+
+  public function __construct(
+    protected readonly RendererInterface $renderer,
+    protected readonly ElementInfoManagerInterface $elementInfoManager,
+  ) {
+  }
 
   /**
    * Implements hook_page_attachments().
@@ -44,7 +52,7 @@ class WebformBootstrapHooks {
       $element['#smart_description'] = FALSE;
     }
     if ($smart_description_enabled && isset($element['#description']) && is_array($element['#description']) && (empty($element['#smart_description']) || $element['#smart_description'] === TRUE)) {
-      $element['#description'] = \Drupal::service('renderer')->renderInIsolation($element['#description']);
+      $element['#description'] = $this->renderer->renderInIsolation($element['#description']);
     }
     // Enable Bootstrap .input-group wrapper for #field_prefix.
     // and/or #field_suffix support.
@@ -54,7 +62,7 @@ class WebformBootstrapHooks {
     }
     // Tweak element types.
     if (isset($element['#type'])) {
-      $element_info = \Drupal::service('element_info')->getInfo($element['#type']);
+      $element_info = $this->elementInfoManager->getInfo($element['#type']);
       if (isset($element_info['#pre_render'])) {
         foreach ($element_info['#pre_render'] as $pre_render) {
           if (is_array($pre_render) && in_array($pre_render[1], ['preRenderCompositeFormElement', 'preRenderWebformCompositeFormElement'])) {

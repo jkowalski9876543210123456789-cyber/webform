@@ -13,12 +13,23 @@ use Drupal\webform\Entity\Webform;
 use Drupal\webform\WebformInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\webform\WebformEntityReferenceManagerInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for webform_node.
  */
 class WebformNodeHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly WebformEntityReferenceManagerInterface $webformEntityReferenceManager,
+    protected readonly RouteMatchInterface $routeMatch,
+    protected readonly RequestStack $requestStack,
+    protected readonly AccountProxyInterface $currentUser,
+  ) {}
 
   /**
    * Implements hook_entity_type_alter().
@@ -57,10 +68,8 @@ class WebformNodeHooks {
       return AccessResult::neutral();
     }
     else {
-      /** @var \Drupal\webform\WebformEntityReferenceManagerInterface $entity_reference_manager */
-      $entity_reference_manager = \Drupal::service('webform.entity_reference_manager');
       // Check that the node has a webform field that has been populated.
-      $webform = $entity_reference_manager->getWebform($node);
+      $webform = $this->webformEntityReferenceManager->getWebform($node);
       if (!$webform) {
         return AccessResult::forbidden();
       }
@@ -88,19 +97,19 @@ class WebformNodeHooks {
    */
   #[Hook('webform_submission_query_access_alter')]
   public function webformSubmissionQueryAccessAlter(AlterableInterface $query, array $webform_submission_tables) {
-    $route_name = \Drupal::routeMatch()->getRouteName();
+    $route_name = $this->routeMatch->getRouteName();
     if (!preg_match('/entity\.([^.]+)\.webform\.results_submissions/', $route_name, $match)) {
       return;
     }
     $entity_type = $match[1];
-    $account = $query->getMetaData('account') ?: \Drupal::currentUser();
+    $account = $query->getMetaData('account') ?: $this->currentUser;
     if ($account->hasPermission('view webform submissions any node')) {
       foreach ($webform_submission_tables as $table) {
         $table['condition']->condition($table['alias'] . '.entity_type', $entity_type);
       }
     }
     elseif ($account->hasPermission('view webform submissions own node')) {
-      $entity_id = \Drupal::routeMatch()->getRawParameter($entity_type);
+      $entity_id = $this->routeMatch->getRawParameter($entity_type);
       foreach ($webform_submission_tables as $table) {
         /** @var \Drupal\Core\Database\Query\SelectInterface $query */
         $condition = $query->andConditionGroup();
@@ -124,15 +133,13 @@ class WebformNodeHooks {
     if (!$node->isNew()) {
       return;
     }
-    /** @var \Drupal\webform\WebformEntityReferenceManagerInterface $entity_reference_manager */
-    $entity_reference_manager = \Drupal::service('webform.entity_reference_manager');
     // Make the node has a webform (entity reference) field.
-    $field_name = $entity_reference_manager->getFieldName($node);
+    $field_name = $this->webformEntityReferenceManager->getFieldName($node);
     if (!$field_name) {
       return;
     }
     // Populate the node's title, webform field id and default data.
-    $query = \Drupal::request()->query->all();
+    $query = $this->requestStack->getCurrentRequest()->query->all();
     $webform_id = $query['webform_id'] ?? NULL;
     if ($webform_id && ($webform = Webform::load($webform_id))) {
       $node->{$field_name}->target_id = $webform_id;
@@ -151,9 +158,7 @@ class WebformNodeHooks {
    */
   #[Hook('node_delete')]
   public function nodeDelete(NodeInterface $node) {
-    /** @var \Drupal\webform\WebformEntityReferenceManagerInterface $entity_reference_manager */
-    $entity_reference_manager = \Drupal::service('webform.entity_reference_manager');
-    $entity_reference_manager->deleteUserWebformId($node);
+    $this->webformEntityReferenceManager->deleteUserWebformId($node);
   }
 
 }

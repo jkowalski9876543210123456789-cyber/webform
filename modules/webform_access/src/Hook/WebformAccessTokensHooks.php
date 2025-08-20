@@ -2,16 +2,21 @@
 
 namespace Drupal\webform_access\Hook;
 
-use Drupal\Core\Render\BubbleableMetadata;
-use Drupal\webform_access\Entity\WebformAccessType;
-use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\webform_access\Entity\WebformAccessType;
 
 /**
  * Hook implementations for webform_access.
  */
 class WebformAccessTokensHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+  ) {}
 
   // phpcs:disable Drupal.Commenting.InlineComment.InvalidEndChar
 
@@ -95,7 +100,7 @@ class WebformAccessTokensHooks {
     $replacements = [];
     if ($type === 'webform_access' && !empty($data['webform_access'])) {
       /** @var \Drupal\webform_access\WebformAccessGroupStorageInterface $webform_access_group_storage */
-      $webform_access_group_storage = \Drupal::entityTypeManager()->getStorage('webform_access_group');
+      $webform_access_group_storage = $this->entityTypeManager->getStorage('webform_access_group');
       /** @var \Drupal\webform\WebformSubmissionInterface $webform_submission */
       $webform_submission = $data['webform_access'];
       $webform = $webform_submission->getWebform();

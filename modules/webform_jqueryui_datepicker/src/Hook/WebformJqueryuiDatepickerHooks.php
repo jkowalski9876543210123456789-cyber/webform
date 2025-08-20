@@ -2,7 +2,8 @@
 
 namespace Drupal\webform_jqueryui_datepicker\Hook;
 
-use Drupal\Core\Datetime\Entity\DateFormat;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElement\Date;
 use Drupal\webform\Plugin\WebformElement\DateBase;
@@ -10,6 +11,7 @@ use Drupal\webform\Plugin\WebformElement\DateList;
 use Drupal\webform\Plugin\WebformElement\DateTime;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\webform\Plugin\WebformElementManagerInterface;
 
 /**
  * Hook implementations for webform_jqueryui_datepicker.
@@ -17,14 +19,18 @@ use Drupal\Core\Hook\Attribute\Hook;
 class WebformJqueryuiDatepickerHooks {
   use StringTranslationTrait;
 
+  public function __construct(
+    protected readonly EntityTypeManagerInterface $entityTypeManager,
+    protected readonly WebformElementManagerInterface $webformElementManager,
+    protected readonly ModuleExtensionList $moduleExtensionList,
+  ) {}
+
   /**
    * Implements hook_webform_element_default_properties_alter().
    */
   #[Hook('webform_element_default_properties_alter')]
   public function webformElementDefaultPropertiesAlter(array &$properties, array &$definition) {
-    /** @var \Drupal\webform\Plugin\WebformElementManagerInterface $element_manager */
-    $element_manager = \Drupal::service('plugin.manager.webform.element');
-    $element_plugin = $element_manager->createInstance($definition['id']);
+    $element_plugin = $this->webformElementManager->createInstance($definition['id']);
     // Date element.
     if ($element_plugin instanceof Date) {
       $properties += ['datepicker' => FALSE, 'datepicker_button' => FALSE];
@@ -68,7 +74,7 @@ class WebformJqueryuiDatepickerHooks {
           ],
         ],
       ];
-      $date_format = DateFormat::load('html_date')->getPattern();
+      $date_format = $this->entityTypeManager->getStorage('date_format')->load('html_date')->getPattern();
       $form['date']['date_date_format'] = [
         '#type' => 'webform_select_other',
         '#title' => $this->t('Date format'),
@@ -182,15 +188,13 @@ class WebformJqueryuiDatepickerHooks {
    */
   #[Hook('webform_element_alter')]
   public function webformElementAlter(array &$element, FormStateInterface $form_state, array $context) {
-    /** @var \Drupal\webform\Plugin\WebformElementManagerInterface $element_manager */
-    $element_manager = \Drupal::service('plugin.manager.webform.element');
-    $element_plugin = $element_manager->getElementInstance($element);
+    $element_plugin = $this->webformElementManager->getElementInstance($element);
     // Date base element.
     if ($element_plugin instanceof DateBase) {
       // Display datepicker button.
       if (!empty($element['#datepicker_button']) || !empty($element['#date_date_datepicker_button'])) {
         $element['#attributes']['data-datepicker-button'] = TRUE;
-        $button_image = base_path() . \Drupal::service('extension.list.module')->getPath('webform_jqueryui_datepicker') . '/images/elements/date-calendar.png';
+        $button_image = base_path() . $this->moduleExtensionList->getPath('webform_jqueryui_datepicker') . '/images/elements/date-calendar.png';
         $element['#attached']['drupalSettings']['webform']['datePicker']['buttonImage'] = $button_image;
       }
     }

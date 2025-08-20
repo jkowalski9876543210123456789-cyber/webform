@@ -4,11 +4,16 @@ namespace Drupal\webform_test_handler\Hook;
 
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\State\StateInterface;
 
 /**
  * Hook implementations for webform_test_handler.
  */
 class WebformTestHandlerHooks {
+
+  public function __construct(
+    protected readonly StateInterface $state,
+  ) {}
 
   /**
    * Implements hook_theme().
@@ -37,7 +42,7 @@ class WebformTestHandlerHooks {
   #[Hook('webform_submissions_pre_purge')]
   public function webformSubmissionsPrePurge(array &$webform_submissions) {
     array_shift($webform_submissions);
-    \Drupal::state()->set('webform_test_purge_hook_pre', array_map(function (WebformSubmissionInterface $submission) {
+    $this->state->set('webform_test_purge_hook_pre', array_map(function (WebformSubmissionInterface $submission) {
         return $submission->id();
     }, $webform_submissions));
   }
@@ -47,7 +52,7 @@ class WebformTestHandlerHooks {
    */
   #[Hook('webform_submissions_post_purge')]
   public function webformSubmissionsPostPurge(array $webform_submissions) {
-    \Drupal::state()->set('webform_test_purge_hook_post', array_map(function (WebformSubmissionInterface $submission) {
+    $this->state->set('webform_test_purge_hook_post', array_map(function (WebformSubmissionInterface $submission) {
         return $submission->id();
     }, $webform_submissions));
   }

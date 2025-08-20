@@ -4,11 +4,16 @@ namespace Drupal\webform_test_handler_invoke_alter\Hook;
 
 use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Messenger\MessengerInterface;
 
 /**
  * Hook implementations for webform_test_handler_invoke_alter.
  */
 class WebformTestHandlerInvokeAlterHooks {
+
+  public function __construct(
+    protected readonly MessengerInterface $messenger,
+  ) {}
 
   /**
    * Implements hook_webform_handler_invoke_alter().
@@ -20,7 +25,7 @@ class WebformTestHandlerInvokeAlterHooks {
       '@handler_id' => $handler->getHandlerId(),
       '@method_name' => $method_name,
     ];
-    \Drupal::messenger()->addStatus(t('Invoking hook_webform_handler_invoke_alter() for "@webform_id:@handler_id::@method_name"', $t_args), TRUE);
+    $this->messenger->addStatus(t('Invoking hook_webform_handler_invoke_alter() for "@webform_id:@handler_id::@method_name"', $t_args), TRUE);
   }
 
 }

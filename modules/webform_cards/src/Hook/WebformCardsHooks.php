@@ -5,6 +5,7 @@ namespace Drupal\webform_cards\Hook;
 use Drupal\Component\Utility\Html;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
@@ -12,12 +13,25 @@ use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\webform\WebformInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\Core\Render\RendererInterface;
+use Drupal\webform_cards\WebformCardsManagerInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for webform_cards.
  */
 class WebformCardsHooks {
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly MessengerInterface $messenger,
+    protected readonly ModuleHandlerInterface $moduleHandler,
+    protected readonly RendererInterface $renderer,
+    protected readonly RequestStack $requestStack,
+    protected readonly WebformCardsManagerInterface $webformCardsManager,
+  ) {
+  }
 
   /**
    * Implements hook_entity_base_field_info().
@@ -40,7 +54,7 @@ class WebformCardsHooks {
    */
   #[Hook('menu_local_actions_alter')]
   public function menuLocalActionsAlter(&$local_actions) {
-    if (!\Drupal::moduleHandler()->moduleExists('webform_ui')) {
+    if (!$this->moduleHandler->moduleExists('webform_ui')) {
       unset($local_actions['entity.webform_ui.element.card']);
     }
   }
@@ -60,10 +74,8 @@ class WebformCardsHooks {
     $webform_submission = $form_object->getEntity();
     /** @var \Drupal\webform\WebformInterface $webform */
     $webform = $webform_submission->getWebform();
-    /** @var \Drupal\webform_cards\WebformCardsManagerInterface $webform_cards_manager */
-    $webform_cards_manager = \Drupal::service('webform_cards.manager');
     // Check if the webform has cards.
-    $has_cards = $webform_cards_manager->hasCards($webform);
+    $has_cards = $this->webformCardsManager->hasCards($webform);
     if (!$has_cards) {
       return;
     }
@@ -72,7 +84,7 @@ class WebformCardsHooks {
       return;
     }
     // Display quick form submit when testing webform cards.
-    if ($form_object->getOperation() === 'test' && \Drupal::request()->getMethod() === 'GET') {
+    if ($form_object->getOperation() === 'test' && $this->requestStack->getCurrentRequest()->getMethod() === 'GET') {
       $form_id = Html::getId($form_object->getFormId());
       $build = [
         '#type' => 'link',
@@ -88,7 +100,7 @@ class WebformCardsHooks {
           ],
         ],
       ];
-      \Drupal::messenger()->addWarning(\Drupal::service('renderer')->render($build));
+      $this->messenger->addWarning($this->renderer->render($build));
       $form['#attached']['library'][] = 'webform_cards/webform_cards.test';
     }
     // Add cards JavaScript.
@@ -153,7 +165,7 @@ class WebformCardsHooks {
     }
     // Add progress bar.
     if ($current_page !== WebformInterface::PAGE_CONFIRMATION) {
-      $pages = $webform_cards_manager->buildPages($webform);
+      $pages = $this->webformCardsManager->buildPages($webform);
       if (!in_array($current_page, [
         WebformInterface::PAGE_PREVIEW,
         WebformInterface::PAGE_CONFIRMATION,
@@ -178,7 +190,7 @@ class WebformCardsHooks {
       if (NestedArray::keyExists($form, ['pages', '#attached', 'library'])) {
         WebformArrayHelper::removeValue($form['pages']['#attached']['library'], 'webform/webform.wizard.pages');
       }
-      $form['progress']['#pages'] = $webform_cards_manager->applyConditions($pages, $webform_submission);
+      $form['progress']['#pages'] = $this->webformCardsManager->applyConditions($pages, $webform_submission);
       return;
     }
     // Add previous and next buttons to form actions.
