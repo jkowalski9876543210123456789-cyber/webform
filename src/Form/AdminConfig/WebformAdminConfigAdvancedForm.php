@@ -103,6 +103,7 @@ class WebformAdminConfigAdvancedForm extends WebformAdminConfigBaseForm {
         . $this->t('This behavior is disabled when the <a href=":href">Tippy.js library is disabled</a>.', [':href' => Url::fromRoute('webform.config.libraries')->toString()]) . '</em>',
         '#default_value' => $config->get('ui.description_help'),
         '#disabled' => TRUE,
+        '#parents' => [],
       ];
     }
     else {
