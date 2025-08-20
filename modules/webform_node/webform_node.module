@@ -15,6 +15,8 @@ use Drupal\Core\Url;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\webform\Element\WebformMessage;
+use Drupal\webform_node\Hook\WebformNodeTokensHooks;
+use Drupal\Core\Render\BubbleableMetadata;
 
 /**
  * Implements hook_entity_type_alter().
@@ -167,4 +169,20 @@ function webform_node_preprocess_page_title(&$variables) {
       ],
     ];
   }
+}
+
+/**
+ * Implements hook_token_info().
+ */
+#[LegacyHook]
+function webform_node_token_info() {
+  return \Drupal::service(WebformNodeTokensHooks::class)->tokenInfo();
+}
+
+/**
+ * Implements hook_tokens().
+ */
+#[LegacyHook]
+function webform_node_tokens($type, $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata) {
+  return \Drupal::service(WebformNodeTokensHooks::class)->tokens($type, $tokens, $data, $options, $bubbleable_metadata);
 }
