@@ -17,19 +17,28 @@ class WebformLibrariesHooks {
    */
   #[Hook('library_info_build')]
   public function libraryInfoBuild() {
+    // Load all webforms if global CSS/JS is defined,
+    // otherwise only load webforms with CSS/JS.
+    //
+    // @see \Drupal\webform\Entity\Webform::getAssets
+    // @see \Drupal\webform\WebformEntityStorage::save
+    $config = \Drupal::config('webform.settings');
+    /** @var \Drupal\webform\WebformInterface[] $webforms */
+    if ($config->get('assets.css') || $config->get('assets.javascript')) {
+      $webforms = Webform::loadMultiple();
+    }
+    else {
+      $webform_libraries = \Drupal::state()->get('webform_libraries', []);
+      $webforms = $webform_libraries ? Webform::loadMultiple($webform_libraries) : [];
+    }
+
+    // Make sure there are webforms with CSS/JS assets.
+    if (!$webforms) {
+      return [];
+    }
+
     $base_path = base_path();
     $default_query_string = \Drupal::service('asset.query_string')->get();
-
-    // Only load webforms that specify CSS or JavaScript.
-    $query = \Drupal::entityQuery('webform');
-    $condition_group = $query->orConditionGroup()
-      ->condition('css', '', '<>')
-      ->condition('javascript', '', '<>');
-    $query->condition($condition_group);
-    $result = $query->execute();
-
-    /** @var \Drupal\webform\WebformInterface[] $webforms */
-    $webforms = Webform::loadMultiple($result);
     $libraries = [];
     foreach ($webforms as $webform_id => $webform) {
       $assets = array_filter($webform->getAssets());

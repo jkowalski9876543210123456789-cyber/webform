@@ -4332,3 +4332,19 @@ function webform_update_8639() {
     ->clear('requirements.bootstrap')
     ->save();
 }
+
+/**
+ * Issue #3497954: Excessive memory use when building dynamic library definitions.
+ */
+function webform_update_8640() {
+  /** @var \Drupal\webform\WebformInterface[] $webforms */
+  $webforms = Webform::loadMultiple();
+  $webform_libraries = [];
+  foreach ($webforms as $webform) {
+    $has_assets = array_filter($webform->getAssets());
+    if ($has_assets) {
+      $webform_libraries[$webform->id()] = $webform->id();
+    }
+  }
+  \Drupal::state()->set('webform_libraries', $webform_libraries);
+}
