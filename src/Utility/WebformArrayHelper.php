@@ -413,13 +413,16 @@ class WebformArrayHelper {
   }
 
   /**
-   * Determine if indexed arrays are equal.
+   * Compares two arrays for equality by checking if they have the same elements.
    *
-   * @param array|mixed $a
-   * @param array|mixed $b
+   * @param mixed $a
+   *   The first value to compare, which should be an array.
+   * @param mixed $b
+   *   The second value to compare, which should be an array.
    *
    * @return bool
-   *   TRUE if indexed arrays are equal.
+   *   Returns TRUE if both values are arrays, have the same number of elements,
+   *   and contain the same elements; otherwise, returns FALSE.
    *
    * @see https://www.php.net/manual/en/language.operators.comparison.php#70762
    */

@@ -163,7 +163,7 @@ class WebformArrayHelperTest extends UnitTestCase {
    * Tests array equal with WebformArrayHelper::equal().
    *
    * @param array $a
-   *   First array
+   *   First array.
    * @param array $b
    *   Second array.
    * @param string $expected
