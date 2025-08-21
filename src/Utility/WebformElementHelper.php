@@ -820,14 +820,18 @@ class WebformElementHelper {
    *   OPTIONAL. Required error title.
    */
   public static function setRequiredError(array $element, FormStateInterface $form_state, $title = NULL) {
+    $minimum_message = '';
+    if ('webform_multiple' == $element['#type'] && !empty($element['#min_items'])) {
+      $minimum_message = t(' Minimum of @min items.', ['@min' => $element['#min_items']]);
+    }
     if (isset($element['#required_error'])) {
       $form_state->setError($element, $element['#required_error']);
     }
     elseif ($title) {
-      $form_state->setError($element, t('@name field is required.', ['@name' => $title]));
+      $form_state->setError($element, t('@name field is required.', ['@name' => $title]) . $minimum_message);
     }
     elseif (isset($element['#title'])) {
-      $form_state->setError($element, t('@name field is required.', ['@name' => $element['#title']]));
+      $form_state->setError($element, t('@name field is required.', ['@name' => $element['#title']]) . $minimum_message);
     }
     else {
       $form_state->setError($element);
