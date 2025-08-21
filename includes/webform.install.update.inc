@@ -4337,11 +4337,12 @@ function webform_update_8639() {
  * Issue #3462738: webform_submission and webform_submission_data schema don't match for sid.
  */
 function webform_update_8640() {
-  \Drupal::database()->schema()
-    ->changeField('webform_submission_data', 'sid', 'sid', [
-      'description' => 'The unique identifier for this submission.',
-      'type' => 'int',
-      'unsigned' => FALSE,
-      'not null' => TRUE,
-    ]);
+  $schema = \Drupal::database()->schema();
+  $spec = [
+    'description' => 'The unique identifier for this submission.',
+    'type' => 'int',
+    'unsigned' => FALSE,
+    'not null' => TRUE,
+  ];
+  $schema->changeField('webform_submission_data', 'sid', 'sid', $spec);
 }
