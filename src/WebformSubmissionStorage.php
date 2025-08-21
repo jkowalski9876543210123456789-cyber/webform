@@ -1271,7 +1271,7 @@ class WebformSubmissionStorage extends SqlContentEntityStorage implements Webfor
 
           case WebformSubmissionStorageInterface::PURGE_COMPLETED:
             $query->condition('in_draft', 0);
-            $query->condition('submitted', $purge_timestamp, '<');
+            $query->condition('completed', $purge_timestamp, '<');
             break;
 
           default:
@@ -1285,7 +1285,7 @@ class WebformSubmissionStorage extends SqlContentEntityStorage implements Webfor
                 ->condition(
                   $query->andConditionGroup()
                     ->condition('in_draft', 0)
-                    ->condition('submitted', $purge_timestamp, '<')
+                    ->condition('completed', $purge_timestamp, '<')
                 )
             );
             break;
