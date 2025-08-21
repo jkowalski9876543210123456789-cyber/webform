@@ -1115,6 +1115,7 @@ number:
   help_display: ''
   help_title: ''
   label_attributes: {  }
+  ltrim_zeros: false
   max: null
   min: null
   more: ''
