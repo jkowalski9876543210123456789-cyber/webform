@@ -28,6 +28,21 @@ class WebformElementNumberTest extends WebformElementBrowserTestBase {
 
     /* Validate */
 
+    // Check that leading zeros are not trimmed by default.
+    $this->postSubmission($webform);
+    $assert_session->responseContains("number: '10'
+number_ltrim_zeros: '010'
+number_ltrim_zeros_multiple:
+  - '010'
+  - '020'
+  - '030'");
+
+    // Enable trimming of leading zeros.
+    $this->config('webform.settings')
+      ->set('number.ltrim_zeros', TRUE)
+      ->save();
+
+    // Check that leading zeros are now trimmed.
     $this->postSubmission($webform);
     $assert_session->responseContains("number: '10'
 number_ltrim_zeros: '10'
@@ -35,6 +50,7 @@ number_ltrim_zeros_multiple:
   - '10'
   - '20'
   - '30'");
+
   }
 
 }

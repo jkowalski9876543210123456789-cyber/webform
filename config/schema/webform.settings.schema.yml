@@ -411,6 +411,14 @@ webform.settings:
         make_unused_managed_files_temporary:
           type: boolean
           label: 'Controls if unused HTML editor files should be marked temporary'
+    number:
+      type: mapping
+      label: 'Number default settings'
+      mapping:
+        ltrim_zeros:
+          type: boolean
+          label: 'Trim leading zeros'
+
     file:
       type: mapping
       label: 'File upload default settings'

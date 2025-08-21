@@ -25,7 +25,6 @@ elements: |
     '#type': number
     '#title': number_ltrim_zeros
     '#default_value': '010'
-    '#ltrim_zeros': true
   number_ltrim_zeros_multiple:
     '#type': number
     '#title': number_ltrim_zeros__multiple
@@ -33,7 +32,6 @@ elements: |
       - '010'
       - '020'
       - '030'
-    '#ltrim_zeros': true
     '#multiple': true
 css: ''
 javascript: ''
