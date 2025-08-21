@@ -3,6 +3,7 @@
 namespace Drupal\webform\Plugin\WebformHandler;
 
 use Drupal\Component\Render\MarkupInterface;
+use Drupal\Component\Serialization\Yaml;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\RedirectCommand;
@@ -10,7 +11,6 @@ use Drupal\Core\EventSubscriber\MainContentViewSubscriber;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
-use Drupal\Core\Serialization\Yaml;
 use Drupal\Core\Url;
 use Drupal\file\Entity\File;
 use Drupal\webform\Element\WebformMessage;
@@ -323,14 +323,14 @@ class RemotePostWebformHandler extends WebformHandlerBase {
       '#type' => 'checkbox',
       '#title' => $this->t('Cast posted element value and custom data'),
       '#description' => $this->t('If checked, posted element values will be cast to integers, floats, and booleans as needed. Custom data can be cast by placing the desired type in parentheses before the value or token. (i.e. "(int) [webform_submission:value:total]" or "(int) 100")') .
-        '<br/>' .
-        '<br/>' .
-        $this->t('For custom data, the casts allowed are:') .
-        '<ul>' .
-        '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(int), (integer)', '@type' => 'integer']) . '</li>' .
-        '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(float), (double), (real)', '@type' => 'float']) . '</li>' .
-        '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(bool), (boolean)', '@type' => 'boolean']) . '</li>' .
-        '</ul>',
+      '<br/>' .
+      '<br/>' .
+      $this->t('For custom data, the casts allowed are:') .
+      '<ul>' .
+      '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(int), (integer)', '@type' => 'integer']) . '</li>' .
+      '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(float), (double), (real)', '@type' => 'float']) . '</li>' .
+      '<li>' . $this->t('@cast - cast to @type', ['@cast' => '(bool), (boolean)', '@type' => 'boolean']) . '</li>' .
+      '</ul>',
       '#return_value' => TRUE,
       '#default_value' => $this->configuration['cast'],
     ];
@@ -558,7 +558,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     // Replace [webform:handler] tokens in submission data.
     // Data structured for [webform:handler:remote_post:completed:key] tokens.
     $submission_data = $webform_submission->getData();
-    $submission_has_token = (strpos(print_r($submission_data, TRUE), '[webform:handler:' . $this->getHandlerId() . ':') !== FALSE) ? TRUE : FALSE;
+    $submission_has_token = str_contains(print_r($submission_data, TRUE), '[webform:handler:' . $this->getHandlerId() . ':');
     if ($submission_has_token) {
       $response_data = $this->getResponseData($response);
       $token_data = ['webform_handler' => [$this->getHandlerId() => [$state => $response_data]]];
@@ -759,7 +759,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
             break;
 
           case 'bool':
-          case 'boolean';
+          case 'boolean':
             $data[$key] = (bool) $type_value;
             break;
 
@@ -900,7 +900,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
    * @param string $type
    *   The type of message to be displayed to the end use.
    */
-  protected function debug($message, $state, $request_url, $request_method, $request_type, $request_options, ResponseInterface $response = NULL, $type = 'warning') {
+  protected function debug($message, $state, $request_url, $request_method, $request_type, $request_options, ?ResponseInterface $response = NULL, $type = 'warning') {
     if (empty($this->configuration['debug'])) {
       return;
     }
@@ -1023,7 +1023,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
       '#markup' => $message,
     ];
 
-    $this->messenger()->addMessage($this->renderer->renderPlain($build), $type);
+    $this->messenger()->addMessage($this->renderer->renderInIsolation($build), $type);
   }
 
   /**
@@ -1079,7 +1079,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     $error_url = $this->replaceTokens($this->configuration['error_url'], $this->getWebformSubmission());
     if ($error_url && PHP_SAPI !== 'cli') {
       // Convert error path to URL.
-      if (strpos($error_url, '/') === 0) {
+      if (str_starts_with($error_url, '/')) {
         $error_url = $base_url . preg_replace('#^' . $base_path . '#', '/', $error_url);
       }
 
@@ -1164,7 +1164,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     $build_message = [
       '#markup' => $this->replaceTokens($custom_response_message, $this->getWebform(), $token_data),
     ];
-    $message = \Drupal::service('renderer')->renderPlain($build_message);
+    $message = \Drupal::service('renderer')->renderInIsolation($build_message);
     $type = ($this->responseHasError($response)) ? MessengerInterface::TYPE_ERROR : MessengerInterface::TYPE_STATUS;
     $this->messenger()->addMessage($message, $type);
     return TRUE;

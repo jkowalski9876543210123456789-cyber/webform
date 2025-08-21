@@ -688,7 +688,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
   /**
    * {@inheritdoc}
    */
-  public function prepare(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
+  public function prepare(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     $attributes_property = ($this->hasWrapper($element)) ? '#wrapper_attributes' : '#attributes';
     if ($webform_submission) {
       // Add webform and webform_submission IDs to every element.
@@ -830,7 +830,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
   /**
    * {@inheritdoc}
    */
-  public function finalize(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
+  public function finalize(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     // Set element's #element_validate callback so that is not replaced when
     // we append additional #pre_render callbacks.
     $this->setElementDefaultCallback($element, 'pre_render');
@@ -876,7 +876,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
   /**
    * {@inheritdoc}
    */
-  public function checkAccessRules($operation, array $element, AccountInterface $account = NULL) {
+  public function checkAccessRules($operation, array $element, ?AccountInterface $account = NULL) {
     // Respect elements that already have their #access set to FALSE.
     if (isset($element['#access']) && $element['#access'] === FALSE) {
       return FALSE;
@@ -974,7 +974,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
   /**
    * {@inheritdoc}
    */
-  public function replaceTokens(array &$element, EntityInterface $entity = NULL) {
+  public function replaceTokens(array &$element, ?EntityInterface $entity = NULL) {
     $bubbleable_metadata = new WebformBubbleableMetadata();
 
     foreach ($element as $key => $value) {
@@ -1000,10 +1000,10 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
    *
    * @param array $element
    *   An element.
-   * @param \Drupal\webform\WebformSubmissionInterface $webform_submission
+   * @param \Drupal\webform\WebformSubmissionInterface|null $webform_submission
    *   A webform submission.
    */
-  protected function prepareElementValidateCallbacks(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
+  protected function prepareElementValidateCallbacks(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     // Validation callbacks are only applicable to inputs.
     if (!$this->isInput($element)) {
       return;
@@ -1027,10 +1027,10 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
    *
    * @param array $element
    *   An element.
-   * @param \Drupal\webform\WebformSubmissionInterface $webform_submission
+   * @param \Drupal\webform\WebformSubmissionInterface|null $webform_submission
    *   A webform submission.
    */
-  protected function prepareElementPreRenderCallbacks(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
+  protected function prepareElementPreRenderCallbacks(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     // Do nothing.
   }
 
@@ -1180,7 +1180,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
     // Apply multiple properties.
     $multiple_properties = $this->defineDefaultMultipleProperties();
     foreach ($multiple_properties as $multiple_property => $multiple_value) {
-      if (strpos($multiple_property, 'multiple__') === 0) {
+      if (str_starts_with($multiple_property, 'multiple__')) {
         $property_name = str_replace('multiple__', '', $multiple_property);
         $element["#$property_name"] = $element["#$multiple_property"] ?? $multiple_value;
       }
@@ -2394,7 +2394,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
       '#type' => 'textfield',
       '#title' => $this->t('Help title'),
       '#description' => $this->t("The text displayed in Help tooltip after the element's title.") . '<br /><br />' .
-        $this->t("Defaults to the element's title"),
+      $this->t("Defaults to the element's title"),
     ];
     $form['element_description']['help']['help'] = [
       '#type' => 'webform_html_editor',
@@ -2410,7 +2410,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
       '#type' => 'textfield',
       '#title' => $this->t('More title'),
       '#description' => $this->t('The click-able label used to open and close more text.') . '<br /><br />' .
-        $this->t('Defaults to: %value', ['%value' => $this->configFactory->get('webform.settings')->get('element.default_more_title')]),
+      $this->t('Defaults to: %value', ['%value' => $this->configFactory->get('webform.settings')->get('element.default_more_title')]),
     ];
     $form['element_description']['more']['more'] = [
       '#type' => 'webform_html_editor',
@@ -2484,8 +2484,7 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
 
     // Remove unsupported title and description display from composite elements.
     if ($this->isComposite()) {
-      unset($form['form']['display_container']['title_display']['#options']['inline']);
-      unset($form['form']['display_container']['description_display']['#options']['tooltip']);
+      unset($form['form']['display_container']['title_display']['#options']['inline'], $form['form']['display_container']['description_display']['#options']['tooltip']);
     }
     // Remove unsupported title display from certain element types.
     $element_types = [
@@ -2810,9 +2809,9 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
       '#title' => $this->t('Clear value(s) when hidden'),
       '#return_value' => TRUE,
       '#description' => ($this instanceof ContainerBase) ?
-        $this->t("When this container is hidden all this container's subelement values will be cleared.")
+      $this->t("When this container is hidden all this container's subelement values will be cleared.")
         :
-        $this->t("When this element is hidden, this element's value will be cleared."),
+      $this->t("When this element is hidden, this element's value will be cleared."),
     ];
     if ($this->hasProperty('states') && $this->hasProperty('required')) {
       $form['conditional_logic']['states_required_message'] = [
@@ -2986,8 +2985,8 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
     $form['wrapper_attributes'] = [
       '#type' => 'details',
       '#title' => ($this->hasProperty('wrapper_type')) ?
-        $this->t('Wrapper type and attributes') :
-        $this->t('Wrapper attributes'),
+      $this->t('Wrapper type and attributes') :
+      $this->t('Wrapper attributes'),
     ];
     $form['wrapper_attributes']['wrapper_type'] = [
       '#type' => 'select',
@@ -3249,8 +3248,8 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
       '#type' => 'textfield',
       '#title' => $this->t('Admin title'),
       '#description' => $this->t('The admin title will always be displayed when managing elements and viewing & downloading submissions.') .
-        '<br/>' .
-        $this->t("If an element's title is hidden, the element's admin title will be displayed when viewing a submission."),
+      '<br/>' .
+      $this->t("If an element's title is hidden, the element's admin title will be displayed when viewing a submission."),
     ];
     $form['admin']['admin_notes'] = [
       '#type' => 'webform_html_editor',
@@ -3335,12 +3334,12 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
     }
 
     // Add warning to all password elements that are stored in the database.
-    if (strpos($this->pluginId, 'password') !== FALSE && !$webform->getSetting('results_disabled')) {
+    if (str_contains($this->pluginId, 'password') && !$webform->getSetting('results_disabled')) {
       $form['element']['password_message'] = [
         '#type' => 'webform_message',
         '#message_type' => 'warning',
         '#message_message' => $this->t('Webform submissions store passwords as plain text.') . ' ' .
-          $this->t('<a href=":href">Encryption</a> should be enabled for this element.', [':href' => 'https://www.drupal.org/project/webform_encrypt']),
+        $this->t('<a href=":href">Encryption</a> should be enabled for this element.', [':href' => 'https://www.drupal.org/project/webform_encrypt']),
         '#access' => TRUE,
         '#weight' => -100,
         '#message_close' => TRUE,
@@ -3422,8 +3421,8 @@ class WebformElementBase extends PluginBase implements WebformElementInterface, 
       '#mode' => 'yaml',
       '#title' => $this->t('Custom properties'),
       '#description' => $this->t('Properties do not have to be prepended with a hash (#) character, the hash character will be automatically added to the custom properties.') .
-        '<br /><br />' .
-        $this->t('These properties and callbacks are not allowed: @properties', ['@properties' => WebformArrayHelper::toString(WebformArrayHelper::addPrefix(WebformElementHelper::$ignoredProperties))]),
+      '<br /><br />' .
+      $this->t('These properties and callbacks are not allowed: @properties', ['@properties' => WebformArrayHelper::toString(WebformArrayHelper::addPrefix(WebformElementHelper::$ignoredProperties))]),
       '#default_value' => $custom_properties,
       '#parents' => ['properties', 'custom'],
     ];

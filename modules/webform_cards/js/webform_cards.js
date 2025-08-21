@@ -18,7 +18,7 @@
    * @type {Drupal~behavior}
    */
   Drupal.behaviors.webformCards = {
-    attach: function (context) {
+    attach(context) {
       // Determine if the form is the context or it is within the context.
       var $forms = $(context).is('form.webform-submission-form')
         ? $(context)
@@ -76,7 +76,7 @@
         }
 
         // Server-side validation errors.
-        // @see \Drupal\Core\Render\Element\RenderElement::setAttributes
+        // @see \Drupal\Core\Render\Element\RenderElementBase::setAttributes
         var $invalidCards = $allCards.filter(':has(.form-item--error-message)');
         if ($invalidCards.length) {
           // Hide progress.

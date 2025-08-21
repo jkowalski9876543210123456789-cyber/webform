@@ -149,6 +149,7 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'element',
     ];
 
+    // cSpell:disable
     // Element: Loqate.
     $projects['loqate'] = [
       'title' => $this->t('Loqate'),
@@ -1704,14 +1705,6 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'category' => 'spam',
     ];
 
-    // Spam: Human Presence Form Protection.
-    $projects['hp'] = [
-      'title' => $this->t('Human Presence Form Protection'),
-      'description' => $this->t('Human Presence is a fraud prevention and form protection service that uses multiple overlapping strategies to fight form spam.'),
-      'url' => Url::fromUri('https://www.drupal.org/project/hp'),
-      'category' => 'spam',
-    ];
-
     // Spam: Protected Submissions.
     $projects['protected_forms'] = [
       'title' => $this->t('Protected Forms'),
@@ -1977,7 +1970,7 @@ class WebformAddonsManager implements WebformAddonsManagerInterface {
       'url' => Url::fromUri('https://www.drupal.org/project/yasm'),
       'category' => 'submission',
     ];
-
+    // cSpell:enable
     /* ********************************************************************** */
     // Utility.
     /* ********************************************************************** */
