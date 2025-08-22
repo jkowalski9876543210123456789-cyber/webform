@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\Utility\WebformElementHelper;
@@ -11,15 +13,14 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'table' element.
- *
- * @WebformElement(
- *   id = "table",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Table.php/class/Table",
- *   label = @Translation("Table"),
- *   description = @Translation("Provides an element to render a table."),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'table',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Table.php/class/Table',
+  label: new TranslatableMarkup('Table'),
+  description: new TranslatableMarkup('Provides an element to render a table.'),
+  hidden: TRUE
+)]
 class Table extends WebformElementBase {
 
   /**

@@ -2,17 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'radios' element.
- *
- * @WebformElement(
- *   id = "radios",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Radios.php/class/Radios",
- *   label = @Translation("Radios"),
- *   description = @Translation("Provides a form element for a set of radio buttons."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'radios',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Radios.php/class/Radios',
+  label: new TranslatableMarkup('Radios'),
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for a set of radio buttons.')
+)]
 class Radios extends OptionsBase {
 
   /**

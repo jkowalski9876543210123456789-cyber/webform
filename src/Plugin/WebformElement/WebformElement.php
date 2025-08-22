@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement as WebformElementAttribute;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 
 /**
  * Provides a 'generic' element. Used as a fallback.
- *
- * @WebformElement(
- *   id = "webform_element",
- *   label = @Translation("Generic element"),
- *   description = @Translation("Provides a generic form element."),
- *   hidden = TRUE,
- * )
  */
+#[WebformElementAttribute(
+  id: 'webform_element',
+  label: new TranslatableMarkup('Generic element'),
+  description: new TranslatableMarkup('Provides a generic form element.'),
+  hidden: TRUE
+)]
 class WebformElement extends WebformElementBase {
 
   /**

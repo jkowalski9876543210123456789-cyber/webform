@@ -2,23 +2,24 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a custom composite element.
- *
- * @WebformElement(
- *   id = "webform_custom_composite",
- *   label = @Translation("Custom composite"),
- *   description = @Translation("Provides a form element to create custom composites using a grid/table layout."),
- *   category = @Translation("Composite elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_custom_composite',
+  label: new TranslatableMarkup('Custom composite'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides a form element to create custom composites using a grid/table layout.'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformCustomComposite extends WebformCompositeBase {
 
   /**

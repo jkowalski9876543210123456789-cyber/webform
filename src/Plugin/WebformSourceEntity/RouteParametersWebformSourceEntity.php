@@ -3,18 +3,19 @@
 namespace Drupal\webform\Plugin\WebformSourceEntity;
 
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformSourceEntity;
 use Drupal\webform\Plugin\WebformSourceEntityBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Detect source entity by examining route parameters.
- *
- * @WebformSourceEntity(
- *   id = "route_parameters",
- *   label = @Translation("Route parameters"),
- *   weight = 100
- * )
  */
+#[WebformSourceEntity(
+  id: 'route_parameters',
+  label: new TranslatableMarkup('Route parameters'),
+  weight: 100
+)]
 class RouteParametersWebformSourceEntity extends WebformSourceEntityBase {
 
   /**

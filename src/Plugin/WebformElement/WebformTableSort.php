@@ -2,18 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformInterface;
 
 /**
  * Provides a 'webform_table_sort' element.
- *
- * @WebformElement(
- *   id = "webform_table_sort",
- *   label = @Translation("Table sort"),
- *   description = @Translation("Provides a form element for a table of values that can be sorted."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_table_sort',
+  label: new TranslatableMarkup('Table sort'),
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for a table of values that can be sorted.')
+)]
 class WebformTableSort extends OptionsBase {
 
   use WebformTableTrait;

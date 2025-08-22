@@ -2,22 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Render\Element;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'name' element.
- *
- * @WebformElement(
- *   id = "webform_name",
- *   label = @Translation("Name"),
- *   category = @Translation("Composite elements"),
- *   description = @Translation("Provides a form element to collect a person's full name."),
- *   multiline = TRUE,
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_name',
+  label: new TranslatableMarkup('Name'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup("Provides a form element to collect a person's full name."),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformName extends WebformCompositeBase {
 
   /**

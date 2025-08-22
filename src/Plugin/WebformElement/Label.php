@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\webform\WebformSubmissionInterface;
+use Drupal\webform\Attribute\WebformElement;
 
 /**
  * Provides a 'label' element.
- *
- * @WebformElement(
- *   id = "label",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Label.php/class/Label",
- *   label = @Translation("Label"),
- *   description = @Translation("Provides an element for displaying the label for a form element."),
- *   category = @Translation("Markup elements"),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'label',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Label.php/class/Label',
+  label: new TranslatableMarkup('Label'),
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides an element for displaying the label for a form element.'),
+  states_wrapper: TRUE
+)]
 class Label extends WebformMarkupBase {
 
   /**

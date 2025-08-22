@@ -2,17 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'number' element.
- *
- * @WebformElement(
- *   id = "number",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Number.php/class/Number",
- *   label = @Translation("Number"),
- *   description = @Translation("Provides a form element for numeric input, with special numeric validation."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+id: 'number',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Number.php/class/Number',
+  label: new TranslatableMarkup('Number'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for numeric input, with special numeric validation.')
+)]
 class Number extends NumericBase {
 
   /**

@@ -44,7 +44,7 @@ class WebformExporterManager extends DefaultPluginManager implements WebformExpo
    *   The configuration object factory.
    */
   public function __construct(\Traversable $namespaces, CacheBackendInterface $cache_backend, ModuleHandlerInterface $module_exporter, ConfigFactoryInterface $config_factory) {
-    parent::__construct('Plugin/WebformExporter', $namespaces, $module_exporter, 'Drupal\webform\Plugin\WebformExporterInterface', 'Drupal\webform\Annotation\WebformExporter');
+    parent::__construct('Plugin/WebformExporter', $namespaces, $module_exporter, 'Drupal\webform\Plugin\WebformExporterInterface', 'Drupal\webform\Attribute\WebformExporter', 'Drupal\webform\Annotation\WebformExporter');
     $this->configFactory = $config_factory;
 
     $this->alterInfo('webform_exporter_info');

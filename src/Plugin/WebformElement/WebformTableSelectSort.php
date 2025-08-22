@@ -2,16 +2,18 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
+
 /**
  * Provides a 'webform_tableselect_sort' element.
- *
- * @WebformElement(
- *   id = "webform_tableselect_sort",
- *   label = @Translation("Tableselect sort"),
- *   description = @Translation("Provides a form element for a table with radios or checkboxes in left column that can be sorted."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_tableselect_sort',
+  label: new TranslatableMarkup('Tableselect sort'),
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for a table with radios or checkboxes in left column that can be sorted.')
+)]
 class WebformTableSelectSort extends OptionsBase {
 
   use WebformTableTrait;

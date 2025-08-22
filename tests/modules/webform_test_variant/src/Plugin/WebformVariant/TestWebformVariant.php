@@ -3,20 +3,20 @@
 namespace Drupal\webform_test_variant\Plugin\WebformVariant;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformVariant;
 use Drupal\webform\Plugin\WebformVariantBase;
 use Drupal\webform\WebformInterface;
 
 /**
  * Webform example variant.
- *
- * @WebformVariant(
- *   id = "test",
- *   label = @Translation("Test"),
- *   category = @Translation("Test"),
- *   description = @Translation("Test of a webform variant."),
- *   machine_name_replace = "-",
- * )
  */
+#[WebformVariant(id: 'test',
+  label: new TranslatableMarkup('Test'),
+  category: new TranslatableMarkup('Test'),
+  description: new TranslatableMarkup('Test of a webform variant.'),
+  machine_name_replace: '-'
+)]
 class TestWebformVariant extends WebformVariantBase {
 
   /**

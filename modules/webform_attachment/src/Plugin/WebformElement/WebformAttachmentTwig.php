@@ -3,19 +3,20 @@
 namespace Drupal\webform_attachment\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Twig\WebformTwigExtension;
 use Drupal\webform\Utility\WebformElementHelper;
 
 /**
  * Provides a 'webform_attachment_twig' element.
- *
- * @WebformElement(
- *   id = "webform_attachment_twig",
- *   label = @Translation("Attachment Twig"),
- *   description = @Translation("Generates an attachment using Twig."),
- *   category = @Translation("File attachment elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_attachment_twig',
+  label: new TranslatableMarkup('Attachment Twig'),
+  category: new TranslatableMarkup('File attachment elements'),
+  description: new TranslatableMarkup('Generates an attachment using Twig.')
+)]
 class WebformAttachmentTwig extends WebformAttachmentBase {
 
   /**

@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_time' element.
- *
- * @WebformElement(
- *   id = "webform_time",
- *   api = "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time",
- *   label = @Translation("Time"),
- *   description = @Translation("Provides a form element for time selection."),
- *   category = @Translation("Date/time elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_time',
+  label: new TranslatableMarkup('Time'),
+  api: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time',
+  category: new TranslatableMarkup('Date/time elements'),
+  description: new TranslatableMarkup('Provides a form element for time selection.')
+)]
 class WebformTime extends WebformElementBase {
 
   /**

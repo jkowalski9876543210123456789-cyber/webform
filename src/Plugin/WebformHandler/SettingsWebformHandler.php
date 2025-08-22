@@ -4,8 +4,11 @@ namespace Drupal\webform\Plugin\WebformHandler;
 
 use Drupal\Component\Utility\Unicode;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Entity\Webform;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
@@ -13,18 +16,17 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform submission settings handler.
- *
- * @WebformHandler(
- *   id = "settings",
- *   label = @Translation("Settings"),
- *   category = @Translation("Settings"),
- *   description = @Translation("Allows Webform settings to be overridden based on submission data, source entity fields, and conditions."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- *   tokens = TRUE,
- * )
  */
+#[WebformHandler(
+  id: 'settings',
+  label: new TranslatableMarkup('Settings'),
+  category: new TranslatableMarkup('Settings'),
+  description: new TranslatableMarkup('Allows Webform settings to be overridden based on submission data, source entity fields and conditions.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_PROCESSED,
+  tokens: TRUE,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class SettingsWebformHandler extends WebformHandlerBase {
 
   /**

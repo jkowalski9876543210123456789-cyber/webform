@@ -3,21 +3,22 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'color' element.
- *
- * @WebformElement(
- *   id = "color",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Color.php/class/Color",
- *   label = @Translation("Color"),
- *   description = @Translation("Provides a form element for choosing a color."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'color',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Color.php/class/Color',
+  label: new TranslatableMarkup('Color'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for choosing a color.')
+)]
 class Color extends WebformElementBase {
 
   /**

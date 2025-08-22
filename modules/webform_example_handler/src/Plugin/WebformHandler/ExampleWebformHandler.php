@@ -5,24 +5,26 @@ namespace Drupal\webform_example_handler\Plugin\WebformHandler;
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform example handler.
- *
- * @WebformHandler(
- *   id = "example",
- *   label = @Translation("Example"),
- *   category = @Translation("Example"),
- *   description = @Translation("Example of a webform submission handler."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_SINGLE,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_IGNORED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_REQUIRED,
- * )
  */
+#[WebformHandler(
+  id: 'example',
+  label: new TranslatableMarkup('Example'),
+  category: new TranslatableMarkup('Example'),
+  description: new TranslatableMarkup('Example of a webform submission handler.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_SINGLE,
+  results: WebformHandlerInterface::RESULTS_IGNORED,
+  submission: WebformHandlerInterface::SUBMISSION_REQUIRED
+)]
 class ExampleWebformHandler extends WebformHandlerBase {
 
   /**

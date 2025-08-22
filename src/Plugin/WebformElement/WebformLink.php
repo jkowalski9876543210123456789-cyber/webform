@@ -2,22 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'link' element.
- *
- * @WebformElement(
- *   id = "webform_link",
- *   label = @Translation("Link"),
- *   category = @Translation("Composite elements"),
- *   description = @Translation("Provides a form element to display a link."),
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_link',
+  label: new TranslatableMarkup('Link'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides a form element to display a link.'),
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformLink extends WebformCompositeBase {
 
   /**

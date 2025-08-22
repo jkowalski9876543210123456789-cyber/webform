@@ -2,18 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Provides a 'scale' element.
- *
- * @WebformElement(
- *   id = "webform_scale",
- *   label = @Translation("Scale"),
- *   description = @Translation("Provides a form element for input of a numeric scale."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_scale',
+  label: new TranslatableMarkup('Scale'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for input of a numeric scale.')
+)]
 class WebformScale extends NumericBase {
 
   /**

@@ -3,23 +3,25 @@
 namespace Drupal\webform_entity_print_attachment\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\webform\Twig\WebformTwigExtension;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform_attachment\Plugin\WebformElement\WebformAttachmentBase;
+use Drupal\webform_entity_print_attachment\Plugin\Derivative\WebformEntityPrintAttachmentDeriver;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\webform\Attribute\WebformElement;
 
 /**
  * Provides a 'webform_entity_print_attachment' element.
- *
- * @WebformElement(
- *   id = "webform_entity_print_attachment",
- *   label = @Translation("Attachment print document"),
- *   description = @Translation("Attaches submission's print document."),
- *   category = @Translation("File attachment elements"),
- *   deriver = "\Drupal\webform_entity_print_attachment\Plugin\Derivative\WebformEntityPrintAttachmentDeriver",
- * )
  */
+#[WebformElement(
+  id: 'webform_entity_print_attachment',
+  label: new TranslatableMarkup('Attachment print document'),
+  category: new TranslatableMarkup('File attachment elements'),
+  description: new TranslatableMarkup("Attaches submission's print document."),
+  deriver: WebformEntityPrintAttachmentDeriver::class
+  )]
 class WebformEntityPrintAttachment extends WebformAttachmentBase {
 
   /**

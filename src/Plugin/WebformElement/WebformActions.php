@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformActions as WebformActionsElement;
 use Drupal\webform\WebformInterface;
@@ -9,15 +11,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_actions' element.
- *
- * @WebformElement(
- *   id = "webform_actions",
- *   default_key = "actions",
- *   label = @Translation("Submit button(s)"),
- *   description = @Translation("Provides an element that contains a Webform's submit, draft, wizard, and/or preview buttons."),
- *   category = @Translation("Buttons"),
- * )
  */
+#[WebformElement(
+  id: 'webform_actions',
+  label: new TranslatableMarkup('Submit button(s)'),
+  default_key: 'actions',
+  category: new TranslatableMarkup('Buttons'),
+  description: new TranslatableMarkup("Provides an element that contains a Webform's submit, draft, wizard, and/or preview buttons.")
+)]
 class WebformActions extends ContainerBase {
 
   /**

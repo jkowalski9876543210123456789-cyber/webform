@@ -2,22 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'telephone' (composite) element.
- *
- * @WebformElement(
- *   id = "webform_telephone",
- *   label = @Translation("Telephone advanced"),
- *   category = @Translation("Composite elements"),
- *   description = @Translation("Provides a form element to display a telephone number with type and extension."),
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_telephone',
+  label: new TranslatableMarkup('Telephone advanced'),
+  category: new TranslatableMarkup('Composite elements'),
+  description: new TranslatableMarkup('Provides a form element to display a telephone number with type and extension.'),
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformTelephone extends WebformCompositeBase {
 
   /**

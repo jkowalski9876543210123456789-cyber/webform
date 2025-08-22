@@ -3,20 +3,23 @@
 namespace Drupal\webform_entity_print\Plugin\WebformExporter;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\Plugin\WebformExporter\DocumentBaseWebformExporter;
 use Drupal\webform\WebformSubmissionInterface;
+use Drupal\webform_entity_print\Plugin\Derivative\WebformEntityPrintWebformExporterDeriver;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Defines a Webform Entity Print PDF exporter.
- *
- * @WebformExporter(
- *   id = "webform_entity_print",
- *   archive = TRUE,
- *   options = FALSE,
- *   deriver = "Drupal\webform_entity_print\Plugin\Derivative\WebformEntityPrintWebformExporterDeriver",
- * )
  */
+#[WebformExporter(
+  id: 'webform_entity_print',
+  label: new TranslatableMarkup('Webform Entity Print'),
+  archive: TRUE,
+  options: FALSE,
+  deriver: WebformEntityPrintWebformExporterDeriver::class
+)]
 class WebformEntityPrintWebformExporter extends DocumentBaseWebformExporter {
 
   /**

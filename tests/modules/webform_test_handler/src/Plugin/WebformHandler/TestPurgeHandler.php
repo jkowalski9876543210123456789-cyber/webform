@@ -2,19 +2,20 @@
 
 namespace Drupal\webform_test_handler\Plugin\WebformHandler;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a handler that interacts with the submission purge APIs.
- *
- * @WebformHandler(
- *   id = "test_purge",
- *   label = @Translation("Test purging"),
- *   category = @Translation("Testing"),
- *   description = @Translation("Tests webform submission handler purge APIS."),
- * )
  */
+#[WebformHandler(
+  id: 'test_purge',
+  label: new TranslatableMarkup('Test purging'),
+  category: new TranslatableMarkup('Testing'),
+  description: new TranslatableMarkup('Tests webform submission handler purge APIS.')
+)]
 class TestPurgeHandler extends WebformHandlerBase {
 
   /**

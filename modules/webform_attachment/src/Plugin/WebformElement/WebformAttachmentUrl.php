@@ -4,18 +4,19 @@ namespace Drupal\webform_attachment\Plugin\WebformElement;
 
 use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use GuzzleHttp\Exception\ClientException;
 
 /**
  * Provides a 'webform_attachment_url' element.
- *
- * @WebformElement(
- *   id = "webform_attachment_url",
- *   label = @Translation("Attachment URL"),
- *   description = @Translation("Generates an attachment using a URL."),
- *   category = @Translation("File attachment elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_attachment_url',
+  label: new TranslatableMarkup('Attachment URL'),
+  category: new TranslatableMarkup('File attachment elements'),
+  description: new TranslatableMarkup('Generates an attachment using a URL.')
+)]
 class WebformAttachmentUrl extends WebformAttachmentBase {
 
   /**

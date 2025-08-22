@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'autocomplete' element.
- *
- * @WebformElement(
- *   id = "webform_autocomplete",
- *   label = @Translation("Autocomplete"),
- *   description = @Translation("Provides a text field element with auto completion."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_autocomplete',
+  label: new TranslatableMarkup('Autocomplete'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a text field element with auto completion.')
+)]
 class WebformAutocomplete extends TextField {
 
   /**

@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformExporter;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\Utility\WebformYaml;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a YAML document exporter.
- *
- * @WebformExporter(
- *   id = "yaml",
- *   label = @Translation("YAML documents"),
- *   description = @Translation("Exports results as YAML documents."),
- *   archive = TRUE,
- *   options = FALSE,
- * )
  */
+#[WebformExporter(
+  id: 'yaml',
+  label: new TranslatableMarkup('YAML documents'),
+  description: new TranslatableMarkup('Exports results as YAML documents.'),
+  archive: TRUE,
+  options: FALSE
+)]
 class YamlWebformExporter extends DocumentBaseWebformExporter {
 
   /**

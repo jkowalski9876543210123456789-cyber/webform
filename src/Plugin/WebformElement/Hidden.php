@@ -3,19 +3,20 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformInterface;
 
 /**
  * Provides a 'hidden' element.
- *
- * @WebformElement(
- *   id = "hidden",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Hidden.php/class/Hidden",
- *   label = @Translation("Hidden"),
- *   description = @Translation("Provides a form element for an HTML 'hidden' input element."),
- *   category = @Translation("Basic elements"),
- * )
  */
+#[WebformElement(
+  id: 'hidden',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Hidden.php/class/Hidden',
+  label: new TranslatableMarkup('Hidden'),
+  category: new TranslatableMarkup('Basic elements'),
+  description: new TranslatableMarkup("Provides a form element for an HTML 'hidden' input element.")
+)]
 class Hidden extends TextBase {
 
   /**

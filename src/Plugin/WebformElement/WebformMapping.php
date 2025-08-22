@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element as RenderElement;
@@ -17,16 +19,15 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'mapping' element.
- *
- * @WebformElement(
- *   id = "webform_mapping",
- *   label = @Translation("Mapping"),
- *   description = @Translation("Provides a form element where source values can mapped to destination values."),
- *   category = @Translation("Advanced elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_mapping',
+  label: new TranslatableMarkup('Mapping'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element where source values can mapped to destination values.'),
+  multiline: TRUE,
+  composite: TRUE
+)]
 class WebformMapping extends WebformElementBase {
 
   /**

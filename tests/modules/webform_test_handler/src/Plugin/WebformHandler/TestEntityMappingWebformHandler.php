@@ -6,7 +6,10 @@ use Drupal\Component\Serialization\Yaml;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Entity\ContentEntityTypeInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -14,17 +17,16 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * IMPORTANT: This handler is just a POC of mapping webform elements to entity
  * fields using a Ajaxified configuration form.
- *
- * @WebformHandler(
- *   id = "test_entity_mapping",
- *   label = @Translation("Test entity mapping"),
- *   category = @Translation("Testing"),
- *   description = @Translation("Tests mapping webform element's to entity fields."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_IGNORED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- * )
  */
+#[WebformHandler(
+  id: 'test_entity_mapping',
+  label: new TranslatableMarkup('Test entity mapping'),
+  category: new TranslatableMarkup('Testing'),
+  description: new TranslatableMarkup("Tests mapping webform element's to entity fields."),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_IGNORED,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class TestEntityMappingWebformHandler extends WebformHandlerBase {
 
   /**

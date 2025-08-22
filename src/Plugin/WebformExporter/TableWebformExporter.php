@@ -3,17 +3,18 @@
 namespace Drupal\webform\Plugin\WebformExporter;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformExporter;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Defines a HTML table exporter.
- *
- * @WebformExporter(
- *   id = "table",
- *   label = @Translation("HTML Table"),
- *   description = @Translation("Exports results as an HTML table."),
- * )
  */
+#[WebformExporter(
+  id: 'table',
+  label: new TranslatableMarkup('HTML Table'),
+  description: new TranslatableMarkup('Exports results as an HTML table.')
+)]
 class TableWebformExporter extends TabularBaseWebformExporter {
 
   /**

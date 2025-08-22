@@ -2,21 +2,13 @@
 
 namespace Drupal\webform_example_composite\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_example_composite' element.
- *
- * @WebformElement(
- *   id = "webform_example_composite",
- *   label = @Translation("Webform example composite"),
- *   description = @Translation("Provides a webform element example."),
- *   category = @Translation("Example elements"),
- *   multiline = TRUE,
- *   composite = TRUE,
- *   states_wrapper = TRUE,
- * )
  *
  * @see \Drupal\webform_example_composite\Element\WebformExampleComposite
  * @see \Drupal\webform\Plugin\WebformElement\WebformCompositeBase
@@ -24,6 +16,15 @@ use Drupal\webform\WebformSubmissionInterface;
  * @see \Drupal\webform\Plugin\WebformElementInterface
  * @see \Drupal\webform\Annotation\WebformElement
  */
+#[WebformElement(
+  id: 'webform_example_composite',
+  label: new TranslatableMarkup('Webform example composite'),
+  category: new TranslatableMarkup('Example elements'),
+  description: new TranslatableMarkup('Provides a webform element example.'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class WebformExampleComposite extends WebformCompositeBase {
 
   /**

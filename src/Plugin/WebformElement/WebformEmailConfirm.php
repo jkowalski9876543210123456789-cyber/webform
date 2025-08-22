@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'email_confirm' element.
- *
- * @WebformElement(
- *   id = "webform_email_confirm",
- *   label = @Translation("Email confirm"),
- *   description = @Translation("Provides a form element for double-input of email addresses."),
- *   category = @Translation("Advanced elements"),
- *   states_wrapper = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_email_confirm',
+  label: new TranslatableMarkup('Email confirm'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for double-input of email addresses.'),
+  states_wrapper: TRUE
+)]
 class WebformEmailConfirm extends Email {
 
   /**

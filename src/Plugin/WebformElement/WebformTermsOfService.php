@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Element\WebformTermsOfService as WebformTermsOfServiceElement;
@@ -9,15 +11,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'terms_of_service' element.
- *
- * @WebformElement(
- *   id = "webform_terms_of_service",
- *   default_key = "terms_of_service",
- *   label = @Translation("Terms of service"),
- *   description = @Translation("Provides a terms of service element."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_terms_of_service',
+  label: new TranslatableMarkup('Terms of service'),
+  default_key: 'terms_of_service',
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a terms of service element.')
+)]
 class WebformTermsOfService extends Checkbox {
 
   /**

@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Mail\MailFormatHelper;
@@ -13,18 +15,17 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'text_format' element.
- *
- * @WebformElement(
- *   id = "text_format",
- *   api = "https://api.drupal.org/api/drupal/core!modules!filter!src!Element!TextFormat.php/class/TextFormat",
- *   label = @Translation("Text format"),
- *   description = @Translation("Provides a text format form element."),
- *   category = @Translation("Advanced elements"),
- *   states_wrapper = TRUE,
- *   composite = TRUE,
- *   multiline = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'text_format',
+  api: 'https://api.drupal.org/api/drupal/core!modules!filter!src!Element!TextFormat.php/class/TextFormat',
+  label: new TranslatableMarkup('Text format'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a text format form element.'),
+  multiline: TRUE,
+  composite: TRUE,
+  states_wrapper: TRUE
+)]
 class TextFormat extends WebformElementBase {
 
   /**

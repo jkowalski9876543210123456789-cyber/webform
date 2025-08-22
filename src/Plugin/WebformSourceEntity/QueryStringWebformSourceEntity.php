@@ -3,20 +3,21 @@
 namespace Drupal\webform\Plugin\WebformSourceEntity;
 
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\TranslatableInterface;
+use Drupal\webform\Attribute\WebformSourceEntity;
 use Drupal\webform\Plugin\WebformSourceEntityBase;
 use Drupal\webform\WebformInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Detect source entity by examining query string.
- *
- * @WebformSourceEntity(
- *   id = "query_string",
- *   label = @Translation("Query string"),
- *   weight = 0
- * )
  */
+#[WebformSourceEntity(
+  id: 'query_string',
+  label: new TranslatableMarkup('Query string'),
+  weight: 0
+)]
 class QueryStringWebformSourceEntity extends WebformSourceEntityBase {
 
   /**

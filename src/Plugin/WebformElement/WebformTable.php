@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 use Drupal\webform\Plugin\WebformElementBase;
@@ -10,14 +12,13 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_table' element.
- *
- * @WebformElement(
- *   id = "webform_table",
- *   label = @Translation("Table"),
- *   description = @Translation("Provides an element to render a table."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'webform_table',
+  label: new TranslatableMarkup('Table'),
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides an element to render a table.')
+)]
 class WebformTable extends WebformElementBase {
 
   /**

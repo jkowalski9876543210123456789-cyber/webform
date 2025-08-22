@@ -2,23 +2,23 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_image_file' element.
- *
- * @WebformElement(
- *   id = "webform_image_file",
- *   label = @Translation("Image file"),
- *   description = @Translation("Provides a form element for uploading and saving an image file."),
- *   category = @Translation("File upload elements"),
- *   states_wrapper = TRUE,
- *   dependencies = {
- *     "file",
- *   }
- * )
  */
+#[WebformElement(
+  id: 'webform_image_file',
+  api: '',
+  dependencies: ['file'],
+  label: new TranslatableMarkup('Image file'),
+  category: new TranslatableMarkup('File upload elements'),
+  description: new TranslatableMarkup('Provides a form element for uploading and saving an image file.'),
+  states_wrapper: TRUE
+)]
 class WebformImageFile extends WebformManagedFileBase {
 
   /**

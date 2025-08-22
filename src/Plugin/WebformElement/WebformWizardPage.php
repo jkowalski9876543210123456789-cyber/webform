@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Entity\Webform;
 use Drupal\webform\Plugin\WebformElementWizardPageInterface;
@@ -10,15 +12,14 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_wizard_page' element.
- *
- * @WebformElement(
- *   id = "webform_wizard_page",
- *   label = @Translation("Wizard page"),
- *   description = @Translation("Provides an element to display multiple form elements as a page in a multi-step form wizard."),
- *   category = @Translation("Wizard"),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'webform_wizard_page',
+  label: new TranslatableMarkup('Wizard page'),
+  category: new TranslatableMarkup('Wizard'),
+  description: new TranslatableMarkup('Provides an element to display multiple form elements as a page in a multi-step form wizard.'),
+  hidden: TRUE
+)]
 class WebformWizardPage extends Details implements WebformElementWizardPageInterface {
 
   /**

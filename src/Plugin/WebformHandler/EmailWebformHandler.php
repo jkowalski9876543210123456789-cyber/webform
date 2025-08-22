@@ -8,13 +8,16 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\OptGroup;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\ByteSizeMarkup;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Element\WebformAjaxElementTrait;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Element\WebformMessage;
 use Drupal\webform\Element\WebformSelectOther;
 use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
 use Drupal\webform\Plugin\WebformHandlerBase;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\Plugin\WebformHandlerMessageInterface;
 use Drupal\webform\Twig\WebformTwigExtension;
 use Drupal\webform\Utility\WebformElementHelper;
@@ -26,18 +29,17 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Emails a webform submission.
- *
- * @WebformHandler(
- *   id = "email",
- *   label = @Translation("Email"),
- *   category = @Translation("Notification"),
- *   description = @Translation("Sends a webform submission via an email."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
- *   tokens = TRUE,
- * )
  */
+#[WebformHandler(
+  id: 'email',
+  label: new TranslatableMarkup('Email'),
+  category: new TranslatableMarkup('Notification'),
+  description: new TranslatableMarkup('Sends a webform submission via an email.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_PROCESSED,
+  tokens: TRUE,
+  submission: WebformHandlerInterface::SUBMISSION_OPTIONAL
+)]
 class EmailWebformHandler extends WebformHandlerBase implements WebformHandlerMessageInterface {
 
   use WebformAjaxElementTrait;

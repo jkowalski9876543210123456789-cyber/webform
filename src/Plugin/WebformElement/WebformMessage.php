@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Element\WebformMessage as WebformMessageElement;
@@ -9,14 +11,13 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_message' element.
- *
- * @WebformElement(
- *   id = "webform_message",
- *   label = @Translation("Message"),
- *   description = @Translation("Provides an element to render custom, dismissible, inline status messages."),
- *   category = @Translation("Markup elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_message',
+  label: new TranslatableMarkup('Message'),
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides an element to render custom, dismissible, inline status messages.')
+)]
 class WebformMessage extends WebformMarkupBase {
 
   /**

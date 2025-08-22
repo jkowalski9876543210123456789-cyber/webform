@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'flexbox' element.
- *
- * @WebformElement(
- *   id = "webform_flexbox",
- *   default_key = "flexbox",
- *   api = "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox",
- *   label = @Translation("Flexbox layout"),
- *   description = @Translation("Provides a flex(ible) box container used to layout elements in multiple columns."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'webform_flexbox',
+  api: 'https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox',
+  label: new TranslatableMarkup('Flexbox layout'),
+  default_key: 'flexbox',
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides a flex(ible) box container used to layout elements in multiple columns.')
+)]
 class WebformFlexbox extends Container {
 
   /**

@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'section' element.
- *
- * @WebformElement(
- *   id = "webform_section",
- *   label = @Translation("Section"),
- *   description = @Translation("Provides an element for a section/group of form elements."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'webform_section',
+  label: new TranslatableMarkup('Section'),
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides an element for a section/group of form elements.')
+)]
 class WebformSection extends ContainerBase {
 
   /**

@@ -2,21 +2,22 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'language_select' element.
- *
- * @WebformElement(
- *   id = "language_select",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!LanguageSelect.php/class/LanguageSelect",
- *   label = @Translation("Language select"),
- *   description = @Translation("Provides a form element for selecting a language."),
- *   hidden = TRUE,
- * )
  */
+#[WebformElement(
+  id: 'language_select',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!LanguageSelect.php/class/LanguageSelect',
+  label: new TranslatableMarkup('Language select'),
+  description: new TranslatableMarkup('Provides a form element for selecting a language.'),
+  hidden: TRUE
+)]
 class LanguageSelect extends WebformElementBase {
 
   /**

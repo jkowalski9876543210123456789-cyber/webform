@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementDisplayOnInterface;
 
 /**
  * Provides a 'item' element.
- *
- * @WebformElement(
- *   id = "webform_more",
- *   label = @Translation("More"),
- *   description = @Translation("Provides a more slideout element."),
- *   category = @Translation("Markup elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_more',
+  label: new TranslatableMarkup('More'),
+  category: new TranslatableMarkup('Markup elements'),
+  description: new TranslatableMarkup('Provides a more slideout element.')
+)]
 class WebformMore extends WebformMarkupBase {
 
   /**

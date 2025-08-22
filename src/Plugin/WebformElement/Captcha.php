@@ -3,27 +3,26 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\webform\Element\WebformMessage as WebformMessageElement;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'captcha' element.
- *
- * @WebformElement(
- *   id = "captcha",
- *   default_key = "captcha",
- *   api = "https://www.drupal.org/project/captcha",
- *   label = @Translation("CAPTCHA"),
- *   description = @Translation("Provides a form element that determines whether the user is human."),
- *   category = @Translation("Advanced elements"),
- *   states_wrapper = TRUE,
- *   dependencies = {
- *     "captcha",
- *   }
- * )
  */
+#[WebformElement(
+  id: 'captcha',
+  label: new TranslatableMarkup('CAPTCHA'),
+  api: 'https://www.drupal.org/project/captcha',
+  dependencies: ['captcha'],
+  default_key: 'captcha',
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element that determines whether the user is human.'),
+  states_wrapper: TRUE
+)]
 class Captcha extends WebformElementBase {
 
   /**

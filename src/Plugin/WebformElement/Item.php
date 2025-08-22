@@ -4,19 +4,20 @@ namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'item' element.
- *
- * @WebformElement(
- *   id = "item",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Item.php/class/Item",
- *   label = @Translation("Item"),
- *   description = @Translation("Provides a display-only form element with an optional title and description."),
- *   category = @Translation("Containers"),
- * )
  */
+#[WebformElement(
+  id: 'item',
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Item.php/class/Item',
+  label: new TranslatableMarkup('Item'),
+  category: new TranslatableMarkup('Containers'),
+  description: new TranslatableMarkup('Provides a display-only form element with an optional title and description.')
+)]
 class Item extends WebformMarkup {
 
   /**

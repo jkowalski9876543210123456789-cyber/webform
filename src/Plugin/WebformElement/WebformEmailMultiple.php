@@ -2,19 +2,20 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'email_multiple' element.
- *
- * @WebformElement(
- *   id = "webform_email_multiple",
- *   label = @Translation("Email multiple"),
- *   description = @Translation("Provides a form element for multiple email addresses."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_email_multiple',
+  label: new TranslatableMarkup('Email multiple'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for multiple email addresses.')
+)]
 class WebformEmailMultiple extends Email {
 
   /**

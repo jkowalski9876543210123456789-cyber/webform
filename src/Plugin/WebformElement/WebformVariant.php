@@ -2,6 +2,8 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\Plugin\WebformElementDisplayOnInterface;
@@ -11,14 +13,13 @@ use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_variant' element.
- *
- * @WebformElement(
- *   id = "webform_variant",
- *   label = @Translation("Variant"),
- *   description = @Translation("Provides a form element for enabling and tracking webform variants."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_variant',
+  label: new TranslatableMarkup('Variant'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for enabling and tracking webform variants.')
+)]
 class WebformVariant extends WebformElementBase implements WebformElementDisplayOnInterface, WebformElementVariantInterface {
 
   use WebformDisplayOnTrait;

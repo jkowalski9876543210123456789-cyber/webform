@@ -2,18 +2,19 @@
 
 namespace Drupal\webform\Plugin\WebformVariant;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformVariant;
 use Drupal\webform\Plugin\WebformVariantBase;
 
 /**
  * Defines a fallback plugin for missing webform variant plugins.
- *
- * @WebformVariant(
- *   id = "broken",
- *   label = @Translation("Broken/Missing"),
- *   category = @Translation("Broken"),
- *   description = @Translation("Broken/missing webform variant plugin.")
- * )
  */
+#[WebformVariant(
+  id: 'broken',
+  label: new TranslatableMarkup('Broken/Missing'),
+  category: new TranslatableMarkup('Broken'),
+  description: new TranslatableMarkup('Broken/missing webform variant plugin.')
+)]
 class BrokenWebformVariant extends WebformVariantBase {
 
   /**

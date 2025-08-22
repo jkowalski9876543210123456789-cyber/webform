@@ -5,27 +5,29 @@ namespace Drupal\webform_scheduled_email\Plugin\WebformHandler;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
+use Drupal\webform\Attribute\WebformHandler;
 use Drupal\webform\Element\WebformMessage;
 use Drupal\webform\Element\WebformOtherBase;
 use Drupal\webform\Plugin\WebformHandler\EmailWebformHandler;
+use Drupal\webform\Plugin\WebformHandlerInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform_scheduled_email\WebformScheduledEmailManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Schedules a webform submission's email.
- *
- * @WebformHandler(
- *   id = "scheduled_email",
- *   label = @Translation("Scheduled email"),
- *   category = @Translation("Notification"),
- *   description = @Translation("Sends a webform submission via a scheduled email."),
- *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
- *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
- *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_REQUIRED,
- * )
  */
+#[WebformHandler(
+  id: 'scheduled_email',
+  label: new TranslatableMarkup('Scheduled email'),
+  category: new TranslatableMarkup('Notification'),
+  description: new TranslatableMarkup('Sends a webform submission via a scheduled email.'),
+  cardinality: WebformHandlerInterface::CARDINALITY_UNLIMITED,
+  results: WebformHandlerInterface::RESULTS_PROCESSED,
+  submission: WebformHandlerInterface::SUBMISSION_REQUIRED
+)]
 class ScheduleEmailWebformHandler extends EmailWebformHandler {
 
   /**

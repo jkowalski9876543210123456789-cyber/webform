@@ -2,20 +2,21 @@
 
 namespace Drupal\webform\Plugin\WebformElement;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'webform_same' element.
- *
- * @WebformElement(
- *   id = "webform_same",
- *   label = @Translation("Same as…"),
- *   description = @Translation("Provides a form element for syncing the value of two elements."),
- *   category = @Translation("Advanced elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_same',
+  label: new TranslatableMarkup('Same as…'),
+  category: new TranslatableMarkup('Advanced elements'),
+  description: new TranslatableMarkup('Provides a form element for syncing the value of two elements.')
+)]
 class WebformSame extends Checkbox {
 
   /**

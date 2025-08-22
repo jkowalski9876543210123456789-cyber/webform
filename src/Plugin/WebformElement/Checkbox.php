@@ -3,19 +3,20 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'checkbox' element.
- *
- * @WebformElement(
- *   id = "checkbox",
- *   api = "https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Checkbox.php/class/Checkbox",
- *   label = @Translation("Checkbox"),
- *   description = @Translation("Provides a form element for a single checkbox."),
- *   category = @Translation("Basic elements"),
- * )
  */
+#[WebformElement(
+  id: 'checkbox',
+  label: new TranslatableMarkup('Checkbox'),
+  api: 'https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!Element!Checkbox.php/class/Checkbox',
+  category: new TranslatableMarkup('Basic elements'),
+  description: new TranslatableMarkup('Provides a form element for a single checkbox.')
+)]
 class Checkbox extends BooleanBase {
 
   /**

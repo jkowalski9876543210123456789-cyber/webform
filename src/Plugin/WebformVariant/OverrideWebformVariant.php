@@ -4,6 +4,8 @@ namespace Drupal\webform\Plugin\WebformVariant;
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformVariant;
 use Drupal\webform\Element\WebformHtmlEditor;
 use Drupal\webform\Plugin\WebformVariantBase;
 use Drupal\webform\Utility\WebformElementHelper;
@@ -12,14 +14,13 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Webform override variant.
- *
- * @WebformVariant(
- *   id = "override",
- *   label = @Translation("Override"),
- *   category = @Translation("Override"),
- *   description = @Translation("Override a webform's settings, elements, and handlers."),
- * )
  */
+#[WebformVariant(
+  id: 'override',
+  label: new TranslatableMarkup('Override'),
+  category: new TranslatableMarkup('Override'),
+  description: new TranslatableMarkup("Override a webform's settings, elements, and handlers.")
+)]
 class OverrideWebformVariant extends WebformVariantBase {
 
   /**

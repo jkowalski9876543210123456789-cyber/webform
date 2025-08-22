@@ -4,6 +4,8 @@ namespace Drupal\webform_image_select\Plugin\WebformElement;
 
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\webform\Attribute\WebformElement;
 use Drupal\webform\Plugin\WebformElement\Select;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform_image_select\Element\WebformImageSelect as WebformImageSelectElement;
@@ -12,14 +14,13 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'image_select' element.
- *
- * @WebformElement(
- *   id = "webform_image_select",
- *   label = @Translation("Image select"),
- *   description = @Translation("Provides a form element for selecting images."),
- *   category = @Translation("Options elements"),
- * )
  */
+#[WebformElement(
+  id: 'webform_image_select',
+  label: new TranslatableMarkup('Image select'),
+  category: new TranslatableMarkup('Options elements'),
+  description: new TranslatableMarkup('Provides a form element for selecting images.')
+)]
 class WebformImageSelect extends Select {
 
   /**
