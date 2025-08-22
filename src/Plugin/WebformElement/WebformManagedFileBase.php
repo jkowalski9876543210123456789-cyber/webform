@@ -1377,7 +1377,7 @@ abstract class WebformManagedFileBase extends WebformElementBase implements Webf
     $access = static::accessFile($file);
     if ($access === TRUE) {
       // Return file content headers.
-      $headers = file_get_content_headers($file);
+      $headers = $file->getDownloadHeaders();
 
       /** @var \Drupal\Core\File\FileSystemInterface $file_system */
       $file_system = \Drupal::service('file_system');
