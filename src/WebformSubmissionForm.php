@@ -1200,10 +1200,14 @@ class WebformSubmissionForm extends ContentEntityForm {
   /**
    * Attach libraries to the form.
    *
+   * Webform specific libraries are attached via _webform_page_attachments().
+   *
    * @param array $form
    *   An associative array containing the structure of the form.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The current state of the form.
+   *
+   * @see _webform_page_attachments()
    */
   protected function attachLibraries(array &$form, FormStateInterface $form_state) {
     $form['#attached']['library'][] = 'webform/webform.form';

@@ -99,6 +99,23 @@ webform.help.video:
   requirements:
     _permission: 'access content'
 
+# Assets
+webform.assets.javascript:
+  path: '/webform/assets/global.js'
+  defaults:
+    _controller: '\Drupal\webform\Controller\WebformAssetsController::javascript'
+  requirements:
+    # Global JavaScript is available to all users.
+    _access: 'TRUE'
+
+webform.assets.css:
+  path: '/webform/assets/global.css'
+  defaults:
+    _controller: '\Drupal\webform\Controller\WebformAssetsController::css'
+  requirements:
+    # Global CSS is available to all users.
+    _access: 'TRUE'
+
 # Forms
 
 entity.webform.collection:
@@ -139,22 +156,6 @@ entity.webform.access_denied:
     _title_callback: '\Drupal\webform\Controller\WebformEntityController::accessDeniedTitle'
   requirements:
     # Access denied is available to all users.
-    _access: 'TRUE'
-
-entity.webform.global.javascript:
-  path: '/webform/javascript/global.js'
-  defaults:
-    _controller: '\Drupal\webform\Controller\WebformController::javascript'
-  requirements:
-    # Global JavaScript is available to all users.
-    _access: 'TRUE'
-
-entity.webform.global.css:
-  path: '/webform/css/global.css'
-  defaults:
-    _controller: '\Drupal\webform\Controller\WebformController::css'
-  requirements:
-    # Global CSS is available to all users.
     _access: 'TRUE'
 
 entity.webform.assets.javascript:

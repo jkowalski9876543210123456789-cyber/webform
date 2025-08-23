@@ -35,7 +35,7 @@ class WebformLibrariesHooks {
       $libraries["webform.css"] = [
         'css' => [
           'theme' => [
-            "{$base_path}webform/css/global.css?{$default_query_string}" => $library_settings,
+            "{$base_path}webform/assets/global.css?{$default_query_string}" => $library_settings,
           ],
         ],
       ];
@@ -43,7 +43,7 @@ class WebformLibrariesHooks {
     if ($config->get('assets.javascript')) {
       $libraries["webform.javascript"] = [
         'js' => [
-          "{$base_path}webform/javascript/global.js?{$default_query_string}" => $library_settings,
+          "{$base_path}webform/assets/global.js?{$default_query_string}" => $library_settings,
         ],
       ];
     }

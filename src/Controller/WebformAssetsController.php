@@ -13,9 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Provides route responses for Webform module.
+ * Provides route responses for Webform CSS/JS assets.
  */
-class WebformController extends ControllerBase implements ContainerInjectionInterface {
+class WebformAssetsController extends ControllerBase implements ContainerInjectionInterface {
 
   /**
    * Returns the webform module's global CSS.
@@ -23,10 +23,10 @@ class WebformController extends ControllerBase implements ContainerInjectionInte
    * @param \Symfony\Component\HttpFoundation\Request $request
    *   The current request.
    *
-   * @return \Drupal\Core\Cache\CacheableResponse
+   * @return \Symfony\Component\HttpFoundation\Response|\Drupal\Core\Cache\CacheableResponse
    *   The response object.
    */
-  public function css(Request $request): CacheableResponse {
+  public function css(Request $request) {
     $css = $this->config('webform.settings')->get('assets.css');
     if (empty($css)) {
       return $this->getNotFoundResponse($request);
@@ -43,10 +43,10 @@ class WebformController extends ControllerBase implements ContainerInjectionInte
    * @param \Symfony\Component\HttpFoundation\Request $request
    *   The current request.
    *
-   * @return \Drupal\Core\Cache\CacheableResponse
+   * @return \Symfony\Component\HttpFoundation\Response|\Drupal\Core\Cache\CacheableResponse
    *   The response object.
    */
-  public function javascript(Request $request): CacheableResponse {
+  public function javascript(Request $request) {
     $javascript = $this->config('webform.settings')->get('assets.javascript');
     if (empty($javascript)) {
       return $this->getNotFoundResponse($request);
@@ -72,7 +72,7 @@ class WebformController extends ControllerBase implements ContainerInjectionInte
    *
    * @see Fast404ExceptionHtmlSubscriber::on404()
    */
-  protected function getNotFoundResponse(Request $request): Response {
+  protected function getNotFoundResponse(Request $request) {
     $config = $this->configFactory->get('system.performance');
     $exclude_paths = $config->get('fast_404.exclude_paths');
     if ($config->get('fast_404.enabled') && $exclude_paths && !preg_match($exclude_paths, $request->getPathInfo())) {

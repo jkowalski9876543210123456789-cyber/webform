@@ -47,9 +47,9 @@ class WebformSettingsAssetsTest extends WebformBrowserTestBase {
     $assert_session->responseNotContains('src="' . base_path() . 'webform/javascript/test_form_assets/custom.js?');
 
     // Check that global CSS/JS is not found.
-    $this->drupalGet('/webform/javascript/global.js');
+    $this->drupalGet('/webform/assets/global.js');
     $assert_session->statusCodeEquals(404);
-    $this->drupalGet('/webform/css/global.css');
+    $this->drupalGet('/webform/assets/global.css');
     $assert_session->statusCodeEquals(404);
 
     // Add global CSS and JS on all webforms.
@@ -63,15 +63,15 @@ class WebformSettingsAssetsTest extends WebformBrowserTestBase {
     $this->drupalLogout();
 
     // Check that global CSS/JS is found.
-    $this->drupalGet('/webform/javascript/global.js');
+    $this->drupalGet('/webform/assets/global.js');
     $assert_session->statusCodeEquals(200);
-    $this->drupalGet('/webform/css/global.css');
+    $this->drupalGet('/webform/assets/global.css');
     $assert_session->statusCodeEquals(200);
 
     // Check that global CSS/JS is added to the webform libraries.
     $this->drupalGet('/webform/test_form_assets');
-    $assert_session->responseContains('href="' . base_path() . 'webform/css/global.css?');
-    $assert_session->responseContains('src="' . base_path() . 'webform/javascript/global.js?');
+    $assert_session->responseContains('href="' . base_path() . 'webform/assets/global.css?');
+    $assert_session->responseContains('src="' . base_path() . 'webform/assets/global.js?');
     $assert_session->responseNotContains('href="' . base_path() . 'webform/css/test_form_assets/custom.css?');
     $assert_session->responseNotContains('src="' . base_path() . 'webform/javascript/test_form_assets/custom.js?');
   }
