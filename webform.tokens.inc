@@ -279,7 +279,7 @@ function _webform_token_render_more($more_title, $more) {
   ];
 
   // Token info might be called via CLI and not all modules are loaded
-  // or an active theme is defined.
+  // or an active theme is defined, or user does not have access.
   //
   // Prevent the below exceptions:
   // - The theme implementations may not be rendered until all modules
@@ -290,8 +290,17 @@ function _webform_token_render_more($more_title, $more) {
   /** @var \Drupal\Core\Extension\ModuleHandlerInterface $module_handler */
   $module_handler = \Drupal::service('module_handler');
   /** @var \Drupal\webform\WebformThemeManagerInterface $theme_manager */
+  $module_handler = \Drupal::service('module_handler');
+  /** @var \Drupal\webform\WebformThemeManagerInterface $theme_manager */
   $theme_manager = \Drupal::service('webform.theme_manager');
-  if (!$module_handler->isLoaded() || !$theme_manager->hasActiveTheme()) {
+  /** @var \Drupal\Core\Session\AccountInterface $current_user */
+  $current_user = \Drupal::currentUser();
+  if (!$module_handler->isLoaded()
+    || !$theme_manager->hasActiveTheme()
+    || !($current_user->hasPermission('administer webform')
+      || $current_user->hasPermission('create webform')
+      || $current_user->hasPermission('edit any webform')
+      || $current_user->hasPermission('edit own webform'))) {
     return '';
   }
 
