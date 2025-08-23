@@ -19,7 +19,7 @@ class WebformFlexbox extends Container {
     $element = parent::processContainer($element, $form_state, $complete_form);
     $element['#attributes']['class'][] = 'webform-flexbox';
     $element['#attributes']['class'][] = 'js-webform-flexbox';
-    
+
     if (isset($element['#justify_content'])) {
       $element['#attributes']['class'][] = 'webform-flexbox--' . $element['#justify_content'];
     }
