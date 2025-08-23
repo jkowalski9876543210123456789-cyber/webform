@@ -133,7 +133,7 @@ class WebformEntityStorage extends ConfigEntityStorage implements WebformEntityS
       $webform_libraries[$entity->id()] = $entity->id();
       $this->state->set('webform_libraries', $webform_libraries);
     }
-    elseif (!$has_assets && isset($webform_libraries[$entity->id()])){
+    elseif (!$has_assets && isset($webform_libraries[$entity->id()])) {
       unset($webform_libraries[$entity->id()]);
       $this->state->set('webform_libraries', $webform_libraries);
     }
@@ -166,7 +166,6 @@ class WebformEntityStorage extends ConfigEntityStorage implements WebformEntityS
     $webform_libraries = $this->state->get('webform_libraries', []);
     $webform_libraries = array_diff_key($webform_libraries, $webform_ids);
     $this->state->set('webform_libraries', $webform_libraries);
-    dsm($webform_libraries);
 
     // Remove the webform specific file directory for all stream wrappers.
     // @see \Drupal\webform\Plugin\WebformElement\WebformManagedFileBase

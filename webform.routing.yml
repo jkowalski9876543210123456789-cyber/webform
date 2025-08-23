@@ -141,6 +141,22 @@ entity.webform.access_denied:
     # Access denied is available to all users.
     _access: 'TRUE'
 
+entity.webform.global.javascript:
+  path: '/webform/javascript/global.js'
+  defaults:
+    _controller: '\Drupal\webform\Controller\WebformController::javascript'
+  requirements:
+    # Global JavaScript is available to all users.
+    _access: 'TRUE'
+
+entity.webform.global.css:
+  path: '/webform/css/global.css'
+  defaults:
+    _controller: '\Drupal\webform\Controller\WebformController::css'
+  requirements:
+    # Global CSS is available to all users.
+    _access: 'TRUE'
+
 entity.webform.assets.javascript:
   path: '/webform/javascript/{webform}/custom.js'
   defaults:
