@@ -226,7 +226,7 @@ checkboxes:
   admin_notes: ''
   admin_title: ''
   attributes: {  }
-  default_value: ''
+  default_value: [ ]
   description: ''
   description_display: ''
   disabled: false
@@ -2377,7 +2377,7 @@ webform_checkboxes_other:
   admin_notes: ''
   admin_title: ''
   attributes: {  }
-  default_value: ''
+  default_value: [ ]
   description: ''
   description_display: ''
   disabled: false
@@ -3030,7 +3030,7 @@ webform_entity_checkboxes:
   admin_notes: ''
   admin_title: ''
   attributes: {  }
-  default_value: ''
+  default_value: [ ]
   description: ''
   description_display: ''
   disabled: false
@@ -4688,7 +4688,7 @@ webform_term_checkboxes:
   attributes: {  }
   breadcrumb: false
   breadcrumb_delimiter: ' › '
-  default_value: ''
+  default_value: [ ]
   depth: null
   description: ''
   description_display: ''

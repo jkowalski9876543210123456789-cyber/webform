@@ -42,7 +42,7 @@ class Checkboxes extends OptionsBase {
       // Wrapper.
       'wrapper_type' => 'fieldset',
       // Default value.
-      "#default_value" => [],
+      "default_value" => [],
     ] + parent::defineDefaultProperties();
   }
 
