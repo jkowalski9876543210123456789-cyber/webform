@@ -3,9 +3,13 @@
 namespace Drupal\webform\Element;
 
 use Drupal\Component\Render\FormattableMarkup;
+use Drupal\Component\Render\MarkupInterface;
 use Drupal\Component\Utility\Html;
+use Drupal\Component\Utility\Xss;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element\FormElementBase;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Template\Attribute;
 use Drupal\webform\Utility\WebformAccessibilityHelper;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\Utility\WebformHtmlHelper;
@@ -207,14 +211,14 @@ class WebformLikert extends FormElementBase {
 
           case 'description':
             $row[$answer_key] += [
-              '#title' => new FormattableMarkup('<span class="webform-likert-label visually-hidden">@title</span>', ['@title' => $answer['title']]),
-              '#description' => new FormattableMarkup('<span class="webform-likert-description hidden">@description</span>', ['@description' => $answer['description']]),
+              '#title' => static::buildSafeMarkup($answer['title']),
+              '#description' => static::buildSafeMarkup($answer['description'], ['strong', 'i', 'span'], 'span', ['class' => 'webform-likert-description hidden']),
             ];
             break;
 
           default:
             $row[$answer_key] += [
-              '#title' => new FormattableMarkup('<span class="webform-likert-label visually-hidden">@title</span>', ['@title' => $answer['title']]),
+              '#title' => static::buildSafeMarkup($answer['title']),
             ];
         }
       }
@@ -346,6 +350,32 @@ class WebformLikert extends FormElementBase {
         }
       }
     }
+  }
+
+  /**
+   * Builds safe markup for Likert labels or descriptions.
+   *
+   * @param string $content
+   *   The user-provided content that may contain HTML.
+   * @param array $allowed_tags
+   *   An array of allowed HTML tags (default: ['strong', 'i', 'span']).
+   * @param string $wrapper_tag
+   *   The HTML tag to wrap the content in (default: 'span').
+   * @param array $wrapper_attributes
+   *   An associative array of attributes for the wrapper tag
+   *   (default: ['class' => 'webform-likert-label visually-hidden']).
+   *
+   * @return \Drupal\Component\Render\MarkupInterface
+   *   The safe markup ready for rendering.
+   */
+  public static function buildSafeMarkup(string $content, array $allowed_tags = ['strong', 'i', 'span'], string $wrapper_tag = 'span', array $wrapper_attributes = ['class' => 'webform-likert-label visually-hidden']): MarkupInterface {
+    $safe_content = Xss::filter($content, $allowed_tags);
+
+    $attributes = new Attribute($wrapper_attributes);
+
+    $markup = "<{$wrapper_tag}{$attributes}>{$safe_content}</{$wrapper_tag}>";
+
+    return Markup::create($markup);
   }
 
 }
