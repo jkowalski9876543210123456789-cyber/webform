@@ -461,7 +461,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     $form['submission_data']['check_access'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Check if an element is displayed'),
-      '#description' => $this->t("If checked, elements with 'Display element' unchecked (i.e., <code>'#access': false</code> will not included in the request data."),
+      '#description' => $this->t("If checked, elements with 'Display element' unchecked (i.e., <code>'#access': false</code> will not be included in the request data."),
       '#default_value' => $this->configuration['check_access'],
       '#return_value' => TRUE,
     ];
