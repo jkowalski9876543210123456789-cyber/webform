@@ -3,7 +3,6 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\webform\Utility\WebformArrayHelper;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -37,7 +36,6 @@ class Number extends NumericBase {
    */
   public function prepare(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     parent::prepare($element, $webform_submission);
-    $ltrim_zeros = $this->configFactory->get('webform.settings')->get('number.ltrim_zeros');
     if ($this->configFactory->get('webform.settings')->get('number.ltrim_zeros')) {
       $element['#element_validate'][] = [get_class($this), 'validateTrimLeadingZeros'];
     }
