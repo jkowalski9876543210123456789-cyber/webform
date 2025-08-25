@@ -11,6 +11,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\webform\Element\WebformMessage;
 use Drupal\webform\Plugin\WebformHandlerInterface;
+use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
 
 // phpcs:disable DrupalPractice.CodeAnalysis.VariableAnalysis.UnusedVariable
@@ -690,6 +691,32 @@ function hook_webform_submission_access(WebformSubmissionInterface $webform_subm
   }
   else {
     return AccessResult::neutral();
+  }
+}
+
+/**
+ * Alter webform submission field definitions access.
+ *
+ * Fields removed from the definitions array will be hidden from the submission
+ * results table, the webform exporter, wherever WebformSubmission::toArray
+ * is called, and will be classed as an excluded column.
+ *
+ * This hook does not effect views or any other places where the field is
+ * rendered. If you need to hide these definitions from the webform submission
+ * information table, @see template_preprocess_webform_submission_information().
+ *
+ * @param array $definitions
+ *   An array of field definitions keyed by field name.
+ * @param \Drupal\webform\WebformInterface $webform
+ *   The webform entity.
+ *
+ * @see \Drupal\webform\WebformSubmissionStorage::checkFieldDefinitionAccess
+ * @see \Drupal\webform\Element\WebformExcludedColumns
+ * @see \Drupal\webform\Entity\WebformSubmission::toArray()
+ */
+function hook_webform_submission_field_definition_access_alter(array &$definitions, WebformInterface $webform): void {
+  if ($webform->id() === 'some_webform' && !\Drupal::currentUser()->hasPermission('some custom permission')) {
+    unset($definitions['definition_key']);
   }
 }
 

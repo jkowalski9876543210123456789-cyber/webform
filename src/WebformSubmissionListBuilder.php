@@ -422,6 +422,14 @@ class WebformSubmissionListBuilder extends EntityListBuilder {
         $this->columns = $webform_submission_storage->getUserColumns($this->webform, $this->sourceEntity, $this->account, TRUE);
         break;
     }
+
+    // Apply field access filtering to columns.
+    if ($this->webform && !empty($this->columns)) {
+      $field_definitions = $webform_submission_storage->getFieldDefinitions();
+      $excluded_field_definitions = array_diff_key($field_definitions, $webform_submission_storage->checkFieldDefinitionAccess($this->webform, $field_definitions));
+      $this->columns = array_diff_key($this->columns, $excluded_field_definitions);
+    }
+
   }
 
   /**
