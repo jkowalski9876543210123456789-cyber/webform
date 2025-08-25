@@ -8,6 +8,74 @@
   'use strict';
 
   /**
+   * Handles the reordering state and delete operation.
+   *
+   * @type {Drupal~behavior}
+   */
+  Drupal.behaviors.webformUiElementsReorder = {
+    attach: function (context, settings) {
+      $(once('webform-ui-elements-reorder', '.webform-ui-elements-table', context)).each(function () {
+        var $table = $(this);
+        var $form = $table.closest('form');
+        var tableId = $table.attr('id');
+        // Initialize per-form unsaved changes state
+        $form.data('hasUnsavedChanges', false);
+        if (Drupal.tableDrag && Drupal.tableDrag[tableId]) {
+          var tableDrag = Drupal.tableDrag[tableId];
+          var originalOnDrop = tableDrag.onDrop;
+          tableDrag.onDrop = function () {
+            if (originalOnDrop) {
+              originalOnDrop.call(this);
+            }
+            $form.data('hasUnsavedChanges', true);
+            // Update warning message
+            var $warning = $form.find('.tabledrag-changed-warning');
+            if ($warning.length && !$warning.text().includes('Please save your changes before deleting any elements')) {
+              $warning.find('.warning').after(
+                '<br/>' + Drupal.t('Please save your changes before deleting any elements.') + '<br/>'
+              );
+            }
+          };
+        }
+
+        // Listen for Drupal AJAX completion events to reset unsaved changes
+        $(document).on('ajaxComplete', function(event, xhr, settings) {
+          if ($form.length && settings && settings.extraData && settings.extraData._triggering_element_name === 'op' && settings.extraData._triggering_element_value === $form.find('[type="submit"]').val()) {
+            $form.data('hasUnsavedChanges', false);
+          }
+        });
+      });
+    }
+  };
+
+  /**
+   * Handles the delete confirmation dialog.
+   *
+   * @type {Drupal~behavior}
+   */
+  Drupal.behaviors.webformUiElementDeleteDialog = {
+    attach: function (context, settings) {
+      $(once('webform-ui-element-delete-dialog', 'body')).each(function () {
+        $(window).on('dialog:aftercreate', function (event, dialog, $element) {
+          var $deleteForm = $element.find('form[id^="webform-ui-element-delete-form"]');
+          if ($deleteForm.length) {
+            var $webform = $('form.webform-edit-form');
+            var hasUnsavedChanges = $webform.length ? $webform.data('hasUnsavedChanges') : false;
+            if (hasUnsavedChanges) {
+              var $dialogFooter = $element.parent().find('.ui-dialog-buttonpane');
+              var $deleteButton = $dialogFooter.find('.button--primary');
+              $deleteButton.prop('disabled', true).addClass('is-disabled');
+              if (!$deleteForm.find('.messages--error').length) {
+                $deleteForm.prepend('<div class="messages messages--error"><div class="messages__content">' + Drupal.t('Please save your form changes before deleting elements.') + '</div></div>');
+              }
+            }
+          }
+        });
+      });
+    }
+  };
+
+  /**
    * Move toggle weight element to the first child of the edit form.
    *
    * This ensure the toggle weight link is aligned with the add element actions.
