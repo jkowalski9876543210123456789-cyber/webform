@@ -18,14 +18,16 @@
    * @type {Drupal~behavior}
    */
   Drupal.behaviors.webformConfirmationModal = {
-    attach: function (context) {
+    attach(context) {
       $(once('webform-confirmation-modal', '.js-webform-confirmation-modal', context)).each(function () {
         var $element = $(this);
 
         var $dialog = $element.find('.webform-confirmation-modal--content');
 
         var options = {
-          dialogClass: 'webform-confirmation-modal',
+          classes: {
+            'ui-dialog': 'webform-confirmation-modal',
+          },
           minWidth: 600,
           resizable: false,
           title: $element.find('.webform-confirmation-modal--title').text(),

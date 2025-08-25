@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\Query\QueryInterface;
 use Drupal\Core\Entity\Sql\SqlContentEntityStorage;
+use Drupal\Core\Entity\TranslatableInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StreamWrapper\StreamWrapperInterface;
 use Drupal\Core\Utility\Error;
@@ -283,6 +284,12 @@ class WebformSubmissionStorage extends SqlContentEntityStorage implements Webfor
     $options += [
       'in_draft' => FALSE,
     ];
+
+    // If the source entity is new, it can't have previous submission.
+    // This allows new webform nodes to be previewed.
+    if ($source_entity && $source_entity->isNew()) {
+      return 0;
+    }
 
     $query = $this->getQuery();
     $query->accessCheck(FALSE);

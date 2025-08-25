@@ -35,6 +35,7 @@ entitywebformedit
 entitywebformsettings
 eslinting
 filecontent
+filesizes
 fileurl
 Flexmail
 Formdazzle
@@ -174,12 +175,14 @@ Tfor
 Timepicker
 togglelink
 Traducción
+TRANSLIT
 Unarchives
 unflag
 unflagged
 unscheduling
 Unstar
 unsupport
+varchar
 vwebform
 webformsettings
 websubmission
@@ -187,3 +190,5 @@ wfdcu
 wfdr
 wfro
 wfsec
+whitelist
+whitelisted

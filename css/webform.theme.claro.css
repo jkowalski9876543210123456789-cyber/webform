@@ -197,22 +197,6 @@ table.webform-states-table
 }
 
 /*****************************************************************************   */
-/* Form */
-/*****************************************************************************   */
-
-/**
- * Remove margin around checkboxes buttons.
- *
- * @see claro/css/src/components/form--checkbox-radio.css
- */
-.webform-options-display-buttons .form-type--boolean {
-  margin-left: 0;
-}
-[dir="rtl"] .webform-options-display-buttons .form-type--boolean {
-  margin-right: 0;
-}
-
-/*****************************************************************************   */
 /* Filter */
 /*****************************************************************************   */
 
