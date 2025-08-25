@@ -4334,9 +4334,8 @@ function webform_update_8639() {
 }
 
 /**
- * Issue #3543014: Make form_file_limit error message configurable
+ * Issue #3543014: Make form_file_limit error message configurable.
  */
 function webform_update_8640() {
   _webform_update_admin_settings();
 }
-
