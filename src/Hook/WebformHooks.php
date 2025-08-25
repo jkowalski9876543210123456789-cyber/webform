@@ -507,6 +507,9 @@ class WebformHooks {
         'webform_confirmation_noindex',
       ];
     }
+
+    // Send along current langcode for proper translation
+    $attachments['#attached']['drupalSettings']['langcode'] = \Drupal::languageManager()->getCurrentLanguage()->getId();
   }
 
   /**
