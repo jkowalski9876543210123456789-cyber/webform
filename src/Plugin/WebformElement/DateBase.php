@@ -66,13 +66,6 @@ abstract class DateBase extends WebformElementBase {
     // @see \Drupal\webform\Plugin\WebformElement\DateTime
     $element['#theme_wrappers'] = ['form_element'];
 
-    // Must manually process #states.
-    // @see \Drupal\Core\Form\FormHelper::processStates
-    if (!empty($element['#states'])) {
-      $element['#attached']['library'][] = 'core/drupal.states';
-      $element['#wrapper_attributes']['data-drupal-states'] = Json::encode($element['#states']);
-    }
-
     parent::prepare($element, $webform_submission);
 
     // Parse #default_value date input format.
@@ -170,6 +163,13 @@ abstract class DateBase extends WebformElementBase {
     // Remove orphaned form label.
     if ($child_keys) {
       $element['#label_attributes']['webform-remove-for-attribute'] = TRUE;
+    }
+
+    // Must manually process #states.
+    // @see \Drupal\Core\Form\FormHelper::processStates
+    if (!empty($element['#states'])) {
+      $element['#attached']['library'][] = 'core/drupal.states';
+      $element['#wrapper_attributes']['data-drupal-states'] = Json::encode($element['#states']);
     }
 
     return $element;
