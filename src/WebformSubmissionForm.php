@@ -2307,7 +2307,7 @@ class WebformSubmissionForm extends ContentEntityForm {
         }
       }
     }
-    return $form_state->get('current_page');
+    return $form_state->get('current_page') !== NULL ? (string) $form_state->get('current_page') : NULL;
   }
 
   /**
