@@ -3,12 +3,16 @@
 namespace Drupal\webform\Plugin\WebformElement;
 
 use CommerceGuys\Addressing\AddressFormat\FieldOverride;
+use Drupal\address\Plugin\Field\FieldType\AddressItem;
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Field\FieldDefinition;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Mail\MailFormatHelper;
 use Drupal\address\FieldHelper;
 use Drupal\address\LabelHelper;
+use Drupal\Core\TypedData\ComplexDataDefinitionBase;
+use Drupal\Core\TypedData\DataDefinition;
 use Drupal\webform\Utility\WebformElementHelper;
 use Drupal\webform\WebformInterface;
 use Drupal\webform\WebformSubmissionInterface;
@@ -465,6 +469,98 @@ class Address extends WebformCompositeBase {
       $value = array_values($value);
       $form_state->setValueForElement($element, $value ?: NULL);
     }
+
+    // Validate address element values using the address module's field item validation.
+    // @see https://www.drupal.org/project/address/issues/2888152
+    $field_storage_definition = AddressTempFieldStorageDefinition::create('field_item:address');
+    $address_item = AddressItem::createInstance($field_storage_definition, 'address');
+    if (empty($element['#multiple'])) {
+      $address_item->setValue($value);
+      $violations = $address_item->validate();
+      foreach ($violations as $violation) {
+        $property = $violation->getPropertyPath();
+        if (isset($element[$property])) {
+          $form_state->setError($element[$property], $violation->getMessage());
+        }
+      }
+    }
+    else {
+      foreach ($value as $index => $item) {
+        $address_item->setValue($item);
+        $violations = $address_item->validate();
+        foreach ($violations as $violation) {
+          $property = $violation->getPropertyPath();
+          if (isset($element[$index][$property])) {
+            $form_state->setError($element[$index][$property] , $violation->getMessage());
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * A temp field storage definition class used for validation
+ */
+final class AddressTempFieldStorageDefinition extends ComplexDataDefinitionBase {
+
+  /**
+   * Cache field definition.
+   */
+  protected $fieldDefinition;
+
+  /**
+   * Cached property definitions.
+   */
+  protected $propertyDefinitions;
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getFieldDefinition() {
+    if (!isset($this->fieldDefinition)) {
+      $this->fieldDefinition = FieldDefinition::create('field_item:address');
+    }
+    return $this->fieldDefinition;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function getPropertyDefinitions() {
+    if (!isset($this->propertyDefinitions)) {
+      $properties = [];
+      $properties['langcode'] = DataDefinition::create('string')
+        ->setLabel(t('The language code'));
+      $properties['country_code'] = DataDefinition::create('string')
+        ->setLabel(t('The two-letter country code'));
+      $properties['administrative_area'] = DataDefinition::create('string')
+        ->setLabel(t('The top-level administrative subdivision of the country'));
+      $properties['locality'] = DataDefinition::create('string')
+        ->setLabel(t('The locality (i.e. city)'));
+      $properties['dependent_locality'] = DataDefinition::create('string')
+        ->setLabel(t('The dependent locality (i.e. neighbourhood)'));
+      $properties['postal_code'] = DataDefinition::create('string')
+        ->setLabel(t('The postal code'));
+      $properties['sorting_code'] = DataDefinition::create('string')
+        ->setLabel(t('The sorting code'));
+      $properties['address_line1'] = DataDefinition::create('string')
+        ->setLabel(t('The first line of the address block'));
+      $properties['address_line2'] = DataDefinition::create('string')
+        ->setLabel(t('The second line of the address block'));
+      $properties['address_line3'] = DataDefinition::create('string')
+        ->setLabel(t('The third line of the address block'));
+      $properties['organization'] = DataDefinition::create('string')
+        ->setLabel(t('The organization'));
+      $properties['given_name'] = DataDefinition::create('string')
+        ->setLabel(t('The given name'));
+      $properties['additional_name'] = DataDefinition::create('string')
+        ->setLabel(t('The additional name'));
+      $properties['family_name'] = DataDefinition::create('string')
+        ->setLabel(t('The family name'));
+      $this->propertyDefinitions = $properties;
+    }
+    return $this->propertyDefinitions;
   }
 
 }
