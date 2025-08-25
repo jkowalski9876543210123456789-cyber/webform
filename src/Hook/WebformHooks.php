@@ -487,6 +487,10 @@ class WebformHooks {
         $attachments['#attached']['drupalSettings']['webform']['dialog']['entity_id'] = $source_entity->id();
       }
     }
+
+    // Send along current langcode for proper translation.
+    $attachments['#attached']['drupalSettings']['langcode'] = \Drupal::languageManager()->getCurrentLanguage()->getId();
+
     // Attach webform more element to token token help.
     // @see webform_token_info_alter()
     if ($route_name === 'help.page' && \Drupal::routeMatch()->getRawParameter('name') === 'token') {
