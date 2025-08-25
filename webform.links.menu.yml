@@ -3,6 +3,10 @@ entity.webform.collection:
   description: 'Create webforms and manage submissions.'
   parent: system.admin_structure
   route_name: entity.webform.collection
+  options:
+    icon:
+      pack_id: webform
+      icon_id: navigation-webform
 
 webform.reports_plugins:
   title: 'Webform plugins'
