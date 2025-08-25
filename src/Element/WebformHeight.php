@@ -202,9 +202,19 @@ class WebformHeight extends FormElementBase {
 
     // Apply custom properties to feet and inches elements.
     foreach ($element as $key => $value) {
-      if (strpos($key, '__') !== FALSE) {
+      if (str_contains($key, '__')) {
         [$element_key, $property_key] = explode('__', ltrim($key, '#'));
         if (isset($element['container'][$element_key])) {
+          // When min/max is an empty string, set the value to NULL
+          // to prevent the below exception.
+          //
+          // TypeError: Unsupported operand types: string - string in
+          // Drupal\Component\Utility\Number::validStep()
+          // (line 34 of core/lib/Drupal/Component/Utility/Number.php).
+          if (in_array($property_key, ['min', 'max']) && $value === '') {
+            $value = NULL;
+          }
+
           $element['container'][$element_key]["#$property_key"] = $value;
         }
       }
