@@ -354,6 +354,13 @@ class WebformAdminConfigElementsForm extends WebformAdminConfigBaseForm {
       '#size' => 10,
       '#default_value' => $config->get('settings.default_form_file_limit'),
     ];
+    $form['file']['default_form_file_limit_message'] = [
+      '#type' => 'webform_html_editor',
+      '#title' => $this->t('Default file upload limit per form_message'),
+      '#description' => $this->t('Enter message to be displayed when file upload limit is reached.'),
+      '#default_value' => $config->get('settings.default_form_file_limit_message'),
+      '#required' => TRUE,
+    ];
     $file_types = [
       'managed_file' => 'file',
       'audio_file' => 'audio file',
