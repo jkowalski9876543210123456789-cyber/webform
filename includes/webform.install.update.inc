@@ -4332,3 +4332,10 @@ function webform_update_8639() {
     ->clear('requirements.bootstrap')
     ->save();
 }
+
+/**
+ * Issue #3470396: Number fields issue with default value; stores leading zeroes.
+ */
+function webform_update_8640() {
+  _webform_update_admin_settings();
+}

@@ -173,6 +173,21 @@ class WebformAdminConfigElementsForm extends WebformAdminConfigBaseForm {
       '#default_value' => $config->get('element.default_section_title_tag'),
     ];
 
+    // Element: Number.
+    $form['number'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Number settings'),
+      '#open' => TRUE,
+      '#tree' => TRUE,
+    ];
+    $form['number']['ltrim_zeros'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Trim leading zeros'),
+      '#description' => $this->t('if checked, leading zeros will be trimmed from the number, which is stored as string.'),
+      '#return_value' => TRUE,
+      '#default_value' => $config->get('number.ltrim_zeros'),
+    ];
+
     // Element: HTML Editor.
     $form['html_editor'] = [
       '#type' => 'details',
@@ -524,6 +539,8 @@ class WebformAdminConfigElementsForm extends WebformAdminConfigBaseForm {
       $form_state->getValue('select') +
       ['excluded_elements' => $excluded_elements]
     );
+
+    $config->set('number', $form_state->getValue('number'));
 
     $config->set('html_editor', $form_state->getValue('html_editor'));
 
