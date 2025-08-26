@@ -4332,3 +4332,10 @@ function webform_update_8639() {
     ->clear('requirements.bootstrap')
     ->save();
 }
+
+/**
+ * Issue #3439662: Allow a WebformEmailHandler to specify the language of an email message.
+ */
+function webform_update_8640() {
+  _webform_update_webform_handler_settings();
+}
