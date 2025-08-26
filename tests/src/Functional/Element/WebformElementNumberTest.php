@@ -50,7 +50,6 @@ number_ltrim_zeros_multiple:
   - '10'
   - '20'
   - '30'");
-
   }
 
 }
