@@ -418,7 +418,6 @@ webform.settings:
         ltrim_zeros:
           type: boolean
           label: 'Trim leading zeros'
-
     file:
       type: mapping
       label: 'File upload default settings'
