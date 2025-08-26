@@ -28,13 +28,13 @@ use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Webform submission remote post handler.
+ * Webform submission remote HTTP operation handler.
  *
  * @WebformHandler(
  *   id = "remote_post",
- *   label = @Translation("Remote post"),
+ *   label = @Translation("Remote HTTP Operations"),
  *   category = @Translation("External"),
- *   description = @Translation("Posts webform submissions to a URL."),
+ *   description = @Translation("Execute HTTP operation <small>(GET, POST, PUT, or PATCH request methods)</small> to a URL, (optionally) including the webform submissions."),
  *   cardinality = \Drupal\webform\Plugin\WebformHandlerInterface::CARDINALITY_UNLIMITED,
  *   results = \Drupal\webform\Plugin\WebformHandlerInterface::RESULTS_PROCESSED,
  *   submission = \Drupal\webform\Plugin\WebformHandlerInterface::SUBMISSION_OPTIONAL,
@@ -102,7 +102,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
   /**
    * List of unsupported webform submission properties.
    *
-   * The below properties will not being included in a remote post.
+   * The below properties will not being included in a remote HTTP operation.
    *
    * @var array
    */
@@ -338,7 +338,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
       '#type' => 'webform_codemirror',
       '#mode' => 'yaml',
       '#title' => $this->t('Custom data'),
-      '#description' => $this->t('Enter custom data that will be included in all remote post requests.'),
+      '#description' => $this->t('Enter custom data that will be included in all remote CRUD requests.'),
       '#default_value' => $this->configuration['custom_data'],
     ];
     $form['additional']['custom_options'] = [
@@ -490,7 +490,9 @@ class RemotePostWebformHandler extends WebformHandlerBase {
   }
 
   /**
-   * Execute a remote post.
+   * Execute a remote HTTP operation.
+   *
+   * Executes a remote HTTP operation with the selected request method.
    *
    * @param string $state
    *   The state of the webform submission.
@@ -544,7 +546,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     // Display submission exception if response code is not 2xx.
     if ($this->responseHasError($response)) {
       $t_args = ['@status_code' => $this->getStatusCode($response)];
-      $message = $this->t('Remote post request return @status_code status code.', $t_args);
+      $message = $this->t('Remote CRUD request return @status_code status code.', $t_args);
       $this->handleError($state, $message, $request_url, $request_method, $request_type, $request_options, $response);
       return;
     }
@@ -553,12 +555,12 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     }
 
     // If debugging is enabled, display the request and response.
-    $this->debug($this->t('Remote post successful!'), $state, $request_url, $request_method, $request_type, $request_options, $response, 'warning');
+    $this->debug($this->t('Remote HTTP operation successful!'), $state, $request_url, $request_method, $request_type, $request_options, $response, 'warning');
 
     // Replace [webform:handler] tokens in submission data.
     // Data structured for [webform:handler:remote_post:completed:key] tokens.
     $submission_data = $webform_submission->getData();
-    $submission_has_token = (strpos(print_r($submission_data, TRUE), '[webform:handler:' . $this->getHandlerId() . ':') !== FALSE) ? TRUE : FALSE;
+    $submission_has_token = str_contains(print_r($submission_data, TRUE), '[webform:handler:' . $this->getHandlerId() . ':');
     if ($submission_has_token) {
       $response_data = $this->getResponseData($response);
       $token_data = ['webform_handler' => [$this->getHandlerId() => [$state => $response_data]]];
@@ -890,9 +892,9 @@ class RemotePostWebformHandler extends WebformHandlerBase {
    * @param string $request_url
    *   The remote URL the request is being posted to.
    * @param string $request_method
-   *   The method of remote post.
+   *   The method of remote HTTP operation.
    * @param string $request_type
-   *   The type of remote post.
+   *   The type of remote HTTP operation.
    * @param string $request_options
    *   The requests options including the submission data.
    * @param \Psr\Http\Message\ResponseInterface|null $response
@@ -907,7 +909,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
 
     $build = [
       '#type' => 'details',
-      '#title' => $this->t('Debug: Remote post: @title [@state]', ['@title' => $this->label(), '@state' => $state]),
+      '#title' => $this->t('Debug: Remote HTTP operation: @title [@state]', ['@title' => $this->label(), '@state' => $state]),
     ];
 
     // State.
@@ -1039,9 +1041,9 @@ class RemotePostWebformHandler extends WebformHandlerBase {
    * @param string $request_url
    *   The remote URL the request is being posted to.
    * @param string $request_method
-   *   The method of remote post.
+   *   The method of remote HTTP operation.
    * @param string $request_type
-   *   The type of remote post.
+   *   The type of remote HTTP operation.
    * @param string $request_options
    *   The requests options including the submission data.
    * @param \Psr\Http\Message\ResponseInterface|null $response
@@ -1079,7 +1081,7 @@ class RemotePostWebformHandler extends WebformHandlerBase {
     $error_url = $this->replaceTokens($this->configuration['error_url'], $this->getWebformSubmission());
     if ($error_url && PHP_SAPI !== 'cli') {
       // Convert error path to URL.
-      if (strpos($error_url, '/') === 0) {
+      if (str_starts_with($error_url, '/')) {
         $error_url = $base_url . preg_replace('#^' . $base_path . '#', '/', $error_url);
       }
 

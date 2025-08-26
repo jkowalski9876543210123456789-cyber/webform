@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\Core\Hook\Attribute\LegacyModuleImplementsAlter;
 use Drupal\webform\Hook\WebformHooks;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Cache\Cache;
@@ -134,6 +135,7 @@ function webform_menu_local_tasks_alter(&$data, $route_name, RefinableCacheableD
 /**
  * Implements hook_module_implements_alter().
  */
+#[LegacyModuleImplementsAlter]
 function webform_module_implements_alter(&$implementations, $hook) {
   if ($hook === 'form_alter') {
     $implementation = $implementations['webform'];
@@ -532,7 +534,7 @@ function webform_process_options(&$element, FormStateInterface $form_state, &$co
   }
 
   // Display as buttons.
-  if (!empty($element['#options_display']) && strpos($element['#options_display'], 'buttons') === 0) {
+  if (!empty($element['#options_display']) && str_starts_with($element['#options_display'], 'buttons')) {
     foreach (Element::children($element) as $key) {
       // Add wrapper which is needed to make flexbox work with tables.
       $element[$key]['#prefix'] = '<div class="webform-options-display-buttons-wrapper">';
